@@ -1,0 +1,68 @@
+name: Build Custom Windows EXE (x64)
+
+on:
+  workflow_dispatch:
+
+env:
+  BACKTRACE: 1
+  VCPKG_OVERLAY_TRIPLETS: ${{ github.workspace }}\.github\vcpkg_triplets
+  ZSTD_CLEVEL: 17
+
+jobs:
+  build-windows-exe:
+    name: Build Windows x64 Tiles EXE
+    runs-on: windows-2022
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add msbuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Install stable CMake
+        uses: lukka/get-cmake@latest
+
+      - name: Install vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: '${{ runner.workspace }}/b/vcpkg'
+          vcpkgGitCommitId: 'a1cae005c39be7b18ba319fced856b68d7276271'
+
+      - name: Integrate vcpkg
+        run: |
+          vcpkg integrate install --vcpkg-root "$env:RUNNER_WORKSPACE\b\vcpkg"
+        env:
+          RUNNER_WORKSPACE: ${{ runner.workspace }}
+
+      - name: Cache vcpkg installed packages
+        uses: actions/cache@v4
+        with:
+          path: msvc-full-features/vcpkg_installed
+          key: vcpkg-installed-sdl3-${{ hashFiles('msvc-full-features/vcpkg.json', '.github/vcpkg_triplets/x64-windows-static.cmake', '.github/vcpkg_overlay_ports/**') }}-a1cae005c39be7b18ba319fced856b68d7276271
+
+      - name: Build cataclysm-tlg-tiles.exe
+        run: |
+          msbuild -m -p:Configuration=Release -p:Platform=x64 -p:UseSDL3=true "-target:Cataclysm-vcpkg-static" msvc-full-features\Cataclysm-vcpkg-static.sln
+
+      - name: Stage EXE and required DLLs
+        run: |
+          New-Item -ItemType Directory -Force -Path win-bin | Out-Null
+          Copy-Item cataclysm-tlg-tiles.exe win-bin/
+          $roots = @('.', 'msvc-full-features', 'msvc-full-features\vcpkg_installed\x64-windows-static\bin')
+          $patterns = @('mpg123*.dll', 'libmpg123*.dll', 'out123*.dll', 'libout123*.dll', 'syn123*.dll', 'libsyn123*.dll')
+          foreach ($r in $roots) {
+            if (Test-Path $r) {
+              foreach ($p in $patterns) {
+                Get-ChildItem -Path $r -Filter $p -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
+                  Copy-Item $_.FullName win-bin/ -Force
+                }
+              }
+            }
+          }
+          Get-ChildItem win-bin
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctlg-custom-windows-x64-exe
+          path: win-bin/*
