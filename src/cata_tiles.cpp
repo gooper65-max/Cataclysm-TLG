@@ -1474,9 +1474,10 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
 
         // Render compact diegetic posture/stagger bars under active/staggered targets
         const Creature *locked_tgt = combat_overhaul::get_locked_target();
+        const Character &you_char = get_player_character();
         SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_BLEND );
         for( const Creature &crit : g->all_creatures() ) {
-            if( crit.is_dead_state() || !ch.sees( here, crit ) ) {
+            if( crit.is_dead_state() || !you_char.sees( here, crit ) ) {
                 continue;
             }
             const bool is_locked = ( &crit == locked_tgt );
