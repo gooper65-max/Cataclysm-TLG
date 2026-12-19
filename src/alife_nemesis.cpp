@@ -237,7 +237,7 @@ std::string pick_valid_faction( const std::vector<std::string> &candidates )
 {
     std::vector<std::string> valid;
     for( const std::string &fid : candidates ) {
-        if( g && g->faction_manager_ptr &&
+        if( g &&
             g->faction_manager_ptr->get( faction_id( fid ), /*complain=*/false ) != nullptr ) {
             valid.push_back( fid );
         }
@@ -697,12 +697,12 @@ int promote_nemesis( bool is_human,
 
 void step_squad_toward( alife_squad &sq, const tripoint_abs_omt &dest )
 {
-    const point diff = dest.xy() - sq.pos.xy();
-    if( diff == point::zero ) {
+    const point_rel_omt diff = dest.xy() - sq.pos.xy();
+    if( diff == point_rel_omt::zero ) {
         return;
     }
-    const point step( ( diff.x > 0 ) ? 1 : ( ( diff.x < 0 ) ? -1 : 0 ),
-                      ( diff.y > 0 ) ? 1 : ( ( diff.y < 0 ) ? -1 : 0 ) );
+    const point step( ( diff.x() > 0 ) ? 1 : ( ( diff.x() < 0 ) ? -1 : 0 ),
+                      ( diff.y() > 0 ) ? 1 : ( ( diff.y() < 0 ) ? -1 : 0 ) );
     const tripoint_abs_omt cand( sq.pos.xy() + step, sq.pos.z() );
     if( is_omt_passable_surface( cand ) ) {
         sq.pos = cand;
@@ -1013,7 +1013,7 @@ void materialize_squad( alife_squad &sq )
 
             shared_ptr_fast<npc> guy = make_shared_fast<npc>();
             guy->randomize( cls_id );
-            if( !sq.faction_id.empty() && g->faction_manager_ptr &&
+            if( !sq.faction_id.empty() &&
                 g->faction_manager_ptr->get( faction_id( sq.faction_id ), false ) != nullptr ) {
                 guy->set_fac( faction_id( sq.faction_id ) );
             }
@@ -1084,7 +1084,7 @@ void materialize_nearby_entities()
 
 void reclaim_out_of_bubble_entities()
 {
-    if( !g || !g->critter_tracker ) {
+    if( !g ) {
         return;
     }
     const map &here = get_map();
@@ -1526,7 +1526,7 @@ void record_monster_damage( monster &mon, Creature *source, const damage_type_id
         return;
     }
     const bool from_player_side = source && ( source->is_avatar() ||
-                                              ( source->as_character() && source->as_character()->is_player_ally() ) );
+                                              ( source->as_npc() && source->as_npc()->is_player_ally() ) );
     if( !from_player_side && mon.alife_nemesis_id == 0 ) {
         return;
     }
@@ -1547,7 +1547,7 @@ void record_npc_damage( npc &guy, Creature *source, const damage_type_id &dt, in
         return;
     }
     const bool from_player_side = source && ( source->is_avatar() ||
-                                              ( source->as_character() && source->as_character()->is_player_ally() ) );
+                                              ( source->as_npc() && source->as_npc()->is_player_ally() ) );
     if( !from_player_side && guy.alife_nemesis_id == 0 ) {
         return;
     }
@@ -1636,7 +1636,7 @@ void on_monster_death( monster &mon, map *here, Creature *killer )
                 }
             }
             const bool player_kill = killer && ( killer->is_avatar() ||
-                                                 ( killer->as_character() && killer->as_character()->is_player_ally() ) );
+                                                 ( killer->as_npc() && killer->as_npc()->is_player_ally() ) );
             const std::string msg = player_kill
                 ? string_format( _( "NEMESIS SLAIN! You have brought down %s (%s)!" ),
                                  nem->full_name(), nem->rank_title() )
@@ -1680,7 +1680,7 @@ void on_npc_death( npc &guy, map *here, Creature *killer )
                 }
             }
             const bool player_kill = killer && ( killer->is_avatar() ||
-                                                 ( killer->as_character() && killer->as_character()->is_player_ally() ) );
+                                                 ( killer->as_npc() && killer->as_npc()->is_player_ally() ) );
             const std::string msg = player_kill
                 ? string_format( _( "NEMESIS SLAIN! You defeated %s (%s)!" ),
                                  nem->full_name(), nem->rank_title() )
