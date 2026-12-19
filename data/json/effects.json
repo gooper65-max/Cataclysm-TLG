@@ -5731,5 +5731,36 @@
     "desc": [ "" ],
     "limb_score_mods": [ { "limb_score": "breathing", "modifier": 0.9 } ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "posture_broken",
+    "name": [ "Staggered" ],
+    "desc": [ "Your posture has been shattered! Your defense is compromised and the next strike against you will land as a devastating weakpoint critical." ],
+    "apply_message": "Your posture breaks—you stagger wide open!",
+    "remove_message": "You recover your footing.",
+    "rating": "bad",
+    "max_duration": "4 s",
+    "show_in_info": true,
+    "base_mods": { "speed_mod": [ -25 ], "dodge_mod": [ -4 ] },
+    "limb_score_mods": [
+      { "limb_score": "balance", "modifier": 0.35 },
+      { "limb_score": "reaction", "modifier": 0.35 }
+    ],
+    "flags": [ "EFFECT_LIMB_SCORE_MOD" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "suppressed",
+    "name": [ "Suppressed" ],
+    "desc": [ "Heavy incoming fire is pinning you down, shaking your aim and posture recovery." ],
+    "apply_message": "Incoming fire pins you down!",
+    "remove_message": "The hail of fire subsides.",
+    "rating": "bad",
+    "max_duration": "6 s",
+    "max_intensity": 3,
+    "show_in_info": true,
+    "base_mods": { "speed_mod": [ -8 ], "per_mod": [ -2 ] },
+    "scaling_mods": { "speed_mod": [ -4 ], "per_mod": [ -1 ] }
   }
 ]

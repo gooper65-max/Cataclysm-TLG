@@ -1307,6 +1307,15 @@ class Creature : public viewer
         // This tracks how many times the creature has trained any opponent's skill in melee/weapon skill/dodging in combat.
         short times_combatted_player = 0;
 
+        // Combat Overhaul state: Posture/Poise, Stance (0=Balanced, 1=Aggressive, 2=Guard),
+        // Footwork Momentum, Evasive Window, and Parry Riposte readiness.
+        int combat_posture = -1;
+        int combat_stance_val = 0;
+        int momentum_stacks = 0;
+        int momentum_turns = 0;
+        int evasion_turns = 0;
+        bool parry_riposte_ready = false;
+
         // Find the body part with the biggest hitsize - we will treat this as the center of mass for targeting
         bodypart_id get_max_hitsize_bodypart() const;
         // Select a bodypart depending on the attack's hitsize/limb restrictions

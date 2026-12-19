@@ -43,6 +43,7 @@
 #include "item_location.h"
 #include "itype.h"
 #include "line.h"
+#include "combat_overhaul.h"
 #include "proc_anim.h"
 #include "magic_enchantment.h"
 #include "make_static.h"
@@ -643,7 +644,7 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
     item_location cur_weapon = allow_unarmed ? used_weapon() : get_wielded_item();
     item cur_weap = cur_weapon ? *cur_weapon : null_item_reference();
 
-    int move_cost = attack_speed( cur_weap );
+    int move_cost = combat_overhaul::adjust_melee_move_cost( *this, attack_speed( cur_weap ) );
 
     if( cur_weap.attack_time( *this ) > move_cost * 20 ) {
         add_msg( m_bad, _( "This weapon is too unwieldy to attack with!" ) );
@@ -762,7 +763,7 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         const bool seen = player_character.sees( here, t );
         // Start of attacks.
         float dodge_or_melee = std::max( ( t.dodge_roll() * 1.2f ), ( t.get_melee() * 5.f ) );
-        const bool critical_hit = scored_crit( dodge_or_melee, cur_weap );
+        bool critical_hit = scored_crit( dodge_or_melee, cur_weap );
         if( critical_hit ) {
             melee::melee_stats.actual_crit_count += 1;
         }
@@ -862,6 +863,8 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
             }
             weakpoint_attack attack;
             attack.weapon = &cur_weap;
+            const bool consumed_stagger = combat_overhaul::apply_melee_attack_modifiers(
+                                              *this, cur_weap, t, d, critical_hit, reach_attacking );
             t.deal_melee_hit( this, hit_spread, critical_hit, d, dealt_dam, attack, &target_bp );
 
             // Handle lodging.
@@ -984,6 +987,7 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
             sfx::generate_melee_sound( cur_weap, pos_bub(), t.pos_bub(), true, t.is_monster(), material );
             int dam = dealt_dam.total_damage();
             melee::melee_stats.damage_amount += dam;
+            combat_overhaul::on_melee_hit_resolved( *this, cur_weap, t, dam, critical_hit, consumed_stagger );
 
             if( can_train_melee ) {
                 t.times_combatted_player++;
@@ -1032,9 +1036,10 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
     /** @EFFECT_MELEE reduces stamina cost of melee attacks */
     const int deft_bonus = !hits && has_trait( trait_DEFT ) ? 50 : 0;
     const int base_stam = get_base_melee_stamina_cost();
-    const int total_stam = enchantment_cache->modify_value(
-                               enchant_vals::mod::MELEE_STAMINA_CONSUMPTION,
-                               get_total_melee_stamina_cost() );
+    const int total_stam = combat_overhaul::adjust_melee_stamina_cost( *this,
+                               enchantment_cache->modify_value(
+                                   enchant_vals::mod::MELEE_STAMINA_CONSUMPTION,
+                                   get_total_melee_stamina_cost() ) );
 
     // Train weapon proficiencies
     if( !t.has_flag( mon_flag_NO_TRAIN ) ) {

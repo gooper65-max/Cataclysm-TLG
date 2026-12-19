@@ -2906,6 +2906,34 @@ void options_manager::add_options_android()
 
     add_empty_line();
 
+    add_option_group( "android", Group( "dynamic_hud_android_opts",
+                                        to_translation( "Android Dynamic Touch HUD" ),
+                                        to_translation( "Options for the context-sensitive D-Pad and combat action cluster." ) ),
+    [&]( const std::string & page_id ) {
+        add( "ANDROID_HUD_MODE", page_id, to_translation( "Touch HUD mode" ),
+             to_translation( "Choose between the dynamic context-sensitive D-Pad & combat cluster or the legacy floating joystick & bottom shortcut strip." ),
+        { { "dynamic", to_translation( "Dynamic Combat HUD (D-Pad + Context Actions)" ) }, { "legacy", to_translation( "Legacy (Floating Joystick + Quick Shortcuts)" ) } },
+        "dynamic"
+           );
+
+        add( "ANDROID_DPAD_SCALE", page_id, to_translation( "Dynamic HUD scale" ),
+             to_translation( "Scale multiplier for the left D-Pad and right action cluster." ),
+             0.60f, 1.60f, 1.00f, 0.05f, COPT_NO_HIDE, "%.2f"
+           );
+
+        add( "ANDROID_HUD_OPACITY", page_id, to_translation( "Dynamic HUD opacity" ),
+             to_translation( "Opacity percentage for the dynamic touch D-Pad and action buttons." ),
+             15, 100, 75
+           );
+
+        add( "ANDROID_TAP_TO_TARGET", page_id, to_translation( "Smart tap-to-target on map" ),
+             to_translation( "Tap visible enemies to lock target (double-tap to attack/aim), tap own tile to pick up, and tap tiles directly in Aim mode." ),
+             true
+           );
+    } );
+
+    add_empty_line();
+
     add_option_group( "android", Group( "joystick_android_opts",
                                         to_translation( "Android Joystick Options" ),
                                         to_translation( "Options regarding Android Joystick." ) ),

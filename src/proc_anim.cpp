@@ -49,6 +49,7 @@ struct hit_tween {
     time_pt start;
     float duration_ms = 185.0f;
     bool is_crit = false;
+    flash_style style = flash_style::standard_hit;
 };
 
 struct recoil_tween {
@@ -80,6 +81,16 @@ struct death_ghost_entry {
     float duration_ms = 280.0f;
 };
 
+struct popup_entry {
+    tripoint_abs_ms pos_abs;
+    std::string text;
+    uint8_t r = 255;
+    uint8_t g = 255;
+    uint8_t b = 255;
+    time_pt start;
+    float duration_ms = 750.0f;
+};
+
 struct camera_shake_state {
     bool active = false;
     time_pt start;
@@ -99,6 +110,12 @@ std::vector<death_ghost_entry> &death_ghosts()
 {
     static std::vector<death_ghost_entry> ghosts;
     return ghosts;
+}
+
+std::vector<popup_entry> &combat_popups()
+{
+    static std::vector<popup_entry> popups;
+    return popups;
 }
 
 camera_shake_state &cam_shake()
@@ -178,6 +195,14 @@ void tick()
         ghosts.end()
     );
 
+    auto &popups = combat_popups();
+    popups.erase(
+        std::remove_if( popups.begin(), popups.end(), [&now]( const popup_entry & p ) {
+            return elapsed_ms( p.start, now ) >= p.duration_ms;
+        } ),
+        popups.end()
+    );
+
     camera_shake_state &sh = cam_shake();
     if( sh.active && elapsed_ms( sh.start, now ) >= sh.duration_ms ) {
         sh.active = false;
@@ -193,7 +218,7 @@ bool has_active()
     if( cam_shake().active && is_screen_shake_enabled() ) {
         return true;
     }
-    if( !death_ghosts().empty() ) {
+    if( !death_ghosts().empty() || !combat_popups().empty() ) {
         return true;
     }
     for( const auto &kv : entities() ) {
@@ -284,6 +309,14 @@ void trigger_melee_lunge( const Creature *attacker, const tripoint_abs_ms &attac
 
 void trigger_hit_reaction( const Creature *target, const bool is_crit, const bool is_player_hit )
 {
+    trigger_tinted_hit_reaction( target,
+                                 is_crit ? flash_style::crit_weakpoint : flash_style::standard_hit,
+                                 is_player_hit );
+}
+
+void trigger_tinted_hit_reaction( const Creature *target, const flash_style style,
+                                  const bool is_player_hit )
+{
     if( target == nullptr || !is_enabled() ) {
         return;
     }
@@ -291,16 +324,42 @@ void trigger_hit_reaction( const Creature *target, const bool is_crit, const boo
     entity_state &st = entities()[target];
     st.last_seen = now;
 
+    const bool heavy = ( style == flash_style::crit_weakpoint ||
+                         style == flash_style::posture_break ||
+                         style == flash_style::scifi_emp );
     st.hit.active = true;
     st.hit.start = now;
-    st.hit.duration_ms = scaled_duration( is_crit ? 220.0f : 175.0f );
-    st.hit.is_crit = is_crit;
+    st.hit.duration_ms = scaled_duration( heavy ? 235.0f : 175.0f );
+    st.hit.is_crit = heavy;
+    st.hit.style = style;
 
     if( is_player_hit ) {
-        trigger_camera_shake( is_crit ? 0.24f : 0.14f, is_crit ? 240 : 170 );
-    } else if( is_crit ) {
-        trigger_camera_shake( 0.12f, 160 );
+        trigger_camera_shake( heavy ? 0.25f : 0.14f, heavy ? 240 : 170 );
+    } else if( heavy ) {
+        trigger_camera_shake( style == flash_style::posture_break ? 0.17f : 0.12f, 175 );
     }
+}
+
+void trigger_combat_popup( const tripoint_abs_ms &pos_abs, const std::string &text,
+                           const uint8_t r, const uint8_t g, const uint8_t b )
+{
+    if( text.empty() || !is_enabled() ) {
+        return;
+    }
+    popup_entry p;
+    p.pos_abs = pos_abs;
+    p.text = text;
+    p.r = r;
+    p.g = g;
+    p.b = b;
+    p.start = clock_t::now();
+    p.duration_ms = scaled_duration( 760.0f );
+
+    auto &popups = combat_popups();
+    if( popups.size() >= 24 ) {
+        popups.erase( popups.begin() );
+    }
+    popups.push_back( std::move( p ) );
 }
 
 void trigger_ranged_recoil( const Creature *shooter, const tripoint_abs_ms &shooter_pos,
@@ -383,6 +442,7 @@ void clear_all()
 {
     entities().clear();
     death_ghosts().clear();
+    combat_popups().clear();
     cam_shake().active = false;
 }
 
@@ -457,16 +517,44 @@ sprite_transform get_creature_transform( const Creature *c )
         out.scale_y *= ( 1.0f - 0.16f * decay * decay );
 
         out.flash_strength = decay * decay;
-        if( st.hit.is_crit ) {
-            // Bright white-gold flash on crits
-            out.flash_r = 255;
-            out.flash_g = 235;
-            out.flash_b = 160;
-        } else {
-            // Crisp crimson hit flash
-            out.flash_r = 255;
-            out.flash_g = 80;
-            out.flash_b = 80;
+        switch( st.hit.style ) {
+            case flash_style::posture_break:
+                // Bright gold flash for posture break / stagger
+                out.flash_r = 255;
+                out.flash_g = 215;
+                out.flash_b = 65;
+                break;
+            case flash_style::guard_block:
+                // Crisp cyan flash for guard / parry / shield deflect
+                out.flash_r = 85;
+                out.flash_g = 225;
+                out.flash_b = 255;
+                break;
+            case flash_style::scifi_emp:
+                // Electric blue flash for EMP / sci-fi shock
+                out.flash_r = 90;
+                out.flash_g = 165;
+                out.flash_b = 255;
+                break;
+            case flash_style::alien_phase:
+                // Violet phase flash for alien weapons
+                out.flash_r = 210;
+                out.flash_g = 100;
+                out.flash_b = 255;
+                break;
+            case flash_style::crit_weakpoint:
+                // Bright crimson-white flash for weakpoint crits
+                out.flash_r = 255;
+                out.flash_g = 75;
+                out.flash_b = 75;
+                break;
+            case flash_style::standard_hit:
+            default:
+                // Crisp crimson hit flash
+                out.flash_r = 255;
+                out.flash_g = 90;
+                out.flash_b = 90;
+                break;
         }
     }
 
@@ -499,6 +587,32 @@ std::vector<death_ghost_draw> get_active_death_ghosts()
         d.transform.flash_g = 70;
         d.transform.flash_b = 70;
         out.push_back( std::move( d ) );
+    }
+    return out;
+}
+
+std::vector<floating_popup> get_active_popups()
+{
+    std::vector<floating_popup> out;
+    if( !is_enabled() ) {
+        return out;
+    }
+    const time_pt now = clock_t::now();
+    for( const popup_entry &p : combat_popups() ) {
+        const float t = std::clamp( elapsed_ms( p.start, now ) / p.duration_ms, 0.0f, 1.0f );
+        if( t >= 1.0f ) {
+            continue;
+        }
+        floating_popup fp;
+        fp.pos_abs = p.pos_abs;
+        fp.text = p.text;
+        fp.r = p.r;
+        fp.g = p.g;
+        fp.b = p.b;
+        const float ease = 1.0f - ( 1.0f - t ) * ( 1.0f - t );
+        fp.offset_y = -0.35f - 0.85f * ease;
+        fp.alpha = t < 0.65f ? 1.0f : std::max( 0.0f, 1.0f - ( t - 0.65f ) / 0.35f );
+        out.push_back( std::move( fp ) );
     }
     return out;
 }

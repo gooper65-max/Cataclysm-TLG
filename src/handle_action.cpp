@@ -29,6 +29,7 @@
 #include "character_martial_arts.h"
 #include "clzones.h"
 #include "color.h"
+#include "combat_overhaul.h"
 #include "construction.h"
 #include "creature_tracker.h"
 #include "creature.h"
@@ -2386,6 +2387,10 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
 
         case ACTION_TOGGLE_CROUCH:
             player_character.toggle_crouch_mode();
+            break;
+
+        case ACTION_CYCLE_COMBAT_STANCE:
+            combat_overhaul::cycle_player_stance( player_character );
             break;
 
         case ACTION_TOGGLE_PRONE:

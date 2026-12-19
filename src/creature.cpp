@@ -24,6 +24,7 @@
 #include "character_attire.h"
 #include "character_id.h"
 #include "color.h"
+#include "combat_overhaul.h"
 #include "creature_tracker.h"
 #include "cursesdef.h"
 #include "damage.h"
@@ -387,7 +388,14 @@ void Creature::set_pos_abs_only( const tripoint_abs_ms &loc )
     location = loc;
 }
 
-void Creature::on_move( const tripoint_abs_ms & ) {}
+void Creature::on_move( const tripoint_abs_ms &old_pos )
+{
+    if( !g || is_fake() || old_pos == pos_abs() || square_dist( old_pos, pos_abs() ) > 2 ) {
+        return;
+    }
+    const map &here = get_map();
+    combat_overhaul::on_creature_step( *this, here.get_bub( old_pos ), pos_bub( here ) );
+}
 
 std::vector<std::string> Creature::get_grammatical_genders() const
 {
@@ -458,6 +466,8 @@ void Creature::process_turn()
 
     // Call this in case any effects have changed our stats
     reset_stats();
+
+    combat_overhaul::process_creature_turn( *this );
 
     // add an appropriate number of moves
     if( !has_effect( effect_ridden ) ) {
@@ -1033,7 +1043,8 @@ bool Creature::vehicle_not_blocking( const tripoint_bub_ms &p ) const
 int Creature::deal_melee_attack( Creature *source, int hitroll )
 {
 
-    const float dodge = dodge_roll();
+    const float dodge = std::max( 0.0f,
+                                  dodge_roll() + combat_overhaul::get_stance_and_footwork_dodge_mod( *this ) );
     on_try_dodge();
 
     int hit_spread = hitroll - dodge - size_melee_penalty();
@@ -1088,9 +1099,12 @@ void Creature::deal_melee_hit( Creature *source, int hit_spread, bool critical_h
         }
     }
     damage_instance d = dam; // copy, since we will mutate in block_hit
+    const int raw_incoming_dmg = static_cast<int>( d.total_damage() );
     bodypart_id bp_hit = bp == nullptr ? select_body_part( this, -1, -1, source->can_attack_high(),
                          hit_spread ) : *bp;
     block_hit( source, bp_hit, d );
+    const int post_block_dmg = static_cast<int>( d.total_damage() );
+    combat_overhaul::handle_guard_and_block( *this, source, d, raw_incoming_dmg, post_block_dmg );
 
     weakpoint_attack attack_copy = attack;
     attack_copy.is_crit = critical_hit;

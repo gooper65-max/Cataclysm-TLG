@@ -172,6 +172,8 @@ std::string action_ident( action_id act )
             return "toggle_prone";
         case ACTION_OPEN_MOVEMENT:
             return "open_movement";
+        case ACTION_CYCLE_COMBAT_STANCE:
+            return "cycle_combat_stance";
         case ACTION_OPEN:
             return "open";
         case ACTION_CLOSE:
@@ -1011,6 +1013,7 @@ action_id handle_action_menu( map &here )
             REGISTER_ACTION( ACTION_TOGGLE_CROUCH );
             REGISTER_ACTION( ACTION_TOGGLE_PRONE );
             REGISTER_ACTION( ACTION_OPEN_MOVEMENT );
+            REGISTER_ACTION( ACTION_CYCLE_COMBAT_STANCE );
             REGISTER_ACTION( ACTION_FIRE );
             REGISTER_ACTION( ACTION_RELOAD_ITEM );
             REGISTER_ACTION( ACTION_RELOAD_WEAPON );

@@ -4194,6 +4194,8 @@ void Creature::store( JsonOut &jsout ) const
     jsout.member( "throw_resist", throw_resist );
 
     jsout.member( "archery_aim_counter", archery_aim_counter );
+    jsout.member( "combat_posture", combat_posture );
+    jsout.member( "combat_stance_val", combat_stance_val );
 
     jsout.member( "last_updated", last_updated );
 
@@ -4292,6 +4294,8 @@ void Creature::load( const JsonObject &jsin )
     jsin.read( "throw_resist", throw_resist );
 
     jsin.read( "archery_aim_counter", archery_aim_counter );
+    jsin.read( "combat_posture", combat_posture );
+    jsin.read( "combat_stance_val", combat_stance_val );
 
     if( !jsin.read( "last_updated", last_updated ) ) {
         last_updated = calendar::turn;

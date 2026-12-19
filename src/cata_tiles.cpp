@@ -30,6 +30,7 @@
 #include "character_id.h"
 #include "clzones.h"
 #include "color.h"
+#include "combat_overhaul.h"
 #include "coordinates.h"
 #include "creature_tracker.h"
 #include "cursesdef.h"
@@ -1469,6 +1470,76 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                 ghost_h3d,
                 opts
             );
+        }
+
+        // Render compact diegetic posture/stagger bars under active/staggered targets
+        const Creature *locked_tgt = combat_overhaul::get_locked_target();
+        SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_BLEND );
+        for( const Creature &crit : g->all_creatures() ) {
+            if( crit.is_dead_state() || !ch.sees( here, crit ) ) {
+                continue;
+            }
+            const bool is_locked = ( &crit == locked_tgt );
+            const bool is_staggered = combat_overhaul::is_posture_broken( crit );
+            const float ratio = combat_overhaul::get_posture_ratio( crit );
+            if( !is_locked && !is_staggered && ( crit.is_avatar() || ratio >= 0.99f ) ) {
+                continue;
+            }
+            const tripoint_bub_ms cpos = crit.pos_bub( here );
+            if( cpos.z() != center.z() ) {
+                continue;
+            }
+            const point sp = player_to_screen( cpos.xy() );
+            const int bar_w = std::max( 12, tile_width - 6 );
+            const int bar_h = std::max( 3, tile_height / 10 );
+            const int bar_x = sp.x + ( tile_width - bar_w ) / 2;
+            const int bar_y = sp.y + tile_height - bar_h - 1;
+
+            // Subtle target lock highlight frame
+            if( is_locked ) {
+                const int tick = std::max( 4, tile_width / 4 );
+                const SDL_Color lock_col{ 255, 215, 75, 210 };
+                geometry->rect( renderer, SDL_Rect{ sp.x + 1, sp.y + 1, tick, 2 }, lock_col );
+                geometry->rect( renderer, SDL_Rect{ sp.x + 1, sp.y + 1, 2, tick }, lock_col );
+                geometry->rect( renderer, SDL_Rect{ sp.x + tile_width - tick - 1, sp.y + 1, tick, 2 }, lock_col );
+                geometry->rect( renderer, SDL_Rect{ sp.x + tile_width - 3, sp.y + 1, 2, tick }, lock_col );
+            }
+
+            // Posture bar backdrop + fill
+            geometry->rect( renderer, SDL_Rect{ bar_x - 1, bar_y - 1, bar_w + 2, bar_h + 2 },
+                            SDL_Color{ 12, 12, 16, 185 } );
+            const int fill_w = is_staggered ? bar_w :
+                               std::clamp( static_cast<int>( std::round( bar_w * ratio ) ), 1, bar_w );
+            const SDL_Color fill_col = is_staggered
+                                       ? SDL_Color{ 255, 215, 55, 235 }
+                                       : ( ratio < 0.35f ? SDL_Color{ 255, 110, 65, 225 }
+                                           : SDL_Color{ 230, 185, 75, 210 } );
+            geometry->rect( renderer, SDL_Rect{ bar_x, bar_y, fill_w, bar_h }, fill_col );
+        }
+        SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_NONE );
+
+        // Emit floating combat popups (STAGGER!, CRIT!, PARRY!, damage numbers)
+        for( const proc_anim::floating_popup &fp : proc_anim::get_active_popups() ) {
+            if( !here.inbounds( fp.pos_abs ) ) {
+                continue;
+            }
+            const tripoint_bub_ms ppos = here.get_bub( fp.pos_abs );
+            if( ppos.z() != center.z() ) {
+                continue;
+            }
+            int col = 8 + catacurses::white;
+            if( fp.r >= 220 && fp.g >= 180 && fp.b <= 100 ) {
+                col = 8 + catacurses::yellow;
+            } else if( fp.r <= 140 && fp.g >= 180 && fp.b >= 220 ) {
+                col = 8 + catacurses::cyan;
+            } else if( fp.r >= 220 && fp.g <= 140 && fp.b <= 120 ) {
+                col = 8 + catacurses::red;
+            } else if( fp.r >= 180 && fp.b >= 220 ) {
+                col = 8 + catacurses::magenta;
+            }
+            const point sp = player_to_screen( ppos.xy() ) +
+                             point( tile_width / 2, static_cast<int>( fp.offset_y * tile_height ) );
+            overlay_strings.emplace( sp, formatted_text( fp.text, col, direction::NORTH ) );
         }
     }
     // The prompt redraws the UI, so it must run outside every render target scope

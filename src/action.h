@@ -72,6 +72,8 @@ enum action_id : int {
     ACTION_TOGGLE_PRONE,
     /** Open movement mode menu */
     ACTION_OPEN_MOVEMENT,
+    /** Cycle tactical combat stance (Balanced / Aggressive / Guard) */
+    ACTION_CYCLE_COMBAT_STANCE,
     /**@}*/
 
     // Viewport movement actions and related

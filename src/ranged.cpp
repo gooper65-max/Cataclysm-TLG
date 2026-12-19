@@ -43,6 +43,7 @@
 #include "input_context.h"
 #include "item.h"
 #include "item_location.h"
+#include "combat_overhaul.h"
 #include "proc_anim.h"
 #include "itype.h"
 #include "line.h"
@@ -137,6 +138,7 @@ static const efftype_id effect_blind( "blind" );
 static const efftype_id effect_downed( "downed" );
 static const efftype_id effect_hit_by_player( "hit_by_player" );
 static const efftype_id effect_on_roof( "on_roof" );
+static const efftype_id effect_suppressed( "suppressed" );
 static const efftype_id effect_stunned( "stunned" );
 static const efftype_id effect_quadruped_full( "quadruped_full" );
 
@@ -1141,6 +1143,11 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
     itype_id gun_id = gun.typeId();
     int attack_moves = time_to_attack( *this, *gun_id ) +
                        RAS_time( *this, ammo ) + action_time( *this, *gun_id ) ;
+    if( is_avatar() ) {
+        attack_moves = static_cast<int>( std::round(
+                                             attack_moves * combat_overhaul::aim_tier_move_cost_mult(
+                                                 combat_overhaul::get_player_aim_tier() ) ) );
+    }
     skill_id gun_skill = gun.gun_skill();
     add_msg_debug( debugmode::DF_RANGED, "Gun skill (%s) %g", gun_skill.c_str(),
                    get_skill_level( gun_skill ) ) ;
@@ -1176,6 +1183,10 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
 
         weakpoint_attack wp_attack;
         wp_attack.weapon = &gun;
+        if( is_avatar() ) {
+            wp_attack.wp_skill += combat_overhaul::aim_tier_weakpoint_bonus(
+                                      combat_overhaul::get_player_aim_tier() );
+        }
         projectile proj = make_gun_projectile( gun );
         itype_id projectile_use_ammo_id = gun.has_ammo_data() ? gun.ammo_data()->get_id() :
                                           itype_id::NULL_ID();
@@ -1188,6 +1199,18 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
         dispersion_sources dispersion = total_gun_dispersion( gun, recoil_total(), proj.shot_spread );
         // Keeps shooting non-deterministic, but perception helps a lot.
         dispersion.add_range( dispersion_variance() );
+        // Aim tier precision & suppression / partial cover simulation
+        if( is_avatar() ) {
+            dispersion.add_multiplier( combat_overhaul::aim_tier_dispersion_mult(
+                                           combat_overhaul::get_player_aim_tier() ) );
+        }
+        if( has_effect( effect_suppressed ) ) {
+            dispersion.add_range( 120.0 * std::max( 1, get_effect_int( effect_suppressed ) ) );
+        }
+        const int cover_score = combat_overhaul::calc_tile_cover_score( here, pos_bub( here ), aim );
+        if( cover_score > 0 ) {
+            dispersion.add_range( cover_score * 75.0 );
+        }
         // Add dispersion for shooting in close range.
         const Creature *victim = get_creature_tracker().creature_at( target, true );
         if( victim != nullptr ) {
@@ -1222,6 +1245,22 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
             // Todo: Maybe treat stuff like blowgun darts (which do not currently exist) as high velocity for stealth?
             bool low_velocity = gun.has_flag( flag_PRIMITIVE_RANGED_WEAPON );
             hit_entry.first->react_to_ranged( this, low_velocity );
+
+            // Combat overhaul: ranged posture shock, multiversal/sci-fi procs, and diegetic damage popup
+            const int ranged_dmg = hit_entry.second.second;
+            if( ranged_dmg > 0 ) {
+                combat_overhaul::deal_posture_damage( *hit_entry.first, this,
+                                                      std::max( 8, ranged_dmg / 2 ), false );
+                combat_overhaul::apply_multiversal_traits_on_hit( this, &gun, *hit_entry.first, true );
+                if( is_avatar() || get_player_character().sees( here, *hit_entry.first ) ) {
+                    proc_anim::trigger_combat_popup( hit_entry.first->pos_abs(),
+                                                     shot.headshot ? string_format( _( "CRIT! -%d" ), ranged_dmg ) :
+                                                     string_format( "-%d", ranged_dmg ),
+                                                     shot.headshot ? 255 : 245,
+                                                     shot.headshot ? 80 : 230,
+                                                     shot.headshot ? 80 : 195 );
+                }
+            }
         }
         if( shot.headshot ) {
             get_event_bus().send<event_type::character_gets_headshot>( getID() );
@@ -1294,6 +1333,9 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
         if( gun_skill == skill_launcher ) {
             continue; // skip retargeting for launchers
         }
+    }
+    if( curshot > 0 ) {
+        combat_overhaul::apply_ranged_suppression( this, here, aim, gun, curshot );
     }
     // Use different amounts of time depending on the type of gun and our skill
     mod_moves( -attack_moves );
@@ -3145,6 +3187,7 @@ target_handler::trajectory target_ui::run()
                 continue;
             }
             set_last_target();
+            combat_overhaul::set_player_aim_tier( combat_overhaul::aim_tier::quick );
             loop_exit_code = ExitCode::Fire;
             break;
         } else if( action == "AIM" ) {
@@ -3187,6 +3230,11 @@ target_handler::trajectory target_ui::run()
                 continue;
             }
 
+            if( action == "PRECISE_SHOT" ) {
+                combat_overhaul::set_player_aim_tier( combat_overhaul::aim_tier::precise );
+            } else {
+                combat_overhaul::set_player_aim_tier( combat_overhaul::aim_tier::aimed );
+            }
             if( action_aim_and_shoot( action ) ) {
                 loop_exit_code = ExitCode::Fire;
             } else {

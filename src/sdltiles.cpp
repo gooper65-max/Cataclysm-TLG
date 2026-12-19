@@ -80,6 +80,7 @@
 #include "sdl_wrappers.h"
 #include "sdlsound.h"
 #include "string_formatter.h"
+#include "touch_hud.h"
 #include "uistate.h"
 #include "ui_manager.h"
 #include "wcwidth.h"
@@ -809,6 +810,8 @@ static const SDL_Color &color_as_sdl( const unsigned char color )
 void draw_terminal_size_preview();
 void draw_quick_shortcuts();
 void draw_virtual_joystick();
+void draw_dynamic_touch_hud();
+bool is_dynamic_touch_hud_active();
 
 static bool quick_shortcuts_enabled = true;
 
@@ -912,9 +915,10 @@ SDL_Rect get_android_render_rect( float DisplayBufferWidth, float DisplayBufferH
         }
     }
 
-    // Reserve the on-screen shortcut strip along the bottom unless it overlaps.
+    // Reserve the on-screen shortcut strip along the bottom unless it overlaps or Dynamic HUD is active.
     // Keep at least one row so the aspect math never divides by a zero height.
-    if( !get_option<bool>( "ANDROID_SHORTCUT_OVERLAP" ) && quick_shortcuts_enabled ) {
+    if( !get_option<bool>( "ANDROID_SHORTCUT_OVERLAP" ) && quick_shortcuts_enabled &&
+        !is_dynamic_touch_hud_active() ) {
         bounds.h = std::max( 1, bounds.h - get_option<int>( "ANDROID_SHORTCUT_HEIGHT" ) );
     }
 
@@ -1052,10 +1056,14 @@ void refresh_display()
 #endif
 #if defined(__ANDROID__)
     draw_terminal_size_preview();
-    if( g ) {
-        draw_quick_shortcuts();
+    if( g && is_dynamic_touch_hud_active() ) {
+        draw_dynamic_touch_hud();
+    } else {
+        if( g ) {
+            draw_quick_shortcuts();
+        }
+        draw_virtual_joystick();
     }
-    draw_virtual_joystick();
 #endif
     draw_gamepad_radial_menu();
     RenderPresent( renderer );
@@ -4520,6 +4528,7 @@ static bool is_three_finger_touch = false;
 // did this touch start on a quick shortcut?
 static bool is_quick_shortcut_touch = false;
 static bool quick_shortcuts_toggle_handled = false;
+static std::optional<point> android_touch_mouse_pos;
 // the current finger repeat delay - will be somewhere between the min/max values depending on user input
 uint32_t finger_repeat_delay = 500;
 // should we make sure the sdl surface is visible? set to true whenever the SDL window is shown.
@@ -5135,6 +5144,72 @@ void draw_virtual_joystick()
     RenderCopy( renderer, touch_joystick, NULL, &dstrect );
 
 }
+
+static touch_hud::hud_env build_touch_hud_env()
+{
+    touch_hud::hud_env env;
+    env.window_w = WindowWidth;
+    env.window_h = WindowHeight;
+    env.density_scale = android_get_display_density() / 3.0f;
+    env.input_category = touch_input_context.get_category();
+    env.hud_visible = quick_shortcuts_enabled;
+    env.ime_visible = android_keyboard_occludes_shortcuts();
+    return env;
+}
+
+bool is_dynamic_touch_hud_active()
+{
+    return touch_hud::is_active_for_category( touch_input_context.get_category() );
+}
+
+static std::optional<tripoint_bub_ms> resolve_tap_map_tile( const float x, const float y )
+{
+    if( !g || !g->w_terrain || !use_tiles || !tilecontext ) {
+        return std::nullopt;
+    }
+    const SDL_Point buf_pt = window_to_display_buffer_coords(
+                                 SDL_Point{ static_cast<int>( x ), static_cast<int>( y ) } );
+    const window_dimensions dim = get_window_dimensions( g->w_terrain );
+    const point win_min = dim.window_pos_pixel;
+    const point win_size = dim.window_size_pixel;
+    const point logical_pt( buf_pt.x, buf_pt.y );
+    const half_open_rectangle<point> win_bounds( win_min, win_min + win_size );
+    if( !win_bounds.contains( logical_pt ) ) {
+        return std::nullopt;
+    }
+    const point screen_pos = logical_pt - win_min;
+    const point tile_sz( tilecontext->get_tile_width(), tilecontext->get_tile_height() );
+    if( tile_sz.x <= 0 || tile_sz.y <= 0 ) {
+        return std::nullopt;
+    }
+    const point_bub_ms p = cata_tiles::screen_to_player(
+                               screen_pos, tile_sz, win_size, point_bub_ms::zero,
+                               g->is_tileset_isometric() );
+    return tripoint_bub_ms( p, get_map().get_abs_sub().z() );
+}
+
+void draw_dynamic_touch_hud()
+{
+    const touch_hud::hud_env env = build_touch_hud_env();
+    touch_hud::draw( renderer, env,
+    []( const std::string & text, const int cx, const int cy, const int max_w, const int max_h,
+        const int color_idx, const float opacity ) {
+        if( !font || text.empty() || font->width <= 0 || font->height <= 0 ) {
+            return;
+        }
+        const int text_cols = std::max( 1, utf8_width( text ) );
+        const float sx = static_cast<float>( max_w ) / static_cast<float>( font->width * text_cols );
+        const float sy = static_cast<float>( max_h ) / static_cast<float>( font->height );
+        const float scale = std::clamp( std::min( sx, sy ), 0.5f, 4.0f );
+        RenderSetScale( renderer, scale, scale );
+        const int draw_x = static_cast<int>( ( static_cast<float>( cx ) -
+                                               ( font->width * text_cols * scale ) * 0.5f ) / scale );
+        const int draw_y = static_cast<int>( ( static_cast<float>( cy ) -
+                                               ( font->height * scale ) * 0.5f ) / scale );
+        font->OutputChar( renderer, text, point( draw_x, draw_y ), color_idx, opacity );
+        RenderSetScale( renderer, 1.0f, 1.0f );
+    } );
+}
 #endif
 
 #ifndef M_PI
@@ -5699,11 +5774,19 @@ static void CheckMessages()
             }
         }
 
-        // Handle repeating inputs from touch + holds
-        if( !is_quick_shortcut_touch && !is_two_finger_touch && !is_three_finger_touch &&
-            finger_down_time > 0 &&
-            ticks - finger_down_time > static_cast<uint32_t>
-            ( get_option<int>( "ANDROID_INITIAL_DELAY" ) ) ) {
+        // Handle repeating inputs from Dynamic Touch HUD D-Pad holds
+        if( is_dynamic_touch_hud_active() && touch_hud::is_hud_touch_active() &&
+            !is_two_finger_touch && !is_three_finger_touch ) {
+            const touch_hud::hud_env env = build_touch_hud_env();
+            if( std::optional<input_event> dpad_ev = touch_hud::poll_dpad_repeat( env, ticks ) ) {
+                last_input = *dpad_ev;
+                needupdate = true;
+                ui_manager::redraw_invalidated();
+            }
+        } else if( !is_quick_shortcut_touch && !is_two_finger_touch && !is_three_finger_touch &&
+                   finger_down_time > 0 &&
+                   ticks - finger_down_time > static_cast<uint32_t>
+                   ( get_option<int>( "ANDROID_INITIAL_DELAY" ) ) ) {
             if( ticks - finger_repeat_time > finger_repeat_delay ) {
                 handle_finger_input( ticks );
                 finger_repeat_time = ticks;
@@ -6059,13 +6142,19 @@ static void CheckMessages()
                 case CATA_FINGERMOTION: {
                     const int slot = finger_slot_for( GetFingerID( ev ), false );
                     if( slot == 0 ) {
+                        finger_curr_x = GetFingerX( ev, WindowWidth );
+                        finger_curr_y = GetFingerY( ev, WindowHeight );
+                        if( is_dynamic_touch_hud_active() && touch_hud::is_hud_touch_active() ) {
+                            touch_hud::handle_finger_motion( build_touch_hud_env(), finger_curr_x, finger_curr_y, ticks );
+                            needupdate = true;
+                            ui_manager::redraw_invalidated();
+                            break;
+                        }
                         if( !is_quick_shortcut_touch ) {
                             update_finger_repeat_delay();
                         }
                         needupdate = true; // ensure virtual joystick and quick shortcuts redraw as we interact
                         ui_manager::redraw_invalidated();
-                        finger_curr_x = GetFingerX( ev, WindowWidth );
-                        finger_curr_y = GetFingerY( ev, WindowHeight );
 
                         if( get_option<bool>( "ANDROID_VIRTUAL_JOYSTICK_FOLLOW" ) && !is_two_finger_touch &&
                             !is_three_finger_touch ) {
@@ -6097,7 +6186,13 @@ static void CheckMessages()
                         finger_down_y = finger_curr_y = GetFingerY( ev, WindowHeight );
                         finger_down_time = ticks;
                         finger_repeat_time = 0;
-                        is_quick_shortcut_touch = get_quick_shortcut_under_finger() != NULL;
+                        if( is_dynamic_touch_hud_active() ) {
+                            const bool hud_hit = touch_hud::handle_finger_down( build_touch_hud_env(),
+                                                 finger_down_x, finger_down_y, ticks );
+                            is_quick_shortcut_touch = hud_hit;
+                        } else {
+                            is_quick_shortcut_touch = get_quick_shortcut_under_finger() != NULL;
+                        }
                         if( !is_quick_shortcut_touch ) {
                             update_finger_repeat_delay();
                         }
@@ -6123,7 +6218,17 @@ static void CheckMessages()
                     if( slot == 0 ) {
                         finger_curr_x = GetFingerX( ev, WindowWidth );
                         finger_curr_y = GetFingerY( ev, WindowHeight );
-                        if( is_quick_shortcut_touch ) {
+                        bool hud_consumed = false;
+                        if( is_dynamic_touch_hud_active() && touch_hud::is_hud_touch_active() ) {
+                            std::optional<input_event> hud_ev = touch_hud::handle_finger_up(
+                                                                    build_touch_hud_env(), finger_curr_x, finger_curr_y, ticks, hud_consumed );
+                            if( hud_ev ) {
+                                last_input = *hud_ev;
+                            }
+                        }
+                        if( hud_consumed ) {
+                            // Handled by Dynamic Touch HUD button or D-Pad
+                        } else if( is_quick_shortcut_touch ) {
                             input_event *quick_shortcut = get_quick_shortcut_under_finger();
                             if( quick_shortcut ) {
                                 last_input = *quick_shortcut;
@@ -6275,7 +6380,28 @@ static void CheckMessages()
 
                             } else if( ticks - finger_down_time <= static_cast<uint32_t>(
                                            get_option<int>( "ANDROID_INITIAL_DELAY" ) ) ) {
-                                handle_finger_input( ticks );
+                                const float dx_tap = finger_curr_x - finger_down_x;
+                                const float dy_tap = finger_curr_y - finger_down_y;
+                                const float tap_dist = std::sqrt( dx_tap * dx_tap + dy_tap * dy_tap );
+                                const float deadzone_px = get_option<float>( "ANDROID_DEADZONE_RANGE" ) *
+                                                          std::max( WindowWidth, WindowHeight );
+                                if( is_dynamic_touch_hud_active() && tap_dist <= deadzone_px ) {
+                                    const std::optional<tripoint_bub_ms> map_tile =
+                                        resolve_tap_map_tile( finger_curr_x, finger_curr_y );
+                                    const std::optional<input_event> tap_ev =
+                                        touch_hud::handle_map_tap( build_touch_hud_env(), map_tile, ticks );
+                                    if( tap_ev ) {
+                                        last_input = *tap_ev;
+                                        if( last_input.type == input_event_t::mouse ) {
+                                            const SDL_Point buf_pt = window_to_display_buffer_coords(
+                                                                         SDL_Point{ static_cast<int>( finger_curr_x ),
+                                                                                    static_cast<int>( finger_curr_y ) } );
+                                            android_touch_mouse_pos = point( buf_pt.x, buf_pt.y );
+                                        }
+                                    }
+                                } else {
+                                    handle_finger_input( ticks );
+                                }
                             }
                         }
                         third_finger_down_x = third_finger_curr_x = second_finger_down_x = second_finger_curr_x =
@@ -6771,11 +6897,24 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
     // display_buffer coords so canonical gameplay picking matches the
     // domain tile draws use.
     {
+#if defined(__ANDROID__)
+        if( android_touch_mouse_pos ) {
+            last_input.mouse_pos = *android_touch_mouse_pos;
+            android_touch_mouse_pos.reset();
+        } else {
+            point raw;
+            GetMouseState( &raw.x, &raw.y );
+            const SDL_Point buf_pt = window_to_display_buffer_coords( SDL_Point{ raw.x, raw.y } );
+            last_input.mouse_pos.x = buf_pt.x;
+            last_input.mouse_pos.y = buf_pt.y;
+        }
+#else
         point raw;
         GetMouseState( &raw.x, &raw.y );
         const SDL_Point buf_pt = window_to_display_buffer_coords( SDL_Point{ raw.x, raw.y } );
         last_input.mouse_pos.x = buf_pt.x;
         last_input.mouse_pos.y = buf_pt.y;
+#endif
     }
     if( last_input.type == input_event_t::keyboard_char ) {
         previously_pressed_key = last_input.get_first_input();

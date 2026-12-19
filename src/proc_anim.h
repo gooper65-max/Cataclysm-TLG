@@ -61,10 +61,33 @@ void tick();
 // Automatically triggers a juicy walk glide + step-hop + waddle when moving 1-2 tiles.
 void observe_creature_pos( const Creature *c, const tripoint_abs_ms &pos_abs );
 
+enum class flash_style : int {
+    standard_hit = 0,
+    crit_weakpoint,
+    posture_break,
+    guard_block,
+    scifi_emp,
+    alien_phase
+};
+
+struct floating_popup {
+    tripoint_abs_ms pos_abs;
+    std::string text;
+    uint8_t r = 255;
+    uint8_t g = 255;
+    uint8_t b = 255;
+    // Vertical float offset in tiles (negative = upward)
+    float offset_y = 0.0f;
+    float alpha = 1.0f;
+};
+
 // Trigger combat/action animations
 void trigger_melee_lunge( const Creature *attacker, const tripoint_abs_ms &attacker_pos,
                           const tripoint_abs_ms &target_pos, bool is_visible_combat );
 void trigger_hit_reaction( const Creature *target, bool is_crit, bool is_player_hit );
+void trigger_tinted_hit_reaction( const Creature *target, flash_style style, bool is_player_hit );
+void trigger_combat_popup( const tripoint_abs_ms &pos_abs, const std::string &text,
+                           uint8_t r, uint8_t g, uint8_t b );
 void trigger_ranged_recoil( const Creature *shooter, const tripoint_abs_ms &shooter_pos,
                             const tripoint_abs_ms &target_pos );
 void trigger_death_ghost( const Creature *victim, const tripoint_abs_ms &pos_abs,
@@ -81,6 +104,9 @@ sprite_transform get_creature_transform( const Creature *c );
 
 // Query active death ghosts to draw on the map
 std::vector<death_ghost_draw> get_active_death_ghosts();
+
+// Query active floating combat popups to draw over map tiles
+std::vector<floating_popup> get_active_popups();
 
 // Query current camera shake offset in pixels (scaled by tile_width)
 point get_camera_shake_px( int tile_width );
