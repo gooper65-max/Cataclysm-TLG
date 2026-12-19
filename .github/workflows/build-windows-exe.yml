@@ -50,11 +50,17 @@ jobs:
           Copy-Item cataclysm-tlg-tiles.exe win-bin/
           $roots = @('.', 'msvc-full-features', 'msvc-full-features\vcpkg_installed\x64-windows-static\bin')
           $patterns = @('mpg123*.dll', 'libmpg123*.dll', 'out123*.dll', 'libout123*.dll', 'syn123*.dll', 'libsyn123*.dll')
+          $staged = @{}
           foreach ($r in $roots) {
             if (Test-Path $r) {
               foreach ($p in $patterns) {
-                Get-ChildItem -Path $r -Filter $p -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
-                  Copy-Item $_.FullName win-bin/ -Force
+                Get-ChildItem -Path $r -Filter $p -Recurse -ErrorAction SilentlyContinue | Where-Object {
+                  $_.FullName -notlike '*\win-bin\*'
+                } | ForEach-Object {
+                  if (-not $staged.ContainsKey($_.Name)) {
+                    Copy-Item $_.FullName win-bin/ -Force
+                    $staged[$_.Name] = $true
+                  }
                 }
               }
             }
