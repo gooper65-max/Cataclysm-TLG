@@ -3492,15 +3492,25 @@ bool cata_tiles::draw_sprite_at(
                                       m_cur_anim->alpha < 0.999f );
     if( proc_custom_render ) {
         const float f = std::clamp( m_cur_anim->flash_strength, 0.0f, 1.0f );
-        const uint8_t cr = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_r * f ) );
-        const uint8_t cg = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_g * f ) );
-        const uint8_t cb = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_b * f ) );
-        const uint8_t ca = static_cast<uint8_t>( std::lround( std::clamp( m_cur_anim->alpha, 0.0f, 1.0f ) * 255.0f ) );
-        SetTextureColorMod( sprite_tex->get_texture_ptr(), cr, cg, cb );
-        SetTextureAlphaMod( sprite_tex->get_texture_ptr(), ca );
+        const bool do_color_mod = !shader_bound && f > 0.01f;
+        const bool do_alpha_mod = m_cur_anim->alpha < 0.999f;
+        if( do_color_mod ) {
+            const uint8_t cr = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_r * f ) );
+            const uint8_t cg = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_g * f ) );
+            const uint8_t cb = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_b * f ) );
+            SetTextureColorMod( sprite_tex->get_texture_ptr(), cr, cg, cb );
+        }
+        if( do_alpha_mod ) {
+            const uint8_t ca = static_cast<uint8_t>( std::lround( std::clamp( m_cur_anim->alpha, 0.0f, 1.0f ) * 255.0f ) );
+            SetTextureAlphaMod( sprite_tex->get_texture_ptr(), ca );
+        }
         ret = sprite_tex->render_copy_ex( renderer, &destination, render_angle, nullptr, render_flip );
-        SetTextureColorMod( sprite_tex->get_texture_ptr(), 255, 255, 255 );
-        SetTextureAlphaMod( sprite_tex->get_texture_ptr(), 255 );
+        if( do_color_mod ) {
+            SetTextureColorMod( sprite_tex->get_texture_ptr(), 255, 255, 255 );
+        }
+        if( do_alpha_mod ) {
+            SetTextureAlphaMod( sprite_tex->get_texture_ptr(), 255 );
+        }
     } else if( lit_sprite ) {
         bool standing = false;
         if( !lit_per_tile ) {

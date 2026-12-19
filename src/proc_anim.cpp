@@ -267,8 +267,9 @@ void observe_creature_pos( const Creature *c, const tripoint_abs_ms &pos_abs )
 
         st.step_parity = 1 - st.step_parity;
         st.walk.active = true;
-        st.walk.start = now;
-        st.walk.duration_ms = scaled_duration( 140.0f );
+        // Slight 18ms lead-in so even the very first rendered frame shows lift & lean
+        st.walk.start = now - std::chrono::milliseconds( 18 );
+        st.walk.duration_ms = scaled_duration( 220.0f );
         st.walk.from_dx = std::clamp( static_cast<float>( -delta.x ) + carry_x, -2.0f, 2.0f );
         st.walk.from_dy = std::clamp( static_cast<float>( -delta.y ) + carry_y, -2.0f, 2.0f );
         st.walk.tilt_sign = ( st.step_parity == 0 ) ? 1.0f : -1.0f;
@@ -297,8 +298,8 @@ void trigger_melee_lunge( const Creature *attacker, const tripoint_abs_ms &attac
     const float ny = len > 0.001f ? static_cast<float>( d.y ) / len : 0.0f;
 
     st.lunge.active = true;
-    st.lunge.start = now;
-    st.lunge.duration_ms = scaled_duration( 155.0f );
+    st.lunge.start = now - std::chrono::milliseconds( 15 );
+    st.lunge.duration_ms = scaled_duration( 220.0f );
     st.lunge.dir_x = nx;
     st.lunge.dir_y = ny;
 
@@ -645,7 +646,7 @@ void run_combat_beat()
     if( !is_enabled() ) {
         return;
     }
-    const float beat_ms = scaled_duration( 95.0f );
+    const float beat_ms = scaled_duration( 70.0f );
     const time_pt start = clock_t::now();
     while( elapsed_ms( start, clock_t::now() ) < beat_ms ) {
         SDL_PumpEvents();
@@ -654,7 +655,7 @@ void run_combat_beat()
         }
         ui_manager::redraw_invalidated();
         refresh_display();
-        SDL_Delay( 14 );
+        SDL_Delay( 20 );
     }
 #endif
 }

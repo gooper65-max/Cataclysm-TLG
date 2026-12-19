@@ -22,7 +22,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gettext ccache
 
-      - name: Build arm64-v8a Experimental Debug APK
+      - name: Build arm64-v8a Experimental Release APK
         working-directory: ./android
         run: |
           chmod +x gradlew
@@ -31,10 +31,10 @@ jobs:
             -Pabi_arm_64=true \
             -Pabi_x86_32=false \
             -Pabi_x86_64=false \
-            assembleExperimentalDebug
+            assembleExperimentalRelease
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: ctlg-custom-arm64-v8a-apk
-          path: android/app/build/outputs/apk/experimental/debug/*.apk
+          path: android/app/build/outputs/apk/experimental/release/*.apk
