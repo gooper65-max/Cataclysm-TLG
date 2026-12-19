@@ -17,10 +17,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Install gettext
+      - name: Install gettext and ccache
         run: |
           sudo apt-get update
-          sudo apt-get install -y gettext
+          sudo apt-get install -y gettext ccache
 
       - name: Build arm64-v8a Experimental Debug APK
         working-directory: ./android
