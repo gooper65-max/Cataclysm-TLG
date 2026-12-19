@@ -1737,6 +1737,16 @@ void options_manager::add_options_general()
              true
            );
 
+        add( "DYNAMIC_LOOT_RARITY", page_id, to_translation( "Dynamic loot rarity tiers" ),
+             to_translation( "If true, weapons and armor roll Common through Mythic rarity tiers with scaled stats and perks (always active in Battle Royale)." ),
+             true
+           );
+
+        add( "RARE_RANGED_LOOT", page_id, to_translation( "Rare ranged weapons and ammo" ),
+             to_translation( "If true, world-spawned firearms are reduced by ~85% and ammo stacks are scarce (always active in Battle Royale)." ),
+             false
+           );
+
         add( "NEMESIS_SYSTEM", page_id, to_translation( "Nemesis system" ),
              to_translation( "If true, elite survivors and apex creatures can rise as recurring Nemesis rivals with scars, adaptations, and hunting behavior." ),
              true

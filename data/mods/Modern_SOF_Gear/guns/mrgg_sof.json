@@ -1,0 +1,55 @@
+[
+  {
+    "id": "mrgg_a_sof",
+    "looks_like": "m110a1",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "copy-from": "mrgg_a",
+    "//": "Tricked-out assaulter MRGG-A. No rename: it shares the base MRGG-A name. The kit is purely a function of the installed default_mods (all removable/swappable), so a player-built copy and this spawned one are identical.",
+    "description": "A special operations configuration of the MRGG-A Assaulter, set up exactly the way a door-kicker would run it: a grippod up front, a holographic sight backed by a flip-to-side magnifier, a short suppressor, a weapon light, and an aiming laser on the rails.  Ready to fight straight out of the case.",
+    "price_postapoc": "140 USD",
+    "valid_mod_locations": [
+      [ "accessories", 4 ],
+      [ "barrel", 1 ],
+      [ "bore", 1 ],
+      [ "brass catcher", 1 ],
+      [ "grip", 1 ],
+      [ "iron sights", 1 ],
+      [ "magnifier", 1 ],
+      [ "mechanism", 4 ],
+      [ "muzzle", 1 ],
+      [ "rail", 4 ],
+      [ "sights", 1 ],
+      [ "sling", 1 ],
+      [ "stock", 1 ],
+      [ "underbarrel", 2 ]
+    ],
+    "default_mods": [ "grippod", "holo_sight", "holo_magnifier", "suppressor_short", "flashlight_mod", "rail_laser_sight" ]
+  },
+  {
+    "id": "mrgg_s_sof",
+    "looks_like": "m110a1",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "copy-from": "mrgg_s",
+    "//": "Tricked-out sniper MRGG-S. No rename: shares the base MRGG-S name; the config is defined entirely by the removable default_mods.",
+    "description": "A special operations configuration of the MRGG-S Sniper variant, kitted for precision work: a bipod, a high-end variable rifle scope, a full-size suppressor, an aiming laser, and a tuned match trigger.  Reach out and touch something.",
+    "price_postapoc": "170 USD",
+    "valid_mod_locations": [
+      [ "accessories", 4 ],
+      [ "barrel", 1 ],
+      [ "bore", 1 ],
+      [ "brass catcher", 1 ],
+      [ "grip", 1 ],
+      [ "iron sights", 1 ],
+      [ "mechanism", 4 ],
+      [ "muzzle", 1 ],
+      [ "rail", 4 ],
+      [ "sights", 1 ],
+      [ "sling", 1 ],
+      [ "stock", 1 ],
+      [ "underbarrel", 1 ]
+    ],
+    "default_mods": [ "bipod", "rifle_scope_high_end_mount", "suppressor", "rail_laser_sight", "match_trigger" ]
+  }
+]

@@ -1,0 +1,735 @@
+[
+  {
+    "id": "mon_forest_raptor",
+    "type": "MONSTER",
+    "name": { "str": "forest raptor" },
+    "description": "A large, upright walking lizard with powerful hind legs. Its eyes appear alert, but not aggressive. Once tamed, it would surely make a loyal companion.",
+    "default_faction": "forest",
+    "bodytype": "kangoroo",
+    "categories": ["WILDLIFE"],
+    "species": ["RAPTOR"],
+    "volume": "455000 ml",
+    "weight": "460 kg",
+    "hp": 220,
+    "speed": 240,
+    "attack_cost": 200,
+    "material": ["flesh"],
+    "symbol": "R",
+    "color": "brown",
+    "morale": 100,
+    "aggression": 10,
+    "aggro_character": false,
+    "melee_skill": 4,
+    "melee_dice": 2,
+    "melee_dice_sides": 6,
+    "vision_day": 32,
+    "vision_night": 4,
+    "melee_damage": [{ "damage_type": "cut", "amount": 4 }],
+    "dodge": 4,
+    "stomach_size": 8500,
+    "regenerates": 0,
+    "regeneration_modifiers": [
+      ["critter_well_fed", 2]
+    ],
+    "path_settings": { "max_dist": 20, "avoid_dangerous_fields": true, "avoid_sharp": true },
+    "anger_triggers": ["FRIEND_ATTACKED", "HURT"],
+    "fear_triggers": ["FIRE", "SOUND"],
+    "placate_triggers": ["PLAYER_WEAK"],
+    "dissect": "dissect_naturis_sample_normal",
+    "families": ["prof_intro_biology", "prof_physiology", "prof_field_research", "prof_wp_mythic"],
+    "reproduction": { "baby_egg": "egg_forest_raptor", "baby_count": 1, "baby_timer": 30 },
+    "baby_flags": ["AUTUMN"],
+    "upgrades": {
+      "half_life": 90,
+      "into_group": "GROUP_RAPTOR_UPGRADES"
+    },
+    "biosignature": { "biosig_item": "feces_manure", "biosig_timer": 20 },
+    "chat_topics": ["TALK_RAPTOR"],
+    "special_attacks": [
+      ["EAT_CARRION", 100],
+      {
+        "id": "raptor_idle_sound",
+        "type": "spell",
+        "spell_data": { "id": "raptor_idle_sound" },
+        "cooldown": 1200,
+        "allow_no_target": true,
+        "monster_message": "",
+        "condition": {
+          "not": {
+            "u_has_effect": "shut_up"
+          }
+        }
+      },
+      {
+        "id": "bite_grab",
+        "cooldown": 20,
+        "damage_max_instance": [{ "damage_type": "stab", "amount": 15, "armor_multiplier": 0.1 }],
+        "effects": [{ "id": "venom_dmg", "duration": 1200 }, { "id": "venom_weaken", "duration": 3000 }],
+        "infection_chance": 30
+      },
+      {
+        "type": "leap",
+        "cooldown": 15,
+        "max_range": 5,
+        "allow_no_target": true,
+        "condition": {
+          "u_has_effect": "pet_martial_art"
+        }
+      },
+      {
+        "id": "defensive_stance",
+        "type": "spell",
+        "spell_data": { "id": "defensive_stance" },
+        "monster_message": "The %s adopts a defensive stance.",
+        "cooldown": 80,
+        "allow_no_target": true,
+        "condition": {
+          "and": [{ "not": { "u_has_effect": "effect_defensive_stance" } }, { "u_has_effect": "pet_martial_art_defensive" }, {
+            "math": ["u_hp('ALL') <= 180"]
+          }]
+        }
+      }
+    ],
+    "emit_fields": [
+    {
+      "emit_id": "raptor_track",
+      "delay": "1 s"
+    }],
+    "petfood": {
+      "food": ["RAPTORFOOD"],
+      "feed": "The %s seems to like you!  It lets you pat its head and seems friendly.",
+      "pet": "The %s snaps briefly at you before nestling his head against your chest."
+    },
+    "mountable_weight_ratio": 0.33,
+    "flags": [
+      "SEES",
+      "HEARS",
+      "SMELLS",
+      "CANPLAY",
+      "DOGFOOD",
+      "PET_MOUNTABLE",
+      "PATH_AVOID_DANGER",
+      "WARM",
+      "SWIMS",
+      "EATS",
+      "CORNERED_FIGHTER",
+      "BELLYUP",
+      "GOODHEARING"
+    ],
+    "armor": { "bash": 1, "cut": 2, "electric": 1 }
+  },
+  {
+    "id": "mon_static_raptor",
+    "type": "MONSTER",
+    "name": { "str": "static raptor" },
+    "description": "A large, upright walking lizard with powerful hind legs. Its eyes appear alert, but not aggressive. Once tamed, it would surely make a loyal companion.",
+    "default_faction": "forest",
+    "bodytype": "kangoroo",
+    "categories": ["WILDLIFE"],
+    "species": ["RAPTOR"],
+    "volume": "455000 ml",
+    "weight": "460 kg",
+    "hp": 220,
+    "speed": 240,
+    "attack_cost": 200,
+    "material": ["flesh"],
+    "symbol": "R",
+    "color": "brown",
+    "morale": 80,
+    "aggression": 10,
+    "aggro_character": false,
+    "melee_skill": 6,
+    "melee_dice": 2,
+    "melee_dice_sides": 7,
+    "vision_day": 32,
+    "vision_night": 4,
+    "melee_damage": [{ "damage_type": "cut", "amount": 5 }],
+    "dodge": 4,
+    "stomach_size": 9000,
+    "regenerates": 0,
+    "regeneration_modifiers": [
+      ["critter_well_fed", 2]
+    ],
+    "path_settings": { "max_dist": 20, "avoid_dangerous_fields": true, "avoid_sharp": true },
+    "anger_triggers": ["FRIEND_ATTACKED", "HURT"],
+    "fear_triggers": ["FIRE", "SOUND"],
+    "placate_triggers": ["PLAYER_WEAK"],
+    "dissect": "dissect_naturis_sample_normal",
+    "families": ["prof_intro_biology", "prof_physiology", "prof_field_research", "prof_wp_mythic"],
+    "reproduction": { "baby_egg": "egg_forest_raptor", "baby_count": 1, "baby_timer": 30 },
+    "baby_flags": ["AUTUMN"],
+    "biosignature": { "biosig_item": "feces_manure", "biosig_timer": 20 },
+    "chat_topics": ["TALK_RAPTOR"],
+    "special_attacks": [
+      ["EAT_CARRION", 100],
+      { "id": "longswipe" },
+      {
+        "id": "raptor_idle_sound",
+        "type": "spell",
+        "spell_data": { "id": "raptor_idle_sound" },
+        "cooldown": 1200,
+        "allow_no_target": true,
+        "monster_message": "",
+        "condition": {
+          "not": {
+            "u_has_effect": "shut_up"
+          }
+        }
+      },
+      {
+        "id": "bite_grab",
+        "cooldown": 20,
+        "damage_max_instance": [{ "damage_type": "stab", "amount": 15, "armor_multiplier": 0.1 }],
+        "effects": [{ "id": "venom_dmg", "duration": 1200 }, { "id": "venom_weaken", "duration": 3000 }],
+        "infection_chance": 30
+      },
+      {
+        "type": "leap",
+        "cooldown": 15,
+        "max_range": 5,
+        "allow_no_target": true,
+        "condition": {
+          "u_has_effect": "pet_martial_art"
+        }
+      },
+      {
+        "id": "defensive_stance",
+        "type": "spell",
+        "spell_data": { "id": "defensive_stance" },
+        "monster_message": "The %s adopts a defensive stance.",
+        "cooldown": 80,
+        "allow_no_target": true,
+        "condition": {
+          "and": [{ "not": { "u_has_effect": "effect_defensive_stance" } }, { "u_has_effect": "pet_martial_art_defensive" }, {
+            "math": ["u_hp('ALL') <= 180"]
+          }]
+        }
+      }
+    ],
+    "emit_fields": [
+    {
+      "emit_id": "raptor_track",
+      "delay": "1 s"
+    }],
+    "special_when_hit": ["ZAPBACK", 30],
+    "petfood": {
+      "food": ["RAPTORFOOD"],
+      "feed": "The %s seems to like you!  It lets you pat its head and seems friendly.",
+      "pet": "The %s snaps briefly at you before nestling his head against your chest."
+    },
+    "mountable_weight_ratio": 0.33,
+    "flags": [
+      "SEES",
+      "HEARS",
+      "SMELLS",
+      "CANPLAY",
+      "DOGFOOD",
+      "HIT_AND_RUN",
+      "PET_MOUNTABLE",
+      "PATH_AVOID_DANGER",
+      "WARM",
+      "EATS",
+      "SWIMS",
+      "CORNERED_FIGHTER",
+      "BELLYUP",
+      "GOODHEARING"
+    ],
+    "armor": { "bash": 2, "cut": 2, "bullet": 1, "electric": 4 }
+  },
+  {
+    "id": "mon_crystal_raptor",
+    "type": "MONSTER",
+    "name": { "str": "crystal raptor" },
+    "description": "A large, upright walking lizard with powerful hind legs. Its eyes appear alert, but not aggressive. Once tamed, it would surely make a loyal companion.",
+    "default_faction": "forest",
+    "bodytype": "kangoroo",
+    "categories": ["WILDLIFE"],
+    "species": ["RAPTOR"],
+    "volume": "455000 ml",
+    "weight": "460 kg",
+    "hp": 260,
+    "speed": 240,
+    "attack_cost": 200,
+    "material": ["flesh"],
+    "symbol": "R",
+    "color": "brown",
+    "morale": 100,
+    "aggression": 20,
+    "aggro_character": false,
+    "melee_skill": 5,
+    "melee_dice": 2,
+    "melee_dice_sides": 6,
+    "vision_day": 32,
+    "vision_night": 4,
+    "melee_damage": [{ "damage_type": "cut", "amount": 4 }],
+    "dodge": 2,
+    "stomach_size": 9000,
+    "regenerates": 0,
+    "regeneration_modifiers": [
+      ["critter_well_fed", 2]
+    ],
+    "path_settings": { "max_dist": 20, "avoid_dangerous_fields": true, "avoid_sharp": true },
+    "anger_triggers": ["FRIEND_ATTACKED", "HURT"],
+    "fear_triggers": ["FIRE", "SOUND"],
+    "placate_triggers": ["PLAYER_WEAK"],
+    "dissect": "dissect_naturis_sample_normal",
+    "families": ["prof_intro_biology", "prof_physiology", "prof_field_research", "prof_wp_mythic"],
+    "reproduction": { "baby_egg": "egg_forest_raptor", "baby_count": 1, "baby_timer": 30 },
+    "baby_flags": ["AUTUMN"],
+    "biosignature": { "biosig_item": "feces_manure", "biosig_timer": 20 },
+    "chat_topics": ["TALK_RAPTOR"],
+    "special_attacks": [
+      ["EAT_CARRION", 100],
+      {
+        "id": "raptor_idle_sound",
+        "type": "spell",
+        "spell_data": { "id": "raptor_idle_sound" },
+        "cooldown": 1200,
+        "allow_no_target": true,
+        "monster_message": "",
+        "condition": {
+          "not": {
+            "u_has_effect": "shut_up"
+          }
+        }
+      },
+      {
+        "id": "bite_grab",
+        "cooldown": 20,
+        "damage_max_instance": [{ "damage_type": "stab", "amount": 20, "armor_multiplier": 0.1 }],
+        "effects": [{ "id": "venom_dmg", "duration": 1200 }, { "id": "venom_weaken", "duration": 3000 }],
+        "infection_chance": 30
+      },
+      {
+        "type": "leap",
+        "cooldown": 15,
+        "max_range": 5,
+        "allow_no_target": true,
+        "condition": {
+          "u_has_effect": "pet_martial_art"
+        }
+      },
+      {
+        "id": "defensive_stance",
+        "type": "spell",
+        "spell_data": { "id": "defensive_stance" },
+        "monster_message": "The %s adopts a defensive stance.",
+        "cooldown": 80,
+        "allow_no_target": true,
+        "condition": {
+          "and": [{ "not": { "u_has_effect": "effect_defensive_stance" } }, { "u_has_effect": "pet_martial_art_defensive" }, {
+            "math": ["u_hp('ALL') <= 180"]
+          }]
+        }
+      }
+    ],
+    "emit_fields": [
+    {
+      "emit_id": "raptor_track",
+      "delay": "1 s"
+    }],
+    "petfood": {
+      "food": ["RAPTORFOOD"],
+      "feed": "The %s seems to like you!  It lets you pat its head and seems friendly.",
+      "pet": "The %s snaps briefly at you before nestling his head against your chest."
+    },
+    "mountable_weight_ratio": 0.33,
+    "flags": [
+      "SEES",
+      "HEARS",
+      "SMELLS",
+      "CANPLAY",
+      "DOGFOOD",
+      "HIT_AND_RUN",
+      "PET_MOUNTABLE",
+      "PATH_AVOID_DANGER",
+      "WARM",
+      "EATS",
+      "SWIMS",
+      "CORNERED_FIGHTER",
+      "BELLYUP",
+      "GOODHEARING"
+    ],
+    "armor": { "bash": 2, "cut": 4, "bullet": 1, "electric": 2 }
+  },
+  {
+    "id": "mon_ancient_raptor",
+    "type": "MONSTER",
+    "name": { "str": "ancient raptor" },
+    "description": "A large, upright walking lizard with powerful hind legs. Its eyes appear alert, but not aggressive. Once tamed, it would surely make a loyal companion.",
+    "default_faction": "forest",
+    "bodytype": "kangoroo",
+    "categories": ["WILDLIFE"],
+    "species": ["RAPTOR"],
+    "volume": "455000 ml",
+    "weight": "460 kg",
+    "hp": 240,
+    "speed": 240,
+    "attack_cost": 200,
+    "material": ["flesh"],
+    "symbol": "R",
+    "color": "brown",
+    "morale": 90,
+    "aggression": 10,
+    "aggro_character": false,
+    "melee_skill": 6,
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "vision_day": 32,
+    "vision_night": 4,
+    "melee_damage": [{ "damage_type": "cut", "amount": 5 }],
+    "dodge": 3,
+    "stomach_size": 9000,
+    "regenerates": 0,
+    "regeneration_modifiers": [
+      ["critter_well_fed", 2]
+    ],
+    "path_settings": { "max_dist": 20, "avoid_dangerous_fields": true, "avoid_sharp": true },
+    "anger_triggers": ["FRIEND_ATTACKED", "HURT"],
+    "fear_triggers": ["SOUND"],
+    "placate_triggers": ["PLAYER_WEAK"],
+    "dissect": "dissect_naturis_sample_normal",
+    "families": ["prof_intro_biology", "prof_physiology", "prof_field_research", "prof_wp_mythic"],
+    "reproduction": { "baby_egg": "egg_forest_raptor", "baby_count": 1, "baby_timer": 30 },
+    "baby_flags": ["AUTUMN"],
+    "biosignature": { "biosig_item": "feces_manure", "biosig_timer": 20 },
+    "chat_topics": ["TALK_RAPTOR"],
+    "special_attacks": [
+      ["EAT_CARRION", 100],
+      {
+        "id": "raptor_idle_sound",
+        "type": "spell",
+        "spell_data": { "id": "raptor_idle_sound" },
+        "cooldown": 1200,
+        "allow_no_target": true,
+        "monster_message": "",
+        "condition": {
+          "not": {
+            "u_has_effect": "shut_up"
+          }
+        }
+      },
+      {
+        "id": "cut_throat",
+        "cooldown": 8,
+        "condition": {
+          "not": {
+            "u_has_effect": "maimed_claw"
+          }
+        }
+      },
+      {
+        "id": "bite_grab",
+        "cooldown": 15,
+        "damage_max_instance": [{ "damage_type": "stab", "amount": 15, "armor_multiplier": 0.1 }],
+        "effects": [{ "id": "venom_dmg", "duration": 1200 }, { "id": "venom_weaken", "duration": 3000 }],
+        "infection_chance": 30
+      },
+      {
+        "type": "leap",
+        "cooldown": 15,
+        "max_range": 5,
+        "allow_no_target": true,
+        "condition": {
+          "u_has_effect": "pet_martial_art"
+        }
+      },
+      {
+        "id": "defensive_stance",
+        "type": "spell",
+        "spell_data": { "id": "defensive_stance" },
+        "monster_message": "The %s adopts a defensive stance.",
+        "cooldown": 80,
+        "allow_no_target": true,
+        "condition": {
+          "and": [{ "not": { "u_has_effect": "effect_defensive_stance" } }, { "u_has_effect": "pet_martial_art_defensive" }, {
+            "math": ["u_hp('ALL') <= 180"]
+          }]
+        }
+      }
+    ],
+    "emit_fields": [
+    {
+      "emit_id": "raptor_track",
+      "delay": "1 s"
+    }],
+    "petfood": {
+      "food": ["RAPTORFOOD"],
+      "feed": "The %s seems to like you!  It lets you pat its head and seems friendly.",
+      "pet": "The %s snaps briefly at you before nestling his head against your chest."
+    },
+    "mountable_weight_ratio": 0.33,
+    "flags": [
+      "SEES",
+      "HEARS",
+      "SMELLS",
+      "CANPLAY",
+      "DOGFOOD",
+      "HIT_AND_RUN",
+      "PET_MOUNTABLE",
+      "PATH_AVOID_DANGER",
+      "WARM",
+      "EATS",
+      "SWIMS",
+      "CORNERED_FIGHTER",
+      "BELLYUP",
+      "GOODHEARING"
+    ],
+    "armor": { "bash": 2, "cut": 2, "bullet": 2, "electric": 1 }
+  },
+  {
+    "id": "mon_ice_raptor",
+    "type": "MONSTER",
+    "name": { "str": "ice raptor" },
+    "description": "A large, upright walking lizard with powerful hind legs. Its eyes appear alert, but not aggressive. Once tamed, it would surely make a loyal companion.",
+    "default_faction": "forest",
+    "bodytype": "kangoroo",
+    "categories": ["WILDLIFE"],
+    "species": ["RAPTOR"],
+    "volume": "455000 ml",
+    "weight": "460 kg",
+    "hp": 250,
+    "speed": 210,
+    "attack_cost": 200,
+    "material": ["flesh"],
+    "symbol": "R",
+    "color": "brown",
+    "morale": 120,
+    "aggression": 10,
+    "aggro_character": false,
+    "melee_skill": 6,
+    "melee_dice": 3,
+    "melee_dice_sides": 6,
+    "vision_day": 32,
+    "vision_night": 4,
+    "melee_damage": [{ "damage_type": "cut", "amount": 4 }],
+    "dodge": 3,
+    "stomach_size": 9000,
+    "regenerates": 0,
+    "regeneration_modifiers": [
+      ["critter_well_fed", 2]
+    ],
+    "path_settings": { "max_dist": 20, "avoid_dangerous_fields": true, "avoid_sharp": true },
+    "anger_triggers": ["FRIEND_ATTACKED", "HURT"],
+    "fear_triggers": ["SOUND"],
+    "placate_triggers": ["PLAYER_WEAK"],
+    "dissect": "dissect_naturis_sample_normal",
+    "families": ["prof_intro_biology", "prof_physiology", "prof_field_research", "prof_wp_mythic"],
+    "reproduction": { "baby_egg": "egg_forest_raptor", "baby_count": 1, "baby_timer": 30 },
+    "baby_flags": ["AUTUMN"],
+    "biosignature": { "biosig_item": "feces_manure", "biosig_timer": 20 },
+    "chat_topics": ["TALK_RAPTOR"],
+    "special_attacks": [
+      ["EAT_CARRION", 100],
+      {
+        "id": "raptor_idle_sound",
+        "type": "spell",
+        "spell_data": { "id": "raptor_idle_sound" },
+        "cooldown": 1200,
+        "allow_no_target": true,
+        "monster_message": "",
+        "condition": {
+          "not": {
+            "u_has_effect": "shut_up"
+          }
+        }
+      },
+      {
+        "id": "cut_throat",
+        "cooldown": 10,
+        "condition": {
+          "not": {
+            "u_has_effect": "maimed_claw"
+          }
+        }
+      },
+      {
+        "id": "bite_grab",
+        "cooldown": 20,
+        "damage_max_instance": [{ "damage_type": "stab", "amount": 18, "armor_multiplier": 0.1 }],
+        "effects": [{ "id": "venom_dmg", "duration": 1200 }, { "id": "venom_weaken", "duration": 3000 }],
+        "infection_chance": 30
+      },
+      {
+        "type": "leap",
+        "cooldown": 15,
+        "max_range": 5,
+        "allow_no_target": true,
+        "condition": {
+          "u_has_effect": "pet_martial_art"
+        }
+      },
+      {
+        "id": "defensive_stance",
+        "type": "spell",
+        "spell_data": { "id": "defensive_stance" },
+        "monster_message": "The %s adopts a defensive stance.",
+        "cooldown": 80,
+        "allow_no_target": true,
+        "condition": {
+          "and": [{ "not": { "u_has_effect": "effect_defensive_stance" } }, { "u_has_effect": "pet_martial_art_defensive" }, {
+            "math": ["u_hp('ALL') <= 180"]
+          }]
+        }
+      }
+    ],
+    "emit_fields": [
+    {
+      "emit_id": "raptor_track",
+      "delay": "1 s"
+    }],
+    "petfood": {
+      "food": ["RAPTORFOOD"],
+      "feed": "The %s seems to like you!  It lets you pat its head and seems friendly.",
+      "pet": "The %s snaps briefly at you before nestling his head against your chest."
+    },
+    "mountable_weight_ratio": 0.34,
+    "flags": [
+      "SEES",
+      "HEARS",
+      "SMELLS",
+      "CANPLAY",
+      "DOGFOOD",
+      "PET_MOUNTABLE",
+      "PATH_AVOID_DANGER",
+      "WARM",
+      "EATS",
+      "SWIMS",
+      "CORNERED_FIGHTER",
+      "BELLYUP",
+      "COLDPROOF",
+      "GOODHEARING"
+    ],
+    "armor": { "bash": 2, "cut": 2, "bullet": 1, "electric": 2 }
+  },
+  {
+    "id": "mon_fire_raptor",
+    "type": "MONSTER",
+    "name": { "str": "fire raptor" },
+    "description": "A large, upright walking lizard with powerful hind legs. Its eyes appear alert, but not aggressive. Once tamed, it would surely make a loyal companion.",
+    "default_faction": "forest",
+    "bodytype": "kangoroo",
+    "categories": ["WILDLIFE"],
+    "species": ["RAPTOR"],
+    "volume": "455000 ml",
+    "weight": "460 kg",
+    "hp": 220,
+    "speed": 240,
+    "attack_cost": 190,
+    "material": ["flesh"],
+    "symbol": "R",
+    "color": "brown",
+    "morale": 80,
+    "aggression": 10,
+    "aggro_character": false,
+    "melee_skill": 6,
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "vision_day": 32,
+    "vision_night": 4,
+    "melee_damage": [{ "damage_type": "cut", "amount": 2 }],
+    "dodge": 3,
+    "stomach_size": 9000,
+    "regenerates": 0,
+    "regeneration_modifiers": [
+      ["critter_well_fed", 2]
+    ],
+    "path_settings": { "max_dist": 20, "avoid_dangerous_fields": true, "avoid_sharp": true },
+    "anger_triggers": ["FRIEND_ATTACKED", "HURT"],
+    "fear_triggers": ["SOUND"],
+    "placate_triggers": ["PLAYER_WEAK"],
+    "dissect": "dissect_naturis_sample_normal",
+    "families": ["prof_intro_biology", "prof_physiology", "prof_field_research", "prof_wp_mythic"],
+    "reproduction": { "baby_egg": "egg_forest_raptor", "baby_count": 1, "baby_timer": 30 },
+    "baby_flags": ["AUTUMN"],
+    "biosignature": { "biosig_item": "feces_manure", "biosig_timer": 20 },
+    "chat_topics": ["TALK_RAPTOR"],
+    "special_attacks": [
+      ["EAT_CARRION", 100],
+      {
+        "id": "raptor_idle_sound",
+        "type": "spell",
+        "spell_data": { "id": "raptor_idle_sound" },
+        "cooldown": 1200,
+        "allow_no_target": true,
+        "monster_message": "",
+        "condition": {
+          "not": {
+            "u_has_effect": "shut_up"
+          }
+        }
+      },
+      {
+        "id": "cut_throat",
+        "cooldown": 10,
+        "condition": {
+          "not": {
+            "u_has_effect": "maimed_claw"
+          }
+        }
+      },
+      {
+        "id": "bite_grab",
+        "cooldown": 20,
+        "damage_max_instance": [{ "damage_type": "stab", "amount": 15, "armor_multiplier": 0.1 }],
+        "effects": [{ "id": "venom_dmg", "duration": 1200 }, { "id": "venom_weaken", "duration": 3000 }],
+        "infection_chance": 30
+      },
+      {
+        "type": "leap",
+        "cooldown": 15,
+        "max_range": 5,
+        "allow_no_target": true,
+        "condition": {
+          "u_has_effect": "pet_martial_art"
+        }
+      },
+      {
+        "id": "defensive_stance",
+        "type": "spell",
+        "spell_data": { "id": "defensive_stance" },
+        "monster_message": "The %s adopts a defensive stance.",
+        "cooldown": 80,
+        "allow_no_target": true,
+        "condition": {
+          "and": [{ "not": { "u_has_effect": "effect_defensive_stance" } }, { "u_has_effect": "pet_martial_art_defensive" }, {
+            "math": ["u_hp('ALL') <= 180"]
+          }]
+        }
+      }
+    ],
+    "emit_fields": [
+    {
+      "emit_id": "raptor_track",
+      "delay": "1 s"
+    }],
+    "petfood": {
+      "food": ["RAPTORFOOD"],
+      "feed": "The %s seems to like you!  It lets you pat its head and seems friendly.",
+      "pet": "The %s snaps briefly at you before nestling his head against your chest."
+    },
+    "mountable_weight_ratio": 0.33,
+    "flags": [
+      "SEES",
+      "HEARS",
+      "SMELLS",
+      "CANPLAY",
+      "FIREY",
+      "DOGFOOD",
+      "HIT_AND_RUN",
+      "PET_MOUNTABLE",
+      "PATH_AVOID_DANGER",
+      "WARM",
+      "EATS",
+      "SWIMS",
+      "CORNERED_FIGHTER",
+      "BELLYUP",
+      "GOODHEARING"
+    ],
+    "armor": { "bash": 2, "cut": 3, "bullet": 1, "electric": 1 }
+  }
+  
+  
+  
+  
+]

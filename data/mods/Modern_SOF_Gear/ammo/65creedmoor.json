@@ -1,0 +1,228 @@
+[
+  {
+    "type": "ammunition_type",
+    "id": "65creedmoor",
+    "name": "6.5mm Creedmoor",
+    "default": "65creedmoor_fmj"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "id": "65creedmoor_fmj",
+    "looks_like": "762_51",
+    "category": "ammo",
+    "name": {
+      "str": "6.5mm Creedmoor FMJ",
+      "str_pl": "6.5mm Creedmoor FMJ"
+    },
+    "description": "A 6.5mm Creedmoor full metal jacket round. Designed for accurate, flat-shooting fire at longer ranges than .308, with noticeably less recoil. The boat-tail bullet retains energy well downrange.",
+    "weight": "23 g",
+    "volume": "1 ml",
+    "price": "90 cent",
+    "price_postapoc": "2 USD 50 cent",
+    "material": [
+      "copper",
+      "powder"
+    ],
+    "symbol": "=",
+    "color": "yellow",
+    "count": 20,
+    "stack_size": 20,
+    "ammo_type": "65creedmoor",
+    "casing": "308_casing",
+    "range": 86,
+    "dispersion": 12,
+    "recoil": 2100,
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 55,
+      "armor_penetration": 6
+    },
+    "effects": [
+      "COOKOFF"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "id": "65creedmoor_match",
+    "looks_like": "762_51",
+    "category": "ammo",
+    "name": {
+      "str": "6.5mm Creedmoor match",
+      "str_pl": "6.5mm Creedmoor match"
+    },
+    "description": "A precision-loaded 6.5mm Creedmoor match round with a high-ballistic-coefficient bullet. Built for tight groups and maximum effective range, at the cost of stopping power against armor compared to dedicated AP loads.",
+    "weight": "23 g",
+    "volume": "1 ml",
+    "price": "1 USD 60 cent",
+    "price_postapoc": "4 USD",
+    "material": [
+      "copper",
+      "powder"
+    ],
+    "symbol": "=",
+    "color": "light_red",
+    "count": 20,
+    "stack_size": 20,
+    "ammo_type": "65creedmoor",
+    "casing": "308_casing",
+    "range": 96,
+    "dispersion": 6,
+    "recoil": 2100,
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 58,
+      "armor_penetration": 8
+    },
+    "effects": [
+      "COOKOFF",
+      "NEVER_MISFIRES"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "AMMO"
+    ],
+    "id": "reloaded_65creedmoor",
+    "looks_like": "reloaded_762_51",
+    "category": "ammo",
+    "name": {
+      "str": "6.5mm Creedmoor, reloaded",
+      "str_pl": "6.5mm Creedmoor, reloaded"
+    },
+    "description": "A hand-loaded 6.5mm Creedmoor round. Reliable enough, though hand loads are never quite as consistent as factory ammunition.",
+    "weight": "23 g",
+    "volume": "1 ml",
+    "price": "45 cent",
+    "price_postapoc": "1 USD 50 cent",
+    "material": [
+      "copper",
+      "powder"
+    ],
+    "symbol": "=",
+    "color": "yellow",
+    "count": 10,
+    "stack_size": 20,
+    "ammo_type": "65creedmoor",
+    "casing": "308_casing",
+    "range": 82,
+    "dispersion": 18,
+    "recoil": 2100,
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 52,
+      "armor_penetration": 5
+    },
+    "effects": [
+      "COOKOFF",
+      "RECYCLED"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "MAGAZINE"
+    ],
+    "id": "mrgg_mag",
+    "looks_like": "stanag30",
+    "name": {
+      "str": "MRGG 6.5mm Creedmoor magazine",
+      "str_pl": "MRGG 6.5mm Creedmoor magazines"
+    },
+    "description": "A 20-round steel box magazine for the MRGG family of rifles, chambered for 6.5mm Creedmoor.",
+    "weight": "248 g",
+    "volume": "300 ml",
+    "price": "60 USD",
+    "price_postapoc": "15 USD",
+    "material": [
+      "steel"
+    ],
+    "symbol": "#",
+    "color": "dark_gray",
+    "ammo_type": [
+      "65creedmoor"
+    ],
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "65creedmoor": 20
+        }
+      }
+    ],
+    "reload_time": 100,
+    "flags": [
+      "MAG_BULKY",
+      "MAG_EJECT"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "MAGAZINE"
+    ],
+    "id": "mrgg_mag_308",
+    "looks_like": "stanag30",
+    "name": {
+      "str": "MRGG .308 magazine",
+      "str_pl": "MRGG .308 magazines"
+    },
+    "description": "A 20-round steel box magazine for the MRGG family of rifles, configured for .308 Winchester / 7.62x51mm NATO. Used when the rifle is fitted with its .308 conversion barrel.",
+    "weight": "255 g",
+    "volume": "300 ml",
+    "price": "60 USD",
+    "price_postapoc": "15 USD",
+    "material": [
+      "steel"
+    ],
+    "symbol": "#",
+    "color": "dark_gray",
+    "ammo_type": [
+      "308"
+    ],
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "308": 20
+        }
+      }
+    ],
+    "reload_time": 100,
+    "flags": [
+      "MAG_BULKY",
+      "MAG_EJECT"
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "reloaded_65creedmoor",
+    "id_suffix": "mrgg_handload",
+    "category": "CC_AMMO",
+    "subcategory": "CSC_AMMO_RIFLE",
+    "skill_used": "fabrication",
+    "difficulty": 5,
+    "activity_level": "MODERATE_EXERCISE",
+    "time": "3 m",
+    "reversible": false,
+    "autolearn": [ [ "fabrication", 5 ] ],
+    "book_learn": [ [ "ranger_handbook", 2 ] ],
+    "charges": 10,
+    "batch_time_factors": [ 75, 5 ],
+    "tools": [ [ [ "press", -1 ] ] ],
+    "components": [
+      [ [ "308_casing", 10 ] ],
+      [ [ "gunpowder", 160 ] ],
+      [ [ "lead", 90 ] ],
+      [ [ "lgrifle_primer", 10 ] ]
+    ]
+  }
+]

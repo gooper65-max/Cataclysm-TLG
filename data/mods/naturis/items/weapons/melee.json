@@ -1,0 +1,625 @@
+[
+  {
+    "id": "sword_rooted",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "rooted sword" },
+    "description": "A blade overgrown with roots, I wonder what would happen if you activated it?",
+    "weight": "950 g",
+    "volume": "160 ml",
+    "longest_side": "55 cm",
+    "price_postapoc": "20 USD",
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "neutral" },
+    "material": [ "wood", "steel" ],
+    "symbol": "!",
+    "color": "green",
+    "use_action": {
+      "need_wielding": true,
+      "target": "club_rooted",
+      "msg": "Your sword transforms!",
+      "moves": 85,
+      "menu_text": "transform",
+      "type": "transform"
+    },
+    "techniques": [ "WBLOCK_1" ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 3 ] ],
+    "flags": [ "SHEATH_SWORD" ],
+    "weapon_category": [ "SHORT_SWORDS" ],
+    "melee_damage": { "bash": 5, "cut": 17 }
+  },
+  {
+    "type": "ITEM",
+    "id": "club_rooted",
+    "symbol": ";",
+    "color": "green",
+    "use_action": {
+      "need_wielding": true,
+      "target": "sword_rooted",
+      "msg": "Your club transforms!",
+      "moves": 85,
+      "menu_text": "transform",
+      "type": "transform"
+    },
+    "name": { "str": "rooted club" },
+    "description": "A wooden club.",
+    "price_postapoc": "20 USD",
+    "material": [ "wood", "steel" ],
+    "techniques": [ "WBLOCK_1" ],
+    "weapon_category": [ "HAMMERS" ],
+    "weight": "300 g",
+    "volume": "500 ml",
+    "longest_side": "110 cm",
+    "to_hit": { "grip": "solid", "length": "short", "surface": "line", "balance": "neutral" },
+    "melee_damage": { "bash": 16, "cut": 2 }
+  },
+{
+    "id": "sword_burning_off",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "gasoline blade" },
+    "description": "A strange contraption made from a gas can and a long blade, are you sure it's a good idea to turn it on?",
+    "weight": "950 g",
+    "volume": "160 ml",
+    "longest_side": "55 cm",
+    "price": "200 USD",
+    "price_postapoc": "20 USD",
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "neutral" },
+    "material": [ "wood", "steel" ],
+    "symbol": "!",
+    "color": "green",
+        "pocket_data": [ { "pocket_type": "MAGAZINE", "ammo_restriction": { "gasoline": 150 }, "watertight": true, "rigid": true } ],
+    "charges_per_use": 0,
+    "techniques": [ "SWEEP" ],
+    "use_action": {
+      "type": "effect_on_conditions",
+      "menu_text": "Turn on",
+      "effect_on_conditions": [
+        {
+          "id": "EOC_toolweapon_activate__sword_burning",
+          "condition": { "and": [ { "math": [ "rng(0, 10) - n_damage_level()", ">", "5" ] }, { "not": "u_is_underwater" }, "has_ammo" ] },
+          "effect": [
+            { "turn_cost": 0.8 },
+            { "u_make_sound": "With a hissing sound, a jet of flame appears!", "type": "combat", "volume": 15 },
+            { "u_message": "You have ignited your sword!" },
+            { "transform_item": "sword_burning_on", "active": true }
+          ],
+          "false_effect": [ { "u_message": "You push the trigger, but nothing happens." } ]
+        }
+      ]
+    },
+    "tool_ammo": [ "gasoline" ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 2 ] ],
+    "flags": [ "SHEATH_SWORD", "FRAGILE_MELEE", "FLAMING", "NONCONDUCTIVE", "FIRE" ],
+    "weapon_category": [ "SHORT_SWORDS" ],
+    "melee_damage": { "bash": 2, "cut": 8 }
+  },
+{
+    "id": "sword_burning_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "gasoline blade" },
+    "description": "It works!",
+    "weight": "950 g",
+    "volume": "160 ml",
+    "longest_side": "55 cm",
+    "price": "200 USD",
+    "price_postapoc": "20 USD",
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "neutral" },
+    "material": [ "wood", "steel" ],
+    "symbol": "!",
+    "color": "green",
+ "pocket_data": [ { "pocket_type": "MAGAZINE", "ammo_restriction": { "gasoline": 150 }, "watertight": true, "rigid": true } ],
+    "turns_per_charge": 3,
+    "charges_per_use": 0,
+    "revert_to": "sword_burning_off",
+    "techniques": [ "SWEEP" ],
+    "use_action": {
+      "type": "effect_on_conditions",
+      "menu_text": "Turn off",
+      "ammo_scale": 0,
+      "effect_on_conditions": [
+        {
+          "id": "EOC_toolweapon_deactivate__burning_sword",
+          "effect": [
+            { "run_eocs": "EOC_toolweapon_deactivate", "variables": { "transform_target": "sword_burning_off" } }
+          ]
+        }
+      ]
+    },
+    "tick_action": {
+      "type": "effect_on_conditions",
+      "effect_on_conditions": [
+        {
+          "id": "EOC_toolweapon_running__sword_burning",
+          "effect": {
+            "run_eocs": "EOC_toolweapon_running",
+            "variables": {
+              "sound_chance": 3,
+              "sound_message": { "i18n": true, "str": "The flaming sword hisses." },
+              "volume": 10,
+              "revert_to": "sword_burning_off"
+            }
+          }
+        }
+      ]
+    },
+    "light": 15,
+    "tool_ammo": [ "gasoline" ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 2 ] ],
+    "flags": [ "FRAGILE_MELEE", "NONCONDUCTIVE", "FLAMING", "FIRE" ],
+    "weapon_category": [ "SHORT_SWORDS" ],
+    "melee_damage": { "bash": 2, "cut": 8 }
+  },
+  {
+    "type": "ITEM",
+    "id": "staff_modular",
+    "name": { "str": "modular staff" },
+    "description": "A sturdy metal staff well suited for close quarters combat, though it is slow and unwieldy. Upon activation, a blade shoots out from one end, granting it the properties of a spear.",
+    "weight": "2705 g",
+    "longest_side": "145 cm",
+    "volume": "4612 ml",
+    "color": "dark_gray",
+    "symbol": "/",
+    "material": [ "steel" ],
+    "techniques": [ "WBLOCK_1", "SWEEP" ],
+    "flags": [ "SHEATH_SPEAR", "WALKING_AID", "ALWAYS_TWOHAND", "CONDUCTIVE" ],
+    "weapon_category": [ "STAFFS" ],
+    "to_hit": { "grip": "solid", "length": "long", "surface": "any", "balance": "clumsy" },
+    "price": "290 USD",
+    "price_postapoc": "135 USD",
+    "melee_damage": { "bash": 19 },
+    "use_action": {
+      "need_wielding": true,
+      "target": "spear_modular",
+      "msg": "You activate the blade on your staff.",
+      "moves": 35,
+      "menu_text": "switch",
+      "type": "transform" }
+    },
+    {
+    "type": "ITEM",
+    "id": "spear_modular",
+    "name": { "str": "modular spear" },
+    "description": "A long blade protrudes from one end of your staff, turning it into a reasonably good spear.",
+    "price": "290 USD",
+    "price_postapoc": "135 USD",
+    "color": "light_gray",
+    "symbol": "/",
+    "material": [ { "type": "steel", "portion": 9 }, { "type": "wood", "portion": 9 } ],
+    "techniques": [ "WBLOCK_1" ],
+    "weight": "2705 g",
+    "volume": "4652 ml",
+    "longest_side": "175 cm",
+    "to_hit": { "grip": "solid", "length": "long", "surface": "point", "balance": "uneven" },
+    "flags": [ "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR", "POLEARM", "WALKING_AID" ],
+    "weapon_category": [ "SPEARS" ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -30 ] ],
+     "use_action": {
+      "need_wielding": true,
+      "target": "staff_modular",
+      "msg": "You sheat the blade on your staff.",
+      "moves": 50,
+      "menu_text": "switch",
+      "type": "transform"
+    },
+    "melee_damage": { "bash": 3, "stab": 15 }
+  },
+   {
+    "type": "ITEM",
+    "id": "permafrost_cleaver",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": {
+      "str": "Permafrost Cleaver"
+    },
+    "description": "A curved sword with a jagged blade made of hard ice that does not melt, even in the sun.",
+    "weight": "3 kg",
+    "volume": "3 L",
+    "longest_side": "100 cm",
+    "symbol": "/",
+    "color": "light_cyan",
+    "price_postapoc": "120 USD",
+    "material": [ "steel" ],
+    "repairs_with": [ "steel" ],
+    "to_hit": {
+      "grip": "weapon",
+      "length": "long",
+      "surface": "line",
+      "balance": "good"
+    },
+    "flags": [
+      "FRAGILE_MELEE",
+      "CONDUCTIVE",
+      "SHEATH_SWORD",
+      "ALWAYS_TWOHAND"
+    ],
+    "techniques": [
+      "WBLOCK_2",
+      "WIDE",
+      "BRUTAL"
+    ],
+    "qualities": [
+      [ "CUT", 1 ],
+      [ "BUTCHER", 4 ]
+    ],
+    "weapon_category": [
+      "LONG_SWORDS"
+    ],
+    "melee_damage": {
+      "bash": 5,
+      "cut": 20,
+      "cold": 5
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "regenerating_staff",
+    "name": {
+      "str": "regenerating staff"
+    },
+    "description": "A sturdy staff carved from living wood. A forest pearl is embedded in the grip, while wiry forest dragon hair binds the wood together. The living material slowly restores itself after being damaged.",
+    "category": "weapons",
+    "weight": "1 kg",
+    "volume": "2 L",
+    "longest_side": "120 cm",
+    "price_postapoc": "250 USD",
+    "symbol": "/",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "to_hit": 1,
+    "melee_damage": {
+      "bash": 10
+    },
+    "countdown_interval": "12 hours",
+    "countdown_action": {
+      "type": "effect_on_conditions",
+      "effect_on_conditions": [
+        "EOC_REGENERATING_STAFF"
+      ]
+    },
+    "flags": [
+      "DURABLE_MELEE",
+      "NO_SALVAGE"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "staff_claw",
+    "name": { "str": "claw staff" },
+    "description": "A long steel staff with claw like ends. It constantly carries a weak electrical charge.",
+    "weight": "2445 g",
+    "longest_side": "160 cm",
+    "volume": "4912 ml",
+    "color": "dark_gray",
+    "symbol": "/",
+    "material": [ { "type": "steel", "portion": 4 }, { "type": "chitin", "portion": 6 } ],
+    "techniques": [
+      "WBLOCK_2",
+      "SWEEP"
+    ],
+    "flags": [
+      "SHEATH_SPEAR",
+      "ALWAYS_TWOHAND",
+      "CONDUCTIVE"
+    ],
+    "weapon_category": [
+      "STAFFS"
+    ],
+    "to_hit": {
+      "grip": "solid",
+      "length": "long",
+      "surface": "any",
+      "balance": "clumsy"
+    },
+    "price_postapoc": "350 USD",
+    "melee_damage": {
+      "bash": 4,
+      "cut": 22,
+      "electric": 5
+    }
+  },
+  {
+    "id": "sword_static",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "name": { "str": "static sword" },
+    "description": "A statically charged sword made from the stinger of a Static Beast. After a certain number of attacks required to charge it, it unleashes a powerful electric attack.",
+    "weight": "850 g",
+    "volume": "120 ml",
+    "longest_side": "62 cm",
+    "price_postapoc": "225 USD",
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "good" },
+    "material": [ { "type": "steel", "portion": 8 }, { "type": "chitin", "portion": 2 } ],
+    "symbol": "!",
+    "color": "yellow",
+    "techniques": [ "WBLOCK_1" ],
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 8 ] ],
+    "flags": [ "SHEATH_SWORD", "FRAGILE_MELEE", "MUNDANE" ],
+    "weapon_category": [ "SHORT_SWORDS" ],
+    "melee_damage": { "bash": 3, "cut": 17 },
+    "passive_effects": [{ "id": "electric_sword_enchant" }]
+  },
+    {
+    "id": "rapid_epee",
+    "type": "ITEM",
+    "subtypes": [ "ARTIFACT" ],
+    "symbol": "/",
+    "color": "light_gray",
+    "name": { "str": "rapid épée" },
+    "description": "This épée incorporates the tail tip of a Rapid Striker, enabling even faster attacks and lending a spirited agility to its wielder.",
+    "price_postapoc": "230 USD",
+    "material": [ { "type": "steel", "portion": 8 }, { "type": "chitin", "portion": 2 } ],
+    "weight": "650 g",
+    "volume": "220 ml",
+    "longest_side": "100 cm",
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "point", "balance": "good" },
+    "techniques": ["WBLOCK_2"],
+    "flags": ["SHEATH_SWORD", "MUNDANE"],
+    "weapon_category": ["FENCING_WEAPONRY"],
+    "melee_damage": { "bash": 4, "stab": 16 },
+    "passive_effects": [{ "id": "rapid_enchant" }]
+  },
+  {
+    "id": "katana_inferno",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str_sp": "inferno katana" },
+    "description": "A long sword. Its blade glows intensely with heat, and when used correctly, it generates a wide electrical field around the wielder.",
+    "weight": "1250 g",
+    "volume": "300 ml",
+    "longest_side": "90 cm",
+    "symbol": "/",
+    "color": "light_gray",
+    "looks_like": "katana",
+    "price_postapoc": "845 USD",
+    "material": [ { "type": "leather_durable", "portion": 1.1 }, { "type": "steel", "portion": 94 }, { "type": "chitin", "portion": 2 }  ],
+    "repairs_with": [ "steel" ],
+    "flags": [ "DURABLE_MELEE", "NONCONDUCTIVE", "SHEATH_SWORD", "FLAMING", "FIRE" ],
+    "techniques": [ "RAPID", "WBLOCK_2" ],
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "good" },
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 8 ] ],
+    "weapon_category": [ "LONG_SWORDS" ],
+    "melee_damage": { "bash": 4, "cut": 34 },
+      "use_action": {
+      "type": "effect_on_conditions",
+      "menu_text": "shock field",
+      "effect_on_conditions": [
+        {
+          "id": "EOC_toolweapon_activate_katana_static",
+          "condition": { "and": [ { "not": "u_is_underwater" }, "has_ammo" ] },
+          "effect": [
+            { "u_make_sound": "zap!", "type": "combat", "volume": 10 },
+            { "u_message": "!" },
+            { "u_cast_spell": { "id": "explosion_static" } }
+          ],
+          "false_effect": [ { "u_message": "The katana doesn't seem to be working!" } ]
+        }
+      ]
+      },
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "description": ".",
+        "rigid": true,
+        "watertight": true,
+        "ammo_restriction": { "shard": 3 }
+      }
+    ],
+    "charges_per_use": 1,
+    "tool_ammo": [ "shard" ]
+  },
+    {
+    "id": "crystal_ax",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "name": { "str": "crystal axe" },
+    "description": "A massive axe, crafted from the antlers of a Crystal Walker. The sharp, pointed tines of the antlers give the weapon a fearsome appearance.",
+    "weight": "2025 g",
+    "volume": "2070 ml",
+    "longest_side": "77 cm",
+    "price_postapoc": "170 USD",
+    "to_hit": { "grip": "solid", "length": "short", "surface": "line", "balance": "uneven" },
+    "material": [ "bone", "crystal" ],
+    "symbol": "/",
+    "color": "light_gray",
+    "qualities": [ [ "CUT", 1 ], [ "AXE", 1 ], [ "BUTCHER", -36 ] ],
+    "techniques": [ "WBLOCK_1", "BRUTAL", "SWEEP" ],
+    "flags": [ "FRAGILE_MELEE", "NONCONDUCTIVE", "SHEATH_AXE", "NO_SALVAGE" ],
+    "weapon_category": [ "HOOKING_WEAPONRY", "GREAT_AXES" ],
+    "melee_damage": { "bash": 15, "cut": 8, "stab": 9 }
+  },
+    {
+    "id": "claw_knife",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "claw knife" },
+    "description": "A simple knife, fashioned from the claw of a raptor.",
+    "volume": "310 ml",
+    "weight": "320 g",
+    "longest_side": "35 cm",
+    "price_postapoc": "1 USD 75 cent",
+    "to_hit": { "grip": "bad", "length": "hand", "surface": "point", "balance": "neutral" },
+    "material": [ "bone" ],
+    "symbol": "/",
+    "color": "light_gray",
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -23 ] ],
+    "techniques": [ "WBLOCK_0" ],
+    "flags": [ "SHEATH_KNIFE" ],
+    "weapon_category": [ "KNIVES" ],
+    "melee_damage": { "bash": 2, "stab": 14 },
+    "thrown_damage": [ { "damage_type": "stab", "amount": 9 } ]
+  },
+  {
+      "id": "knife_forest",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "forest-blade knife", "str_pl": "forest-blade knifes" },
+    "description": "A long knife made from the claw of a forest dragon.",
+    "weight": "101 g",
+    "volume": "100 ml",
+    "longest_side": "21 cm",
+    "price_postapoc": "125 USD",
+    "techniques": [ "WBLOCK_0" ],
+    "to_hit": { "grip": "weapon", "length": "hand", "surface": "point", "balance": "good" },
+    "material": [ "keratin", "leather_durable" ],
+    "symbol": "/",
+    "color": "dark_gray",
+    "qualities": [ [ "CUT", 2 ], [ "CUT_FINE", 2 ], [ "BUTCHER", 25 ] ],
+    "flags": [ "SHEATH_KNIFE", "NONCONDUCTIVE" ],
+    "weapon_category": [ "KNIVES" ],
+    "thrown_damage": [ { "damage_type": "stab", "amount": 8 } ],
+    "melee_damage": { "stab": 10 }
+  },
+    {
+    "type": "ITEM",
+    "id": "spear_ice",
+    "subtypes": [ "TOOL" ],
+    "name": { "str": "ice spear" },
+    "description": "A massive spear. Its tip glitters icily in the sun, yet the material does not feel cold to the touch. Upon activation, a growing layer of ice transforms it into a hammer-like weapon.",
+    "price_postapoc": "800 USD",
+    "color": "light_gray",
+    "symbol": "/",
+    "material": [ { "type": "perennial_ice", "portion": 1 }, { "type": "wood", "portion": 9 } ],
+    "techniques": [ "WBLOCK_1" ],
+    "weight": "1575 g",
+    "volume": "1900 ml",
+    "longest_side": "230 cm",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "neutral" },
+    "flags": [ "DURABLE_MELEE", "SPEAR", "REACH_ATTACK", "NONCONDUCTIVE", "SHEATH_SPEAR", "POLEARM", "MUNDANE", "WALKING_AID" ],
+    "weapon_category": [ "SPEARS" ],
+    "use_action": {
+      "need_wielding": true,
+      "target": "ice_hammer",
+      "msg": "Your spear freezes!",
+      "moves": 50,
+      "menu_text": "transform",
+      "type": "transform"
+    },
+    "melee_damage": { "bash": 8, "stab": 30 }
+  },
+  {
+    "id": "ice_hammer",
+    "type": "ITEM",
+    "symbol": "/",
+    "color": "light_gray",
+    "name": { "str": "ice hammer" },
+    "description": "The alternative version of the ice spear, heavier and more forceful to wield. Activate it again to cause the ice to crumble.",
+    "weapon_category": [ "POLEARMS" ],
+    "subtypes": [ "TOOL" ],
+    "price_postapoc": "800 USD",
+    "material": [ { "type": "wood", "portion": 8 }, { "type": "perennial_ice", "portion": 2 } ],
+    "flags": [ "DURABLE_MELEE", "REACH_ATTACK", "NONCONDUCTIVE", "POLEARM", "SHEATH_SPEAR", "MUNDANE", "ALWAYS_TWOHAND", "WALKING_AID" ],
+    "techniques": [ "WBLOCK_1", "WIDE", "SWEEP" ],
+    "weight": "1875 g",
+    "volume": "2000 ml",
+    "longest_side": "230 cm",
+    "use_action": {
+      "need_wielding": true,
+      "target": "spear_ice",
+      "msg": "Your hammer crackles!",
+      "moves": 40,
+      "menu_text": "transform",
+      "type": "transform"
+    },
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "uneven" },
+    "category": "weapons",
+    "melee_damage": { "bash": 15, "stab": 25 }
+  },
+   {
+    "id": "crystal_edge",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "crystal edge" },
+    "description": "A curved sword made of hardened crystal. It is extremely sharp and grants additional armor penetration—a benefit derived from a specialized martial art.",
+    "weight": "900 g",
+    "volume": "280 ml",
+    "longest_side": "90 cm",
+    "symbol": "/",
+    "color": "light_gray",
+    "looks_like": "katana",
+    "price_postapoc": "805 USD",
+    "material": [ { "type": "leather_durable", "portion": 1.1 }, { "type": "steel", "portion": 2 }, { "type": "alloy_crystal", "portion": 97 } ],
+    "repairs_with": [ "alloy_crystal" ],
+    "flags": ["DURABLE_MELEE", "NONCONDUCTIVE", "SHEATH_SWORD" ],
+    "techniques": [ "RAPID", "WBLOCK_1" ],
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "line", "balance": "good" },
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 8 ] ],
+    "weapon_category": [ "LONG_SWORDS" ],
+    "melee_damage": { "bash": 1, "cut": 36 }
+  },
+   {
+      "id": "frostclaw",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "name": { "str": "frostclaw", "str_pl": "frostclaws" },
+    "description": "A dagger made from a frozen claw that slightly freezes the opponent with every hit, hindering their movements.",
+    "weight": "110 g",
+    "volume": "100 ml",
+    "longest_side": "20 cm",
+    "price_postapoc": "100 USD",
+    "techniques": [ "WBLOCK_0" ],
+    "to_hit": { "grip": "weapon", "length": "hand", "surface": "point", "balance": "good" },
+    "material": [ "perennial_ice", "leather_durable" ],
+    "symbol": "/",
+    "color": "dark_gray",
+    "qualities": [ [ "CUT", 1 ], [ "CUT_FINE", 1 ], [ "BUTCHER", 15 ] ],
+    "flags": [ "SHEATH_KNIFE", "MUNDANE", "NONCONDUCTIVE" ],
+    "weapon_category": [ "KNIVES" ],
+    "thrown_damage": [ { "damage_type": "stab", "amount": 8 } ],
+    "melee_damage": { "stab": 9 },
+    "passive_effects": [{ "id": "slow_enchant" }]
+  },
+  {
+    "type": "ITEM",
+    "category": "weapons",
+    "id": "cudgel_bone",
+    "name": { "str": "bone cudgel" },
+    "description": "A sturdy monster bone, fashioned into a primitive club using simple tools.",
+    "weight": "680 g",
+    "volume": "820 ml",
+    "longest_side": "65 cm",
+    "price_postapoc": "20 cent",
+    "color": "brown",
+    "symbol": "/",
+    "material": ["bone"],
+    "techniques": ["WBLOCK_1", "PRECISE"],
+    "weapon_category": ["BLUDGEONS"],
+    "to_hit": { "grip": "weapon", "length": "short", "surface": "any", "balance": "neutral" },
+    "price": "1 USD",
+    "melee_damage": { "bash": 16 }
+  },
+  {
+    "id": "claw_knife_grip",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "improved claw knife" },
+    "description": "A simple knife, fashioned from the claw of a raptor. An improved grip ensures more precise attacks.",
+    "looks_like": "claw_knife",
+    "volume": "325 ml",
+    "weight": "330 g",
+    "longest_side": "39 cm",
+    "price_postapoc": "2 USD",
+    "to_hit": { "grip": "weapon", "length": "hand", "surface": "point", "balance": "neutral" },
+    "material": [ "bone", "wood" ],
+    "symbol": "/",
+    "color": "light_gray",
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", -23 ] ],
+    "techniques": [ "WBLOCK_0" ],
+    "flags": [ "SHEATH_KNIFE" ],
+    "weapon_category": [ "KNIVES" ],
+    "melee_damage": { "bash": 2, "stab": 14 },
+    "thrown_damage": [ { "damage_type": "stab", "amount": 9 } ]
+  }
+]

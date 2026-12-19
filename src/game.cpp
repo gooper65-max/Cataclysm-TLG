@@ -43,6 +43,7 @@
 #include "activity_handlers.h"
 #include "activity_type.h"
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 #include "auto_note.h"
 #include "auto_pickup.h"
 #include "avatar.h"
@@ -870,6 +871,7 @@ void game::setup()
     global_variables &globvars = get_globals();
     globvars.clear_global_values();
     unique_npcs.clear();
+    battle_royale::clear();
     alife_nemesis::clear();
     get_weather().weather_override = WEATHER_NULL;
     // back to menu for save loading, new game etc
@@ -1069,6 +1071,7 @@ bool game::start_game()
             }
         }
     }
+    battle_royale::on_new_game();
     alife_nemesis::on_new_game();
 
     //Create mutation_category_level
@@ -4457,6 +4460,15 @@ void game::draw_ter( const tripoint_bub_ms &center, const bool looking, const bo
     if( u.controlling_vehicle && !looking ) {
         draw_veh_dir_indicator( false );
         draw_veh_dir_indicator( true );
+    }
+
+    if( battle_royale::is_active() ) {
+        const std::string br_hud = battle_royale::get_hud_status_line();
+        if( !br_hud.empty() ) {
+            const bool safe = battle_royale::is_pos_in_safe_zone( u.pos_abs_omt() );
+            mvwprintz( w_terrain, point( 1, 0 ), safe ? h_light_cyan : h_light_red,
+                       " %s ", br_hud.c_str() );
+        }
     }
 }
 
@@ -12753,6 +12765,7 @@ point_rel_sm game::update_map( int &x, int &y, bool z_level_changed )
     // This call will generate new monsters in addition to loading, so it's placed after NPC loading
     here.spawn_monsters( false ); // Static monsters
 
+    battle_royale::on_reality_bubble_shift();
     alife_nemesis::on_reality_bubble_shift();
 
     // Update what parts of the world map we can see

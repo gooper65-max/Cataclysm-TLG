@@ -1,4 +1,5 @@
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 
 #include <algorithm>
 #include <array>
@@ -1289,7 +1290,7 @@ std::string nemesis_entry::rank_title() const
 
 bool is_alife_enabled()
 {
-    if( test_mode ) {
+    if( test_mode || battle_royale::is_active() ) {
         return false;
     }
     return ::get_option<bool>( "ALIFE_WORLD_SIM" );
@@ -1297,7 +1298,7 @@ bool is_alife_enabled()
 
 bool is_nemesis_enabled()
 {
-    if( test_mode ) {
+    if( test_mode || battle_royale::is_active() ) {
         return false;
     }
     return ::get_option<bool>( "NEMESIS_SYSTEM" );

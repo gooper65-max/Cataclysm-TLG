@@ -1,0 +1,420 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "forest_heart_0",
+    "vision_levels": "first_glance_forest",
+    "name": "Heart of the forest",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_HIGH"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "forest_heart_1",
+    "copy-from": "forest_heart_0"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "forest_heart_1n",
+    "copy-from": "forest_heart_0"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "forest_heart_2n",
+    "copy-from": "forest_heart_0"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "forest_heart_2",
+    "copy-from": "forest_heart_0"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fairy_ring",
+    "vision_levels": "first_glance_forest",
+    "name": "Fairy Ring",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_LOW"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fairy_ring_roof",
+    "copy-from": "fairy_ring"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "forgotten_cellar",
+    "vision_levels": "blends_till_details",
+    "name": "forgotten cellar",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_HIGH"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "forgotten_cellar_1n",
+    "copy-from": "forgotten_cellar"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "burning_fields",
+    "vision_levels": "blends_till_outlines",
+    "name": "Burning fields",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_HIGH"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "burning_fields_1",
+    "copy-from": "burning_fields"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "hunter_camp",
+    "vision_levels": "isolated_building",
+    "name": "Hunter Camp",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_LOW"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "hunter_camp_roof",
+    "copy-from": "hunter_camp"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "hunting_fields",
+    "vision_levels": "blends_till_outlines",
+    "name": "Hunting fields",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_HIGH"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "frozen_cave",
+    "vision_levels": "blends_till_outlines",
+    "name": "Frozen cave",
+    "sym": "F",
+    "looks_like": "cave",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_HIGH"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "frozen_cave_underground",
+    "copy-from": "frozen_cave"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "pink_ravine",
+    "vision_levels": "blends_till_outlines",
+    "name": "Pink flower Ravine",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "all_clear",
+    "flags": ["RISK_HIGH"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "pink_ravine_ground",
+    "copy-from": "frozen_cave"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "static_fields",
+    "vision_levels": "isolated_tower",
+    "name": "Static field",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["RISK_HIGH"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "static_fields_roof_1",
+    "copy-from": "static_fields"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "static_fields_roof_2",
+    "copy-from": "static_fields"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "crystal_field",
+    "vision_levels": "first_glance_forest",
+    "name": "crystal field",
+    "copy-from": "generic_forest",
+    "mondensity": 1,
+    "spawns": { "group": "GROUP_CRYSTAL_FIELD", "population": [10, 30], "chance": 80 },
+    "looks_like": "forest_thick",
+    "sym": "F",
+    "color": "green",
+    "see_cost": "high",
+    "flags": ["REQUIRES_PREDECESSOR"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "crystal_grove",
+    "name": "crystal grove",
+    "copy-from": "generic_forest",
+    "vision_levels": "first_glance_forest",
+    "sym": "F",
+    "color": "green",
+    "see_cost": "high",
+    "mondensity": 2,
+    "spawns": { "group": "GROUP_CRYSTAL_FIELD", "population": [50, 60], "chance": 80 },
+    "flags": ["RISK_EXTREME", "REQUIRES_PREDECESSOR"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "frostbound_ground",
+    "vision_levels": "first_glance_forest",
+    "name": "Frostbound Ground",
+    "copy-from": "generic_forest",
+    "looks_like": "forest_thick",
+    "mondensity": 2,
+    "spawns": { "group": "GROUP_FROST_GROUND", "population": [30, 60], "chance": 80 },
+    "sym": "F",
+    "color": "green",
+    "see_cost": "high",
+    "flags": ["RISK_EXTREME"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "frostbound_cavern",
+    "name": "Frostbound Cavern",
+    "copy-from": "generic_forest",
+    "vision_levels": "first_glance_forest",
+    "sym": "F",
+    "looks_like": "forest_thick",
+    "color": "green",
+    "see_cost": "high",
+    "mondensity": 1,
+    "spawns": { "group": "GROUP_FROST_GROUND", "population": [4, 10], "chance": 80 },
+    "flags": ["RISK_EXTREME"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "frostbound_cavern_entrance",
+    "vision_levels": "first_glance_forest",
+    "name": "Fostbound Cavern Entrance",
+    "sym": "F",
+    "color": "i_green",
+    "see_cost": "high",
+    "flags": ["REQUIRES_PREDECESSOR"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "monster_nest",
+    "name": "monster nest",
+    "copy-from": "generic_forest",
+    "vision_levels": "first_glance_forest",
+    "sym": "F",
+    "color": "green",
+    "see_cost": "high",
+    "flags": ["RISK_EXTREME", "REQUIRES_PREDECESSOR"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "awakening_field",
+    "vision_levels": "first_glance_forest",
+    "name": "awakening field",
+    "copy-from": "generic_forest",
+    "mondensity": 1,
+    "spawns": { "group": "GROUP_AWAKENING", "population": [10, 30], "chance": 80 },
+    "sym": "F",
+    "looks_like": "forest_thick",
+    "color": "green",
+    "see_cost": "high",
+    "flags": ["REQUIRES_PREDECESSOR"]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "awakening_grove",
+    "name": "awakening grove",
+    "copy-from": "generic_forest",
+    "vision_levels": "first_glance_forest",
+    "sym": "F",
+    "color": "green",
+    "see_cost": "high",
+    "mondensity": 2,
+    "spawns": { "group": "GROUP_AWAKENING", "population": [50, 60], "chance": 80 },
+    "flags": ["RISK_EXTREME", "REQUIRES_PREDECESSOR"]
+  },
+  {
+  "type": "overmap_terrain",
+  "id": "naturis_lab_cavern_entrance",
+  "name": "Naturis Lab",
+  "sym": "F",
+  "looks_like": "cave",
+  "color": "i_green",
+  "see_cost": "high",
+  "flags": ["RISK_HIGH", "REQUIRES_PREDECESSOR"]
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_0",
+  "vision_levels": "blends_till_details",
+  "name": "Naturis Lab",
+  "sym": "F",
+  "color": "i_green",
+  "see_cost": "high",
+  "flags": ["RISK_HIGH"]
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_nw",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_n",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_ne",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_w",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_e",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_sw",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_s",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_1_se",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_0",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_nw",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_n",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_ne",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_w",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_e",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_sw",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_s",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_2_se",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_0",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_nw",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_n",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_ne",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_w",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_e",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_sw",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_s",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "naturis_lab_3_se",
+  "copy-from": "naturis_lab_1_0"
+},
+{
+  "type": "overmap_terrain",
+  "id": "forest_biome_small",
+  "name": "forest biome",
+  "looks_like": "forest_thick",
+  "copy-from": "generic_forest",
+  "vision_levels": "blends_till_details",
+  "sym": "F",
+  "color": "green",
+  "see_cost": "high",
+  "flags": ["RISK_EXTREME", "REQUIRES_PREDECESSOR"]
+}
+  
+  
+]

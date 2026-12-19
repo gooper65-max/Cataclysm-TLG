@@ -1,0 +1,469 @@
+[
+  {
+    "type": "item_group",
+    "id": "book_military",
+    "copy-from": "book_military",
+    "subtype": "distribution",
+    "//": "Add the Ranger Handbook alongside other military manuals like the bayonet manual.",
+    "extend": {
+      "entries": [
+        {
+          "item": "ranger_handbook",
+          "prob": 40
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "military_standard_assault_rifles",
+    "copy-from": "military_standard_assault_rifles",
+    "subtype": "distribution",
+    "//": "Add the MRGG-A (and its SOF build), the LVAW, the DD GL/SSC M4, the NGSW M7/M8, and the Colt 9mm SMG to standard military carbine spawns, alongside the M4A1/M27.",
+    "extend": {
+      "entries": [
+        {
+          "item": "mrgg_a",
+          "prob": 4,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "item": "mrgg_a_sof",
+          "prob": 3,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "group": "m4_glssc",
+          "prob": 3
+        },
+        {
+          "item": "lvaw_300blk",
+          "prob": 2,
+          "charges": [
+            0,
+            30
+          ]
+        },
+        {
+          "item": "lvaw_300blk_sof",
+          "prob": 2,
+          "charges": [
+            0,
+            30
+          ]
+        },
+        {
+          "item": "m7_spear",
+          "prob": 6,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "item": "m8_carbine",
+          "prob": 4,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "item": "colt_9mm_smg",
+          "prob": 4,
+          "charges": [
+            0,
+            33
+          ]
+        },
+        {
+          "item": "m27_iar",
+          "prob": 12,
+          "charges": [
+            0,
+            30
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "military_grenadier_assault_rifles",
+    "copy-from": "military_grenadier_assault_rifles",
+    "subtype": "distribution",
+    "//": "The DD GL/SSC kit is a natural grenadier carbine: it ships with an M203 already attached.",
+    "extend": {
+      "entries": [
+        {
+          "group": "m4_glssc",
+          "prob": 25
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "military_standard_sniper_rifles",
+    "copy-from": "military_standard_sniper_rifles",
+    "subtype": "distribution",
+    "//": "Add the MRGG-S precision battle rifle (and its SOF build), plus the M110 SASS and KAC SR-25/Mk11, to military DMR/sniper spawns, and the Seekins SP10-M.",
+    "extend": {
+      "entries": [
+        {
+          "item": "mrgg_s",
+          "prob": 15,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "item": "mrgg_s_sof",
+          "prob": 10,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "item": "m110_sass",
+          "prob": 14,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "item": "sr25",
+          "prob": 12,
+          "charges": [
+            0,
+            20
+          ]
+        },
+        {
+          "item": "sp10m",
+          "prob": 6,
+          "charges": [
+            0,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "military_standard_lmgs",
+    "copy-from": "military_standard_lmgs",
+    "subtype": "distribution",
+    "//": "Add the M249 Para, the M240 family, and the NGSW M250 / KAC LAMG to military LMG spawns.",
+    "extend": {
+      "entries": [
+        {
+          "item": "m249_para",
+          "prob": 40,
+          "charges": [
+            0,
+            200
+          ]
+        },
+        {
+          "item": "m240",
+          "prob": 40,
+          "charges": [
+            0,
+            100
+          ]
+        },
+        {
+          "item": "m240_shorty",
+          "prob": 15,
+          "charges": [
+            0,
+            100
+          ]
+        },
+        {
+          "item": "m240_shorty_assault",
+          "prob": 8,
+          "charges": [
+            0,
+            100
+          ]
+        },
+        {
+          "item": "m250",
+          "prob": 25,
+          "charges": [
+            0,
+            100
+          ]
+        },
+        {
+          "item": "kac_lamg",
+          "prob": 18,
+          "charges": [
+            0,
+            200
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "guns_launcher_rocket",
+    "copy-from": "guns_launcher_rocket",
+    "subtype": "distribution",
+    "//": "Add the reloadable Mk 153 SMAW and the FGM-148 Javelin to rocket/missile launcher spawns (rare).",
+    "extend": {
+      "entries": [
+        {
+          "item": "smaw",
+          "prob": 8
+        },
+        {
+          "item": "javelin_clu",
+          "prob": 3
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "launchers",
+    "copy-from": "launchers",
+    "subtype": "distribution",
+    "//": "Add the M252 81mm mortar (deployable) to crew-served launcher spawns (rare).",
+    "extend": {
+      "entries": [
+        {
+          "item": "mortar_m252",
+          "prob": 5
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "gunmod_milspec",
+    "copy-from": "gunmod_milspec",
+    "//": "Add the mod's new military gunmods: short suppressor, grippod, modular AR uppers, and MG collapsible stocks.",
+    "extend": {
+      "items": [
+        [
+          "suppressor_short",
+          60
+        ],
+        [
+          "grippod",
+          40
+        ],
+        [
+          "retool_ar15_223_glssc",
+          20
+        ],
+        [
+          "retool_ar15_223_recce",
+          20
+        ],
+        [
+          "retool_ar15_223_spr",
+          15
+        ],
+        [
+          "m249_para_stock",
+          15
+        ],
+        [
+          "m240_collapsible_stock",
+          15
+        ],
+        [
+          "m249_para_barrel",
+          12
+        ],
+        [
+          "m240_short_barrel",
+          12
+        ]
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "gunmod_rare",
+    "copy-from": "gunmod_rare",
+    "//": "The short suppressor turns up occasionally in civilian/paramilitary gunmod loot too.",
+    "extend": {
+      "items": [
+        [
+          "suppressor_short",
+          30
+        ],
+        [
+          "grippod",
+          20
+        ]
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "guns_rifle_milspec",
+    "copy-from": "guns_rifle_milspec",
+    "subtype": "distribution",
+    "//": "Military weapon caches - MRGG rifles, conversion barrel, magazines, and 6.5 Creedmoor ammo.",
+    "extend": {
+      "entries": [
+        {
+          "item": "mrgg_a",
+          "prob": 25,
+          "contents-item": [
+            "mrgg_mag"
+          ]
+        },
+        {
+          "item": "mrgg_s",
+          "prob": 12,
+          "contents-item": [
+            "mrgg_mag"
+          ]
+        },
+        {
+          "item": "mrgg_barrel_308",
+          "prob": 10
+        },
+        {
+          "item": "mrgg_mag",
+          "prob": 30
+        },
+        {
+          "item": "mrgg_mag_308",
+          "prob": 12
+        },
+        {
+          "item": "65creedmoor_fmj",
+          "prob": 40
+        },
+        {
+          "item": "65creedmoor_match",
+          "prob": 12
+        },
+        {
+          "item": "m27_iar",
+          "prob": 10,
+          "charges": [
+            0,
+            30
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "guns_rifle_common",
+    "copy-from": "guns_rifle_common",
+    "subtype": "distribution",
+    "//": "Gun store rifle racks - MRGG rifles are a rare find here.",
+    "extend": {
+      "entries": [
+        {
+          "item": "mrgg_a",
+          "prob": 5,
+          "contents-item": [
+            "mrgg_mag"
+          ]
+        },
+        {
+          "item": "mrgg_s",
+          "prob": 4,
+          "contents-item": [
+            "mrgg_mag"
+          ]
+        },
+        {
+          "item": "mrgg_barrel_308",
+          "prob": 4
+        },
+        {
+          "item": "mrgg_mag",
+          "prob": 10
+        },
+        {
+          "item": "mrgg_mag_308",
+          "prob": 6
+        },
+        {
+          "item": "65creedmoor_fmj",
+          "prob": 15
+        },
+        {
+          "item": "65creedmoor_match",
+          "prob": 8
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "infantry_common_gear",
+    "copy-from": "infantry_common_gear",
+    "subtype": "collection",
+    "//": "Occasionally an infantryman is wearing one of the role battle belts, or has a loose MOLLE pouch from the mod.",
+    "extend": {
+      "entries": [
+        {
+          "distribution": [
+            {
+              "group": "battle_belt_assaulter"
+            },
+            {
+              "group": "battle_belt_breacher"
+            },
+            {
+              "group": "battle_belt_grenadier"
+            },
+            {
+              "group": "battle_belt_drone"
+            }
+          ],
+          "prob": 8
+        },
+        {
+          "distribution": [
+            {
+              "item": "rifle_mag_pouch_single",
+              "count": [
+                1,
+                2
+              ]
+            },
+            {
+              "item": "pistol_mag_pouch_single"
+            },
+            {
+              "item": "pistol_mag_pouch_double"
+            },
+            {
+              "item": "grenade_40mm_pouch"
+            },
+            {
+              "item": "drone_bag"
+            }
+          ],
+          "prob": 10
+        }
+      ]
+    }
+  }
+]

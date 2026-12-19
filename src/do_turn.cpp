@@ -20,6 +20,7 @@
 #include "action.h"
 #include "activity_type.h"
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 #include "avatar.h"
 #include "bionics.h"
 #include "cached_options.h"
@@ -481,8 +482,12 @@ bool do_turn()
     if( calendar::once_every( 15_minutes ) ) {
         alife_nemesis::tick_15_minutes();
     }
+    if( calendar::once_every( 5_minutes ) ) {
+        battle_royale::tick_5_minutes();
+    }
     if( calendar::once_every( 1_minutes ) ) {
         alife_nemesis::tick_1_minute();
+        battle_royale::tick_1_minute();
     }
 
     g->debug_hour_timer.print_time();

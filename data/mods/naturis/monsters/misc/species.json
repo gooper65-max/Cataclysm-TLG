@@ -1,0 +1,38 @@
+[
+  {
+    "type": "SPECIES",
+    "id": "FLESH",
+    "footsteps": "moist.",
+    "bleeds": "fd_blood"
+  },
+  {
+    "type": "SPECIES",
+    "id": "FIRE_ANOMALY",
+    "bleeds": "fd_fire"
+  },
+  {
+    "type": "SPECIES",
+    "id": "ELECTRIC_ANOMALY",
+    "bleeds": "fd_electricity"
+  },
+  {
+    "type": "SPECIES",
+    "id": "ACID_ANOMALY",
+    "bleeds": "fd_acid"
+  },
+  {
+    "type": "SPECIES",
+    "id": "MYTHIC",
+    "bleeds": "fd_blood"
+  },
+  {
+    "type": "SPECIES",
+    "id": "RAPTOR",
+    "description": "a raptor",
+    "fear_triggers": ["FRIEND_DIED"],
+    "footsteps": "clicking.",
+    "bleeds": "fd_blood"
+  }
+  
+  
+]

@@ -1,0 +1,60 @@
+[
+    {
+    "id": "microscope",
+    "type": "ITEM",
+    "subtypes": ["TOOL"],
+    "category": "tools",
+    "name": { "str": "microscope" },
+    "description": "A classic tool for the ages!  This hefty, durable piece of lab equipment makes small things look bigger.  Without electricity the light doesn't work, but the rest of it is surprisingly functional.",
+    "weight": "2000 g",
+    "volume": "3800ml",
+    "price": "30 USD",
+    "price_postapoc": "2 USD 50 cent",
+    "to_hit": -5,
+    "material": ["steel", "glass"],
+    "symbol": "G",
+    "color": "white",
+    "qualities": [ ["RESEARCH", 2] ],
+    "melee_damage": { "bash": 3 }
+  },
+    {
+    "id": "microscope_dissecting",
+    "type": "ITEM",
+    "subtypes": ["TOOL"],
+    "category": "tools",
+    "name": { "str": "dissecting microscope" },
+    "description": "This microscope has less magnification than a standard one.  It's also stereoscopic and produces a neat 3-D image of the surface.  It was typically used for performing dissections and other fine-detail work on small creatures.",
+    "weight": "2200 g",
+    "volume": "4000ml",
+    "price": "30 USD",
+    "price_postapoc": "2 USD 50 cent",
+    "to_hit": -5,
+    "material": ["steel", "glass"],
+    "symbol": "G",
+    "color": "white",
+    "qualities": [ ["RESEARCH", 3] ],
+    "melee_damage": { "bash": 3 }
+  },
+   {
+    "id": "magnifying_glass",
+    "type": "ITEM",
+    "subtypes": ["TOOL"],
+    "name": { "str": "magnifying glass", "str_pl": "magnifying glasses" },
+    "description": "A magnifying glass, for closely examining fine details.  It can also be used for starting fires if direct sunlight is available.",
+    "weight": "400 g",
+    "volume": "250 ml",
+    "price": "6 USD",
+    "price_postapoc": "50 cent",
+    "to_hit": -1,
+    "material": ["glass", "plastic"],
+    "symbol": "o",
+    "color": "green",
+    "qualities": [ ["RESEARCH", 1] ],
+    "use_action": { "type": "firestarter", "moves": 1000, "moves_slow": 25000, "need_sunlight": true },
+    "flags": ["FIRESTARTER"]
+  }
+  
+  
+  
+  
+]

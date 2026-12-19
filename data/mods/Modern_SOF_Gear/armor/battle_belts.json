@@ -1,0 +1,177 @@
+[
+  {
+    "id": "battle_belt",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "copy-from": "webbing_belt",
+    "name": { "str": "tactical battle belt" },
+    "//": "Padded 'war belt' platform: an inner belt plus a MOLLE-covered outer sub-belt that carries far more than a plain webbing belt. Base item for the role-specific battle belt presets.",
+    "description": "A modern two-part 'battle belt': a rigid padded outer sub-belt covered in MOLLE webbing, worn over an inner riggers belt.  It distributes weight onto the hips and carries a heavy fighting load of pouches and a holstered sidearm without sagging.  Pouches and holsters attach to the webbing.",
+    "weight": "700 g",
+    "volume": "1000 ml",
+    "price": "120 USD",
+    "price_postapoc": "8 USD",
+    "use_action": [
+      { "type": "holster", "holster_prompt": "Store tool or blade", "holster_msg": "You put your %1$s in your %2$s" },
+      { "type": "attach_molle", "size": 18 },
+      { "type": "detach_molle" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_assaulter",
+    "subtype": "collection",
+    "//": "Assaulter battle belt preset: pistol holster, IFAK, dump pouch, double pistol mag pouch, two single rifle mag pouches, grenade pouch, knife sheath.",
+    "entries": [ { "item": "battle_belt_assaulter_item", "contents-group": "battle_belt_assaulter_contents" } ]
+  },
+  {
+    "id": "battle_belt_assaulter_item",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "copy-from": "battle_belt",
+    "name": { "str": "assaulter battle belt" },
+    "description": "A tactical battle belt preconfigured for an assaulter: holster, medical pouch, dump pouch, magazine pouches, grenade pouch, and sheath."
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_assaulter_contents",
+    "subtype": "collection",
+    "entries": [
+      { "item": "tactical_holster" },
+      { "item": "ifak_pouch", "contents-group": "sof_ifak_contents" },
+      { "item": "dump_pouch" },
+      { "item": "pistol_mag_pouch_double" },
+      { "item": "rifle_mag_pouch_single", "count": 2 },
+      { "item": "tactical_grenade_pouch" },
+      { "item": "sheath" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_assaulter_loaded_glock17",
+    "subtype": "collection",
+    "entries": [ { "item": "battle_belt_assaulter_item", "contents-group": "battle_belt_assaulter_loaded_glock17_contents" } ]
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_assaulter_loaded_glock17_contents",
+    "subtype": "collection",
+    "entries": [
+      { "item": "tactical_holster", "contents-group": "loaded_glock17_9mm" },
+      { "item": "ifak_pouch", "contents-group": "sof_ifak_contents" },
+      { "item": "dump_pouch" },
+      { "item": "pistol_mag_pouch_double" },
+      { "item": "rifle_mag_pouch_single", "count": 2 },
+      { "item": "tactical_grenade_pouch" },
+      { "item": "sheath" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "loaded_glock17_9mm",
+    "subtype": "collection",
+    "entries": [ { "item": "glock_17", "ammo-item": "9mm", "charges": 17 } ]
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_breacher",
+    "subtype": "collection",
+    "//": "Breacher battle belt preset: large holster, single pistol mag pouch, single rifle mag pouch, shotgun shell bag, breaching shotgun magnets, breaching tool hooks (Halligan/sledge), IFAK, dump pouch, grenade pouch, knife sheath.",
+    "entries": [ { "item": "battle_belt_breacher_item", "contents-group": "battle_belt_breacher_contents" } ]
+  },
+  {
+    "id": "battle_belt_breacher_item",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "copy-from": "battle_belt",
+    "name": { "str": "breacher battle belt" },
+    "description": "A tactical battle belt preconfigured for a breacher: large holster, magazine pouches, shotshell pouch, retention hardware, medical pouch, dump pouch, grenade pouch, and sheath."
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_breacher_contents",
+    "subtype": "collection",
+    "entries": [
+      { "item": "tactical_holster_large" },
+      { "item": "pistol_mag_pouch_single" },
+      { "item": "rifle_mag_pouch_single" },
+      { "item": "tactical_shotshell_pouch" },
+      { "item": "shotgun_retention_magnets" },
+      { "item": "breaching_tool_hooks" },
+      { "item": "ifak_pouch", "contents-group": "sof_ifak_contents" },
+      { "item": "dump_pouch" },
+      { "item": "tactical_grenade_pouch" },
+      { "item": "sheath" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_grenadier",
+    "subtype": "collection",
+    "//": "Grenadier battle belt preset: like the breacher but trades the shell bag for a 40mm grenade pouch and the shotgun magnets for grenade launcher magnets.",
+    "entries": [ { "item": "battle_belt_grenadier_item", "contents-group": "battle_belt_grenadier_contents" } ]
+  },
+  {
+    "id": "battle_belt_grenadier_item",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "copy-from": "battle_belt",
+    "name": { "str": "grenadier battle belt" },
+    "description": "A tactical battle belt preconfigured for a grenadier: large holster, magazine pouches, 40mm grenade pouch, launcher retention hardware, medical pouch, dump pouch, grenade pouch, and sheath."
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_grenadier_contents",
+    "subtype": "collection",
+    "entries": [
+      { "item": "tactical_holster_large" },
+      { "item": "pistol_mag_pouch_single" },
+      { "item": "rifle_mag_pouch_single" },
+      { "item": "grenade_40mm_pouch" },
+      { "item": "gl_retention_magnets" },
+      { "item": "ifak_pouch", "contents-group": "sof_ifak_contents" },
+      { "item": "dump_pouch" },
+      { "item": "tactical_grenade_pouch" },
+      { "item": "sheath" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_drone",
+    "subtype": "collection",
+    "//": "Drone operator battle belt preset: pistol holster, IFAK, dump pouch, single pistol mag pouch, single rifle mag pouch, drone carry bag, knife sheath.",
+    "entries": [ { "item": "battle_belt_drone_item", "contents-group": "battle_belt_drone_contents" } ]
+  },
+  {
+    "id": "battle_belt_drone_item",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "copy-from": "battle_belt",
+    "name": { "str": "drone operator battle belt" },
+    "description": "A tactical battle belt preconfigured for a drone operator: holster, medical pouch, dump pouch, magazine pouches, drone carry bag, and sheath."
+  },
+  {
+    "type": "item_group",
+    "id": "battle_belt_drone_contents",
+    "subtype": "collection",
+    "entries": [
+      { "item": "tactical_holster" },
+      { "item": "ifak_pouch", "contents-group": "sof_ifak_contents" },
+      { "item": "dump_pouch" },
+      { "item": "pistol_mag_pouch_single" },
+      { "item": "rifle_mag_pouch_single" },
+      { "item": "drone_bag" },
+      { "item": "sheath" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "sof_ifak_contents",
+    "subtype": "collection",
+    "entries": [
+      { "item": "tourniquet_upper" },
+      { "item": "bandages", "count": 4 },
+      { "item": "bfipowder" }
+    ]
+  }
+]

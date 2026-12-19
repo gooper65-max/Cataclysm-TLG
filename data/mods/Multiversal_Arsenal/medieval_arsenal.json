@@ -1,0 +1,842 @@
+[
+    {
+        "id":  "helmet_closehelm_superalloy_raised",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "superalloy close helmet (raised)",
+                     "str_pl":  "superalloy close helmets (raised)"
+                 },
+        "description":  "A late medieval helmet that completely encloses the head, with a visor and bevor that has currently been lifted up.  Remade in modern superalloy for lighter weight.  Activate it to lower the visor back down to cover the face.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "sabatons_plate_superalloy",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "pair of superalloy sabatons",
+                     "str_pl":  "pairs of superalloy sabatons"
+                 },
+        "description":  "A Swedish power me- no, a component of medieval plate armor, covering the feet.  Made using lightweight superalloy.  Can be worn over other boots.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_cyan",
+        "looks_like":  "boots_combat",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "shield_banded_large",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "large banded shield"
+                 },
+        "description":  "A large shield made of wood with steel bands reinforcing it.  Stronger than a simple wooden shield, but also more encumbering.",
+        "weight":  "5400 g",
+        "volume":  "5 L",
+        "price":  "120 USD",
+        "price_postapoc":  "14 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  10
+                         },
+        "techniques":  [
+                           "WBLOCK_3"
+                       ]
+    },
+    {
+        "id":  "helmet_kettle_superalloy",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "superalloy kettle hat"
+                 },
+        "description":  "A medieval helmet resembling a broad-brimmed hat, remade in modern superalloy.  Still easy to produce if one can find the material.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_cyan",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "shield_wooden",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "wooden shield"
+                 },
+        "description":  "A crude wooden shield, lacking any metal or leather reinforcement.  Tolerable weight but not very tough.",
+        "weight":  "3 kg",
+        "volume":  "3 L",
+        "price":  "50 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  "[",
+        "color":  "brown",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "OVERSIZE",
+                      "BELTED",
+                      "RESTRICT_HANDS",
+                      "BLOCK_WHILE_WORN"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ]
+    },
+    {
+        "id":  "demigloves_plate_superalloy",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "pair of superalloy armored demi-gauntlets",
+                     "str_pl":  "pairs of superalloy armored demi-gauntlets"
+                 },
+        "description":  "A robust set of fingerless superalloy-plated gloves, offering less coverage in exchange for solid construction and greater dexterity.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_cyan",
+        "looks_like":  "gloves_tactical",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "hands"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "helmet_szyszak",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "szyszak",
+                     "str_pl":  "szyszaki"
+                 },
+        "description":  "A post-Renaissance type of lobster-tailed helmet with an ornate crest, short brim, and well-decorated protection for the eyes and nose.",
+        "weight":  "966 g",
+        "volume":  "2500 ml",
+        "price":  "400 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "melee_damage":  {
+                             "bash":  10
+                         },
+        "flags":  [
+                      "VARSIZE",
+                      "STURDY",
+                      "SUN_GLASSES"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ]
+    },
+    {
+        "id":  "shield_hoplon",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "hoplon"
+                 },
+        "description":  "A convex round shield from ancient Greece, made of wood reinforced with bronze.  Heavy but effective.",
+        "weight":  "5 kg",
+        "volume":  "4500 ml",
+        "price":  "750 USD",
+        "price_postapoc":  "20 USD",
+        "symbol":  "[",
+        "color":  "yellow",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood",
+                         "bronze",
+                         "steel"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  11
+                         },
+        "flags":  [
+                      "OVERSIZE",
+                      "BELTED",
+                      "RESTRICT_HANDS",
+                      "BLOCK_WHILE_WORN"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ]
+    },
+    {
+        "id":  "helmet_szyszak_superalloy",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "superalloy szyszak",
+                     "str_pl":  "superalloy szyszaki"
+                 },
+        "description":  "A post-Renaissance type of lobster-tailed helmet with an ornate crest, short brim, and well-decorated protection for the eyes and nose.  Now made even more stylish through the use of cutting-edge superalloy.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_cyan",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "sword_gladius",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "gladius",
+                     "str_pl":  "gladii"
+                 },
+        "description":  "A thrusting sword adopted by Ancient Rome during the conquest of the Iberian Peninsula, the \"gladius hispaniensis\" supplanted the hasta as the most common weapon of the Roman Legions, until the shift towards the longer spatha during the later days of the Empire.",
+        "weight":  "750 g",
+        "volume":  "1750 ml",
+        "price":  "120 USD",
+        "price_postapoc":  "20 USD",
+        "symbol":  "!",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  2,
+        "melee_damage":  {
+                             "bash":  6,
+                             "stab":  24
+                         },
+        "flags":  [
+                      "SHEATH_SWORD",
+                      "DURABLE_MELEE"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ],
+        "weapon_category":  [
+                                "SHORT_SWORDS"
+                            ]
+    },
+    {
+        "id":  "shield_buckler",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "buckler"
+                 },
+        "description":  "A small metal shield historically used for dueling rather than protection from arrows.  It\u0027s small and light enough to not hinder the use of your hands.",
+        "weight":  "1400 g",
+        "volume":  "1 L",
+        "price":  "120 USD",
+        "price_postapoc":  "10 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "OVERSIZE",
+                      "STURDY",
+                      "BELTED",
+                      "BLOCK_WHILE_WORN"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ]
+    },
+    {
+        "id":  "fire_lance_crude",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "makeshift fire lance"
+                 },
+        "description":  "Little more than a small tube capable of holding a charge of gunpowder, secured to a stick.  While it has an extremely short range, it gives a powerful edge in close combat.",
+        "weight":  "1038 g",
+        "volume":  "1250 ml",
+        "price":  "120 USD",
+        "price_postapoc":  "8 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "stick_long",
+        "material":  [
+                         "steel",
+                         "wood"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "NONCONDUCTIVE",
+                      "SHEATH_SPEAR",
+                      "NEEDS_NO_LUBE"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1"
+                       ]
+    },
+    {
+        "id":  "shield_leather",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "leather-reinforced shield"
+                 },
+        "description":  "A simple round shield made of wood with leather reinforcement.  Sturdier and stronger than a simple wooden shield, and less encumbering than a metal one.",
+        "weight":  "3200 g",
+        "volume":  "3 L",
+        "price":  "80 USD",
+        "price_postapoc":  "8 USD",
+        "symbol":  "[",
+        "color":  "blue",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "OVERSIZE",
+                      "BELTED",
+                      "RESTRICT_HANDS",
+                      "BLOCK_WHILE_WORN",
+                      "STURDY"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ]
+    },
+    {
+        "id":  "dusksword",
+        "type":  "ITEM",
+        "name":  {
+                     "str_sp":  "Dusk"
+                 },
+        "description":  "A longsword, made out of a very dark, almost black metal.  It seems to hold a greater edge than usual steel blades and feels …more comfortable in the hand.  While the blade is made out of this dark metal, the crossguard and the pommel seem to be made out of a brighter material, which feels abnormally cool to the touch.",
+        "weight":  "2653 g",
+        "volume":  "2750 ml",
+        "price":  "2600 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "/",
+        "color":  "dark_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  2,
+        "melee_damage":  {
+                             "bash":  17,
+                             "cut":  42
+                         }
+    },
+    {
+        "id":  "helmet_kettle",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "kettle hat"
+                 },
+        "description":  "A medieval helmet resembling a broad-brimmed hat.  Reasonably easy to produce and affordable to most medieval soldiers at the time.",
+        "weight":  "1200 g",
+        "volume":  "2500 ml",
+        "price":  "240 USD",
+        "price_postapoc":  "32 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_nasal",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "VARSIZE",
+                      "STURDY",
+                      "SUN_GLASSES"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1"
+                       ],
+        "category":  "armor",
+        "warmth":  10,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "helmet_closehelm_superalloy",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "superalloy close helmet"
+                 },
+        "description":  "A late medieval helmet that completely encloses the head, with a visor and bevor that can be lifted up.  Remade in modern superalloy for lighter weight.  Activate it to lift the visor, exposing your face.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_cyan",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "helmet_closehelm_raised",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "close helmet (raised)",
+                     "str_pl":  "close helmets (raised)"
+                 },
+        "description":  "A late medieval helmet that completely encloses the head, with a visor and bevor that has currently been lifted up.  Activate it to lower the visor back down to cover the face.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "fire_lance",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "fire lance"
+                 },
+        "description":  "A steel spear with a small tube attached, to hold an incendiary charge of gunpowder.  While it has an extremely short range, it gives a powerful edge in close combat.",
+        "weight":  "1538 g",
+        "volume":  "3 L",
+        "price":  "950 USD",
+        "price_postapoc":  "45 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "qiang",
+        "material":  [
+                         "steel",
+                         "wood"
+                     ],
+        "to_hit":  1,
+        "melee_damage":  {
+                             "bash":  8,
+                             "stab":  30
+                         },
+        "flags":  [
+                      "DURABLE_MELEE",
+                      "SPEAR",
+                      "REACH_ATTACK",
+                      "NONCONDUCTIVE",
+                      "SHEATH_SPEAR",
+                      "NEEDS_NO_LUBE"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1"
+                       ]
+    },
+    {
+        "id":  "shield_wooden_large",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "large wooden shield"
+                 },
+        "description":  "An crude wooden tower shield, lacking any metal or leather reinforcement.  Bulky, but offers a decent amount of protection.",
+        "weight":  "5 kg",
+        "volume":  "5 L",
+        "price":  "60 USD",
+        "price_postapoc":  "750 cent",
+        "symbol":  "[",
+        "color":  "brown",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  10
+                         },
+        "flags":  [
+                      "OVERSIZE",
+                      "BELTED",
+                      "RESTRICT_HANDS",
+                      "BLOCK_WHILE_WORN"
+                  ],
+        "techniques":  [
+                           "WBLOCK_3"
+                       ]
+    },
+    {
+        "id":  "shield_banded",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "banded shield"
+                 },
+        "description":  "A simple round shield made of wood with bands of steel reinforcing it.  Stronger than a simple wooden shield, but also more encumbering.",
+        "weight":  "3400 g",
+        "volume":  "3 L",
+        "price":  "100 USD",
+        "price_postapoc":  "10 USD",
+        "symbol":  "[",
+        "color":  "blue",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood",
+                         "steel"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "OVERSIZE",
+                      "BELTED",
+                      "RESTRICT_HANDS",
+                      "BLOCK_WHILE_WORN",
+                      "NONCONDUCTIVE",
+                      "STURDY"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ]
+    },
+    {
+        "id":  "armor_samurai_tosei",
+        "type":  "ITEM",
+        "name":  {
+                     "str_sp":  "Tosei-gusoku"
+                 },
+        "description":  "Japanese samurai armor of the 16th Century, incorporating then-modern designs to provide greater protection.",
+        "weight":  "9220 g",
+        "volume":  "11500 ml",
+        "price":  "900 USD",
+        "price_postapoc":  "80 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "armor_samurai",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "VARSIZE",
+                      "STURDY",
+                      "OUTER"
+                  ]
+    },
+    {
+        "id":  "sabatons_plate",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "pair of sabatons",
+                     "str_pl":  "pairs of sabatons"
+                 },
+        "description":  "A Swedish power me- no, a component of medieval plate armor, covering the feet.  Can be worn over other boots.",
+        "weight":  "1700 g",
+        "volume":  "2800 ml",
+        "price":  "500 USD",
+        "price_postapoc":  "60 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "warhammer",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  7
+                         },
+        "flags":  [
+                      "VARSIZE",
+                      "STURDY",
+                      "BELTED"
+                  ]
+    },
+    {
+        "id":  "shield_leather_large",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "large leather-reinforced shield"
+                 },
+        "description":  "A large shield made of wood with leather reinforcement.  Sturdier and stronger than a basic wooden shield, and less encumbering than a metal one.",
+        "weight":  "5200 g",
+        "volume":  "5 L",
+        "price":  "80 USD",
+        "price_postapoc":  "10 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  10
+                         },
+        "techniques":  [
+                           "WBLOCK_3"
+                       ]
+    },
+    {
+        "id":  "armor_samurai_tosei_superalloy",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "superalloy Tosei-gusoku"
+                 },
+        "description":  "Japanese samurai armor of the 16th Century with a futuristic makeover, incorporating then-modern designs and now-modern superalloy to provide greater protection.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_cyan",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "helmet_closehelm",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "close helmet"
+                 },
+        "description":  "A late medieval helmet that completely encloses the head, with a visor and bevor that can be lifted up.  Activate it to lift the visor, exposing your face.",
+        "weight":  "1175 g",
+        "volume":  "2500 ml",
+        "price":  "300 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  10
+                         },
+        "flags":  [
+                      "VARSIZE",
+                      "STURDY"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1"
+                       ],
+        "category":  "armor",
+        "warmth":  10,
+        "material_thickness":  4,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head",
+                                         "eyes",
+                                         "mouth"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "demigloves_plate",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "pair of armored demi-gauntlets",
+                     "str_pl":  "pairs of armored demi-gauntlets"
+                 },
+        "description":  "A robust set of fingerless armor-plated gloves, offering less coverage in exchange for solid construction and greater dexterity.",
+        "weight":  "1240 g",
+        "volume":  "1500 ml",
+        "price":  "400 USD",
+        "price_postapoc":  "30 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  7
+                         },
+        "flags":  [
+                      "VARSIZE",
+                      "STURDY",
+                      "ALLOWS_NATURAL_ATTACKS"
+                  ]
+    }
+]

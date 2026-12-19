@@ -44,6 +44,7 @@
 #include "filesystem.h"
 #include "flag.h"
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 #include "proc_anim.h"
 #include "font_loader.h"
 #include "game.h"
@@ -3382,7 +3383,8 @@ void cata_tiles::draw_om( const point &dest, const tripoint_abs_omt &center_abs_
                 } else {
                     std::string alife_sym;
                     nc_color alife_col = c_white;
-                    if( alife_nemesis::get_overmap_marker( omp, alife_sym, alife_col ) ) {
+                    if( battle_royale::get_overmap_marker( omp, alife_sym, alife_col ) ||
+                        alife_nemesis::get_overmap_marker( omp, alife_sym, alife_col ) ) {
                         const std::string note_name = "note_" + alife_sym + "_" + string_from_color( alife_col );
                         if( !draw_from_id_string_om( note_name, TILE_CATEGORY::OVERMAP_NOTE, "overmap_note",
                                                      omp, 0, 0, lit_level::LIT, false, height_3d, 1.0f, 1.0f ) ) {
@@ -3583,6 +3585,7 @@ void cata_tiles::draw_om( const point &dest, const tripoint_abs_omt &center_abs_
     }
 
     alife_nemesis::get_overmap_hover_info( center_pos, notes_window_text );
+    battle_royale::get_overmap_hover_info( center_pos, notes_window_text );
 
     if( ! g->overmap_data.message.empty() ) {
         const int padding = 2;

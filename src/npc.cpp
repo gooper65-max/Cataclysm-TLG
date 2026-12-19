@@ -1,6 +1,7 @@
 #include "npc.h"
 
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 
 #include <algorithm>
 #include <climits>
@@ -3228,6 +3229,7 @@ void npc::die( map *here, Creature *nkiller )
         }
     }
     dead = true;
+    battle_royale::on_npc_death( *this, here, nkiller );
     alife_nemesis::on_npc_death( *this, here, nkiller );
     Character::die( here, nkiller );
 
@@ -3436,6 +3438,7 @@ void npc::add_new_mission( class mission *miss )
 
 void npc::on_unload()
 {
+    battle_royale::on_npc_unload( *this );
     alife_nemesis::on_npc_unload( *this );
 }
 

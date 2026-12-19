@@ -18,6 +18,7 @@
 
 #include "activity_actor_definitions.h"
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 #include "all_enum_values.h"
 #include "basecamp.h"
 #include "calendar.h"
@@ -914,6 +915,7 @@ static void draw_ascii( const catacurses::window &w, overmap_draw_data_t &data )
     }
 
     alife_nemesis::get_overmap_hover_info( cursor_pos, corner_text );
+    battle_royale::get_overmap_hover_info( cursor_pos, corner_text );
 
     if( !corner_text.empty() ) {
         int maxlen = 0;
@@ -2488,6 +2490,8 @@ std::pair<std::string, nc_color> oter_symbol_and_color( const tripoint_abs_omt &
         // Display notes in all situations, even when not seen
         std::tie( ret.first, ret.second,
                   std::ignore ) = overmap_ui::get_note_display_info( overmap_buffer.note( omp ) );
+    } else if( battle_royale::get_overmap_marker( omp, ret.first, ret.second ) ) {
+        // Battle Royale safe ring / next ring / supply drop marker
     } else if( blink && alife_nemesis::get_overmap_marker( omp, ret.first, ret.second ) ) {
         // A-Life sighting / Nemesis / Skirmish aftermath marker
     } else if( args.vision == om_vision_level::unseen ) {

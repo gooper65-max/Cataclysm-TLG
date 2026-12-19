@@ -1,0 +1,51 @@
+[
+  {
+    "type": "profession",
+    "id": "br_contender",
+    "name": "Battle Royale Contender",
+    "description": "Dropped into a 100-survivor contested zone with only light survival basics.  Scavenge towns, outrun the closing Portal Storm, and be the last one standing.",
+    "npc_background": "BG_survival_story_EVACUEE",
+    "points": 0,
+    "skills": [
+      { "level": 1, "name": "melee" },
+      { "level": 1, "name": "dodge" },
+      { "level": 1, "name": "survival" }
+    ],
+    "items": {
+      "both": {
+        "entries": [
+          { "item": "jeans" },
+          { "item": "tshirt" },
+          { "item": "sneakers" },
+          { "item": "socks" },
+          { "item": "backpack" },
+          { "item": "crowbar" },
+          { "item": "pockknife" },
+          { "item": "bandages", "count": 2 },
+          { "item": "water_clean", "container-item": "bottle_plastic" }
+        ]
+      },
+      "male": [ "boxer_shorts" ],
+      "female": [ "panties", "bra" ]
+    }
+  },
+  {
+    "type": "scenario",
+    "id": "battle_royale_100",
+    "name": "Battle Royale (100 Survivors)",
+    "points": 0,
+    "description": "You and 99 rival contenders drop scattered across a ~50x50 overmap arena teeming with Cataclysm creatures.  Scavenge rare weapons and multiversal gear, contest supply drops, stay inside the shrinking Portal Storm, and survive to be 1 of 100.",
+    "allowed_locs": [
+      "sloc_house",
+      "sloc_grocery_store",
+      "sloc_garage",
+      "sloc_hardware",
+      "sloc_shelter_a",
+      "sloc_shelter_b",
+      "sloc_shelter_c"
+    ],
+    "start_name": "Contested Drop Zone",
+    "professions": [ "br_contender" ],
+    "flags": [ "CITY_START", "LONE_START" ]
+  }
+]

@@ -1,0 +1,4676 @@
+[
+    {
+        "id":  "triffid_garland",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "triffid garland"
+                 },
+        "description":  "A wreath of brightly-colored flowers from another world, worn around the neck.  Aside from the otherworldly beauty afforded by its petals, it has no practical use.",
+        "weight":  "40 g",
+        "volume":  "50 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "120 cent",
+        "symbol":  "[",
+        "color":  "light_red",
+        "looks_like":  "holy_symbol_wood",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "bolt_arcana_air",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "thunderous exotic bolt"
+                 },
+        "description":  "A simple fletched wooden crossbow bolt, tipped with a sliver of otherworldly material.  Capable of blinding targets on impact, leaving lightning in its wake.  Stands a very good chance of remaining intact once fired.",
+        "weight":  "27 g",
+        "volume":  "125 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "250 cent",
+        "symbol":  "=",
+        "color":  "green",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood",
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  2
+                         }
+    },
+    {
+        "id":  "crown_of_ivy",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "crown of ivy",
+                     "str_pl":  "crowns of ivy"
+                 },
+        "description":  "A circlet of intertwined strands of ivy, the leaves still green and flourishing.  When active, it protects you from pollen and fungal infection, as well as venomous attacks.  It will not cure existing ailments, only prevent them.  It can only recharge in wooded areas.",
+        "weight":  "130 g",
+        "volume":  "100 ml",
+        "price":  "10 USD",
+        "price_postapoc":  "25 cent",
+        "symbol":  "[",
+        "color":  "green",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "flags":  [
+                      "NO_SALVAGE",
+                      "TRADER_KEEP_EQUIPPED",
+                      "NO_RELOAD",
+                      "NO_UNLOAD"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  1,
+        "armor":  [
+                      {
+                          "encumbrance":  1,
+                          "coverage":  20,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "necklace_ivory_teeth_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "necklace of ivory (on)",
+                     "str_pl":  "necklaces of ivory (on)"
+                 },
+        "description":  "A necklace of teeth strung together bands of silver, the teeth reflect the light with a soft opalescent sheen.  Using it to grow your own teeth and nails out into vicious claws and fangs, as well as strengthen your bones, but you will only be able to eat meat while it is active and your thoughts will be filled with blood and the hunt. It is currently active.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "item_arcana_iron_skin",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "invulnerable iron skin"
+                 },
+        "description":  "Your skin is infused with the essence of iron.",
+        "weight":  "0 g",
+        "volume":  "0 L",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "iron"
+                     ],
+        "flags":  [
+                      "OVERSIZE",
+                      "PERSONAL",
+                      "ZERO_WEIGHT",
+                      "NO_DROP",
+                      "NO_TAKEOFF",
+                      "STURDY",
+                      "PADDED"
+                  ],
+        "category":  "armor",
+        "warmth":  5,
+        "material_thickness":  2.5,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  100,
+                          "covers":  [
+                                         "head",
+                                         "mouth",
+                                         "eyes",
+                                         "torso",
+                                         "arm_l",
+                                         "arm_r",
+                                         "hand_l",
+                                         "hand_r",
+                                         "leg_l",
+                                         "leg_r",
+                                         "foot_l",
+                                         "foot_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "integrated_draconicplating",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "Draconic Plating"
+                 },
+        "description":  "Сovered in majestic dragon scales, you\u0027ll thrive where others struggle to survive.",
+        "weight":  "4 kg",
+        "volume":  "2000 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "x",
+        "color":  "light_red",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "leather",
+                         "flesh"
+                     ],
+        "flags":  [
+                      "INTEGRATED",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "UNBREAKABLE",
+                      "SKINTIGHT",
+                      "OVERSIZE",
+                      "WATER_FRIENDLY",
+                      "PADDED",
+                      "SOFT"
+                  ],
+        "category":  "armor",
+        "warmth":  5,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  0,
+                          "coverage":  100,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r",
+                                         "foot_l",
+                                         "foot_r",
+                                         "leg_l",
+                                         "leg_r",
+                                         "arm_l",
+                                         "arm_r",
+                                         "torso",
+                                         "head",
+                                         "mouth"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "halo_draconic_might",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "aura of dragon\u0027s blood",
+                     "str_pl":  "auras of dragon\u0027s blood"
+                 },
+        "description":  "A strange radiance permeating your body, increasing your strength and reducing physical damage.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "graboid_fang",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "crystalline fang"
+                 },
+        "description":  "A short spike of grainy, dark ivory broken off from the maw of a massive wormlike creature.  Makes a poor melee weapon, or could be made into a trophy of some sort.",
+        "weight":  "650 g",
+        "volume":  "500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  ",",
+        "color":  "light_gray",
+        "looks_like":  "spike",
+        "material":  [
+                         "bone"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "stab":  10
+                         },
+        "flags":  [
+                      "SHEATH_KNIFE",
+                      "NO_SALVAGE"
+                  ],
+        "techniques":  [
+                           "PRECISE"
+                       ],
+        "weapon_category":  [
+                                "KNIVES"
+                            ]
+    },
+    {
+        "id":  "cloak_nature_hide_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "cloak of undergrowth (on)",
+                     "str_pl":  "cloaks of undergrowth (on)"
+                 },
+        "description":  "A cloak of leaves, somehow still fresh and green despite being woven into a garment.  Activate it to subsume your presence into the wilds, making you harder to spot while out in nature.  It is currently hiding you.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "grass_cloak",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "arrow_arcana_air",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "thunderous exotic arrow"
+                 },
+        "description":  "An arrow radiating strange energy, tipped with a sliver of otherworldly material.  Capable of blinding targets on impact, leaving lightning in its wake.  Stands a very good chance of remaining intact once fired.",
+        "weight":  "30 g",
+        "volume":  "125 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "250 cent",
+        "symbol":  "=",
+        "color":  "green",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood",
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  2
+                         }
+    },
+    {
+        "id":  "amulet_exotic",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "exotic amulet"
+                 },
+        "description":  "A makeshift necklace with a single gem, a charm worked from some manner of unnatural material.",
+        "weight":  "60 g",
+        "volume":  "50 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "150 cent",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "armor_plate",
+        "material":  [
+                         "stone"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "thunder_sigil",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "symbol of judgment",
+                     "str_pl":  "symbols of judgment"
+                 },
+        "description":  "A golden band decorated with a trident motif, and inlaid with silver.  Just small enough to grasp the band in your palm, prongs between the fingers.  Holding it gives you the vague sense that this is a holy symbol, dedicated to something not of this world.  Firing it calls forth lightning.",
+        "weight":  "1100 g",
+        "volume":  "750 ml",
+        "price":  "1500 USD",
+        "price_postapoc":  "100 USD",
+        "symbol":  ",",
+        "color":  "yellow",
+        "looks_like":  "gold_bracelet",
+        "material":  [
+                         "gold",
+                         "silver"
+                     ],
+        "melee_damage":  {
+                             "bash":  8,
+                             "stab":  10
+                         },
+        "flags":  [
+                      "BELT_CLIP",
+                      "NEVER_JAMS",
+                      "PRIMITIVE_RANGED_WEAPON",
+                      "MAGIC_FOCUS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "NO_TURRET"
+                  ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  200,
+        "durability":  10,
+        "range":  50,
+        "ranged_damage":  {
+                              "damage_type":  "electric",
+                              "amount":  120
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "veilblade",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "restored ritual blade"
+                 },
+        "description":  "A two-handed sword richly engraved with exotic runes, all in scripts not of this world.  Once corrupted and now restored, it can only serve a fragment of its original purpose.  Linger near a portal to collapse it into a form you can harvest quintessence from.  Use \"consume\" to offer power to the Beyond.  It will grant great gifts, but set you down a path you can\u0027t return from.  Using \"cast spell\" instead will channel its fuel into a burst of energy, restoring 1500 mana if used on yourself …or, unravel a single nearby enemy for massive damage.",
+        "weight":  "2267 g",
+        "volume":  "3 L",
+        "price":  "90000 USD",
+        "price_postapoc":  "150 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "zweihander",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  15,
+                             "cut":  41
+                         },
+        "flags":  [
+                      "UNBREAKABLE_MELEE",
+                      "NO_SALVAGE",
+                      "MAGIC_FOCUS",
+                      "NONCONDUCTIVE",
+                      "SHEATH_SWORD",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1",
+                           "WIDE",
+                           "BRUTAL",
+                           "SWEEP"
+                       ]
+    },
+    {
+        "id":  "cleric_ring",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "ring of the fallen angel",
+                     "str_pl":  "rings of the fallen angel"
+                 },
+        "description":  "A simple silver ring, adorned with a small red gem and a wing motif.  Activating it channels a powerful protective spell, guarding against many forms of supernatural harm.",
+        "weight":  "10 mg",
+        "volume":  "1 ml",
+        "price":  "3600 USD",
+        "price_postapoc":  "150 USD",
+        "symbol":  "[",
+        "color":  "white",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "silver",
+                         "steel"
+                     ],
+        "flags":  [
+                      "NO_SALVAGE",
+                      "TRADER_KEEP_EQUIPPED",
+                      "PSYSHIELD_PARTIAL"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  0,
+                          "coverage":  10,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "iridescent_plate",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "iridescent plate"
+                 },
+        "description":  "An iridescent piece of hardened tissue broken off from a dying monster, like a massive shed scale or shard of chitin.  It might be useful, or it could be made into a trophy of some sort.",
+        "weight":  "89 g",
+        "volume":  "250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  ",",
+        "color":  "pink",
+        "looks_like":  "chitin_piece",
+        "material":  [
+                         "flesh"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  1
+                         }
+    },
+    {
+        "id":  "integrated_blood_knives",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "crimson talons"
+                 },
+        "description":  "Talons made of blood, ready to rend flesh.",
+        "weight":  "450 g",
+        "volume":  "500 ml",
+        "price":  "0 cent",
+        "price_postapoc":  "0 cent",
+        "symbol":  ",",
+        "color":  "red",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "blood"
+                     ],
+        "melee_damage":  {
+                             "cut":  10
+                         },
+        "flags":  [
+                      "INTEGRATED",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "UNBREAKABLE",
+                      "OUTER",
+                      "PADDED",
+                      "PROVIDES_TECHNIQUES"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  3,
+                          "coverage":  80,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "robe_shadow_xl",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "illusory mantle"
+                 },
+        "description":  "A loose-fitting, short cape with decorative trim over the shoulders, dyed a simple dark gray.  Loosely fits over the shoulders even for mutant survivors.  Activating it will grant invisibility, constantly draining essence while in use.",
+        "weight":  "1100 g",
+        "volume":  "1250 ml",
+        "price":  "900 USD",
+        "price_postapoc":  "70 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "poncho",
+        "material":  [
+                         "cotton"
+                     ],
+        "to_hit":  -1,
+        "flags":  [
+                      "OVERSIZE",
+                      "OUTER",
+                      "NO_SALVAGE"
+                  ],
+        "category":  "armor",
+        "warmth":  20,
+        "material_thickness":  6,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "armor_wyrmskin_boots",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "wyrmskin boots (pair)",
+                     "str_pl":  "pairs of wyrmskin boots"
+                 },
+        "description":  "A set of well-decorated leather boots with serpentine patterns embossed onto them.  They provides protection from acid when worn, and to a lesser extent, from fire.  A full set will make you immune to being set on fire, reduce the effects of heat, and prevent acid from continuing to damage you.",
+        "weight":  "1100 g",
+        "volume":  "2200 ml",
+        "price":  "250 USD",
+        "price_postapoc":  "20 USD",
+        "symbol":  "[",
+        "color":  "green",
+        "looks_like":  "boots_combat",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  1
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "STURDY"
+                  ],
+        "category":  "armor",
+        "warmth":  25,
+        "material_thickness":  5,
+        "armor":  [
+                      {
+                          "encumbrance":  15,
+                          "coverage":  100,
+                          "covers":  [
+                                         "foot_l",
+                                         "foot_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "ethereal_hand_crossbow",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "wraithslayer pistol crossbow"
+                 },
+        "description":  "A pistol crossbow decorated with golden symbols and lacking a bowstring, instead propelling bright green bolts of energy with high armor penetration.  While less effective than its full-sized counterpart, it still packs quite a punch and consumes less essence to fire.",
+        "weight":  "1100 g",
+        "volume":  "500 ml",
+        "price":  "400 USD",
+        "price_postapoc":  "60 USD",
+        "symbol":  "(",
+        "color":  "green",
+        "looks_like":  "crossbow",
+        "material":  [
+                         "steel",
+                         "plastic",
+                         "gold"
+                     ],
+        "melee_damage":  {
+                             "bash":  6
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "PRIMITIVE_RANGED_WEAPON",
+                      "NO_SALVAGE"
+                  ],
+        "skill":  "pistol",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  300,
+        "durability":  6,
+        "range":  10,
+        "ranged_damage":  {
+                              "damage_type":  "biological",
+                              "amount":  5
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "mana_gem_blood",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "vitae gem"
+                 },
+        "description":  "A strange yellow stone set in a silver talisman, worn around the neck.  It is specialized for storing a considerable reserve of vitae, and can be used to reload enchanted weapons more quickly if worn.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "silver_locket",
+        "material":  [
+                         "silver",
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "transmutation_crucible",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "transmutation crucible"
+                 },
+        "description":  "A small container made out of a polished, glassy material resembling stone.  A shimmer of precious metal occasionally appears within the surface, as though its internal structure flowed like liquid.  Deploying it will create a temporary workspace of shifting earth, providing shifting stones that can assist in crafting and alchemy.  It can be examined afterward to reclaim it.\n\nWhen deployed it provides the following:\n* Level 2 boiling quality.\n* Level 2 chemical making quality.\n* Level 1 containing quality.\n* Level 1 food cooking quality.\n* Level 2 clean surface quality.\n* Additionally serves as a crucible.",
+        "weight":  "1700 g",
+        "volume":  "1500 ml",
+        "price":  "6000 USD",
+        "price_postapoc":  "25 USD",
+        "symbol":  ";",
+        "color":  "brown",
+        "looks_like":  "crucible",
+        "material":  [
+                         "stone",
+                         "steel"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  10
+                         }
+    },
+    {
+        "id":  "stormbringer",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "cursed blade"
+                 },
+        "description":  "A two-handed sword made of a dark metal.  It is engraved with unfamiliar symbols, and a single phrase in a script you can actually read: \"neherit asheiri\"  Activating it will grant the wielder a burst of powerful, corruptive, addictive life-draining magic, but you\u0027ll be unable to let go of it until the effect wears off.",
+        "weight":  "2267 g",
+        "volume":  "3 L",
+        "price":  "45000 USD",
+        "price_postapoc":  "120 USD",
+        "symbol":  "/",
+        "color":  "dark_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  15,
+                             "cut":  41
+                         }
+    },
+    {
+        "id":  "mana_gem",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "essence gem"
+                 },
+        "description":  "A strange reddish stone set in a golden talisman, worn around the neck.  It is specialized for storing a considerable reserve of magical essence, and can be used to reload magical weapons more quickly if worn.",
+        "weight":  "250 g",
+        "volume":  "50 ml",
+        "price":  "30 USD",
+        "price_postapoc":  "90 USD",
+        "symbol":  "[",
+        "color":  "yellow",
+        "looks_like":  "gold_locket",
+        "material":  [
+                         "gold",
+                         "steel"
+                     ],
+        "flags":  [
+                      "TARDIS"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "halo_clairvoyance",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "ivory halo"
+                 },
+        "description":  "A strange radiance permeating your body, granting you sight beyond sight.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "magenta",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "meteoric_talisman_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "meteoric talisman (on)",
+                     "str_pl":  "meteoric talismans (on)"
+                 },
+        "description":  "An ornate necklace with a small charm resembling a round shield, made from a hard iridescent metal.  It is currently activate, insulating you against electrical attacks but also slowing you down a bit.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "revenant_crown",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "revenant crown",
+                     "str_pl":  "revenant crowns"
+                 },
+        "description":  "A wicked-looking crown made of precious metal, decorated with scenes of skeletons in a \"danse macabre\" motif.  A single brilliant gem adorns it, in the center of the scene depicted.  Using it shall yield immunity to food poisoning and parasites, in exchange for increased hunger.  It will not cure existing ailments, only prevent them.",
+        "weight":  "650 g",
+        "volume":  "3500 ml",
+        "price":  "150 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "yellow",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "silver",
+                         "diamond"
+                     ],
+        "to_hit":  -1,
+        "flags":  [
+                      "BELTED",
+                      "OVERSIZE",
+                      "NO_SALVAGE",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  1,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  20,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "brooch_iridescent_empowered",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "bolstered iridescent brooch"
+                 },
+        "description":  "A hand-crafted disc brooch made from a strange, unearthly material vaguely resembling mother-of-pearl  Elemental magic has been woven into its structure, converting it into a primitive magic item.  Using it will reduce all incoming damage by 25%.  It will take a long time to recharge after each use, and activating it also fatigues the user.  It can hold up to 5 uses, each use takes 45 hours to charge.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "20 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "armor_plate",
+        "material":  [
+                         "steel"
+                     ],
+        "flags":  [
+                      "NO_RELOAD",
+                      "NO_UNLOAD",
+                      "TARDIS"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "armor_wyrm_berserker_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "abyssal armor (on)",
+                     "str_pl":  "abyssal armors (on)"
+                 },
+        "description":  "What was once a modified suit of leather armor, now radically altered with heavy armor and unnatural magic made from desecrating a holy relic.  It feels like it has a will of its own with how easy it is to move in this, currently helping to stave off pain and set broken limbs, along with increasing attack speed and reflexes.  A sickening aura wearing down on body and mind can also be felt, along with the feeling of being watched.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  100,
+                          "covers":  [
+                                         "torso",
+                                         "arm_l",
+                                         "arm_r",
+                                         "leg_l",
+                                         "leg_r",
+                                         "hand_l",
+                                         "hand_r",
+                                         "foot_l",
+                                         "foot_r",
+                                         "head",
+                                         "eyes",
+                                         "mouth"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "coalescent_converter",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "coalescent converter"
+                 },
+        "description":  "A device modified from an exotic compact reactor, inverting its original function entirely.  Using a large surge of power from any battery able to hold enough charge, it can generate quintessence.  The process is rather inefficient, and poses a high risk of damaging the fabric of reality.",
+        "weight":  "11 kg",
+        "volume":  "7 L",
+        "price":  "8500 USD",
+        "price_postapoc":  "80 USD",
+        "symbol":  ":",
+        "color":  "light_cyan",
+        "looks_like":  "portal",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  5
+                         },
+        "flags":  [
+                      "ALLOWS_REMOTE_USE"
+                  ]
+    },
+    {
+        "id":  "cyclopean_mirror",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "cyclopean mirror"
+                 },
+        "description":  "An ornate round mirror in an archaic style, unnaturally light for its size.  Natural scenery appears to be engraved into it, and light reflected from it projects a completely different, otherworldly pattern.  It is capable of moving on its own when equipped, blocking melee attacks like a small shield.  When fueled by essence, it projects a barrier that provides minor physical defense to the entire body, negates electricity and radiation, halves other forms of elemental damage, and grants partial resistance to psychic influence and extreme temperatures.",
+        "weight":  "500 g",
+        "volume":  "4 L",
+        "price":  "900 USD",
+        "price_postapoc":  "90 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "iron"
+                     ],
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "OVERSIZE",
+                      "STURDY",
+                      "BLOCK_WHILE_WORN",
+                      "NO_SALVAGE",
+                      "AURA"
+                  ],
+        "techniques":  [
+                           "WBLOCK_3"
+                       ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  4,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  80,
+                          "covers":  [
+                                         "arm_l",
+                                         "arm_r",
+                                         "hand_l",
+                                         "hand_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "integrated_draconic_claws",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "draconic claws"
+                 },
+        "description":  "Your claws have toughened to become something akin to miniature daggers, capable of rending flesh.",
+        "weight":  "100 g",
+        "volume":  "300 ml",
+        "price":  "0 cent",
+        "price_postapoc":  "0 cent",
+        "symbol":  ";",
+        "color":  "dark_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "chitin"
+                     ],
+        "melee_damage":  {
+                             "cut":  15
+                         },
+        "flags":  [
+                      "INTEGRATED",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "UNBREAKABLE",
+                      "OUTER",
+                      "PADDED",
+                      "NO_SALVAGE"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  5,
+                          "coverage":  40,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "somen_clairvoyance_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "mask of insight (on)",
+                     "str_pl":  "masks of insight (on)"
+                 },
+        "description":  "A mask faced with iron and decorated with other metal, depicting the face of some unknown divine figure.  The face depicted on the mask seems more menacing than it did previously.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "hauberk_jade_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "jade hauberk (on)",
+                     "str_pl":  "jade hauberks (on)"
+                 },
+        "description":  "A set of mail armor with a mantle made from a gilded aegis draped over it, splints of copper worked into the arms and sides.  Underneath the mantle is a gorget of copper, with otherworldly green stones set into it.  In addition to protecting against lightning, an aura of protective magic is radiating from it, granting immunity to fire and blade, reducing ballistic damage to one-tenth what you would normally take, and giving resistance to other environmental hazards.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "cyclopean_mirror_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "cyclopean mirror (on)"
+                 },
+        "description":  "An ornate round mirror in an archaic style.  It casts a brightly-glowing barrier that protects the user from electricity and radiation, along with partial protection from psychic influence, some resistance to extreme temperatures, increased physical resistance, and halved damage from other elemental damage.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "mana_gem_dull",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "residuum gem"
+                 },
+        "description":  "A strange blue stone set in a copper talisman, worn around the neck.  It is specialized for storing a considerable reserve of residuum, and can be used to reload magical weapons more quickly if worn.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_red",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "copper",
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "helmet_skull_of_sacrifice_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "skull of sacrifice (on)",
+                     "str_pl":  "skulls of sacrifice (on)"
+                 },
+        "description":  "The top part of a large skull of some unknown creature, that either had three horns or an eye in the center of its forehead in life, equipped with leather straps to secure it on your head.  Every inch of the skull has been carved with a maze of fine, intertwined symbols, and the eye sockets are filled with dark red gems.  It is currently activate, reducing the effects of pain.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "shrike_misericorde",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "shrike\u0027s misericorde"
+                 },
+        "description":  "An ornate silver weapon featuring a thin blade and two flintlock barrels built into the guard.  Its strikes inflict victims with a deathly chill.  Activating it will transform it into a more compact form, allowing its user to load and fire it.  Its pistol form will impart a freezing effect on shots fired from it, including otherworldly damage that can bypass mundane armor, though robots and certain supernatural monsters will only suffer the bullet\u0027s normal damage.",
+        "weight":  "2 kg",
+        "volume":  "1500 ml",
+        "price":  "1000 USD",
+        "price_postapoc":  "50 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "rapier",
+        "material":  [
+                         "steel",
+                         "silver"
+                     ],
+        "melee_damage":  {
+                             "stab":  24
+                         },
+        "flags":  [
+                      "DURABLE_MELEE",
+                      "SHEATH_SWORD",
+                      "NO_SALVAGE",
+                      "NO_RELOAD",
+                      "NO_UNLOAD"
+                  ],
+        "techniques":  [
+                           "RAPID",
+                           "WBLOCK_2",
+                           "PRECISE"
+                       ],
+        "weapon_category":  [
+                                "FENCING_WEAPONRY"
+                            ]
+    },
+    {
+        "id":  "item_arcana_summon_blood_sword",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "bloody blade"
+                 },
+        "description":  "A sword made of blood, still visibly flowing and warm in your hand.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "blood"
+                     ],
+        "techniques":  [
+                           "WBLOCK_2",
+                           "BRUTAL",
+                           "RAPID"
+                       ],
+        "weapon_category":  [
+                                "LONG_SWORDS",
+                                "LONG_THRUSTING_SWORDS"
+                            ],
+        "melee_damage":  {
+                             "cut":  18,
+                             "bash":  6
+                         }
+    },
+    {
+        "id":  "scourge_staff",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "bane staff",
+                     "str_pl":  "bane staves"
+                 },
+        "description":  "A wooden staff decorated with gold, capped with a dark blue gem.  The wood gives off a faintly acrid smell.  Firing it will produce pools of acid and toxic fumes.",
+        "weight":  "2800 g",
+        "volume":  "3 L",
+        "price":  "200 USD",
+        "price_postapoc":  "100 USD",
+        "symbol":  "/",
+        "color":  "yellow",
+        "looks_like":  "q_staff",
+        "material":  [
+                         "wood",
+                         "gold",
+                         "steel"
+                     ],
+        "to_hit":  3,
+        "melee_damage":  {
+                             "bash":  22
+                         },
+        "flags":  [
+                      "UNBREAKABLE_MELEE",
+                      "NEVER_JAMS",
+                      "PRIMITIVE_RANGED_WEAPON",
+                      "NONCONDUCTIVE",
+                      "NO_SALVAGE",
+                      "MAGIC_FOCUS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "SHEATH_SPEAR",
+                      "NO_TURRET"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1",
+                           "RAPID"
+                       ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  250,
+        "durability":  10,
+        "range":  40,
+        "ranged_damage":  {
+                              "damage_type":  "acid",
+                              "amount":  80
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "ethereal_huge_crossbow",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "grand wraithslayer"
+                 },
+        "description":  "A massive medieval crossbow converted to an arcane weapon, removing its winch and bowstring and richly decorated with esoteric religious iconography.  It uses a large amount of residuum to fire extremely powerful piercing bolts of energy.  While not as slow to load as its mundane counterpart, charging it with residuum does take longer than normal.",
+        "weight":  "5670 g",
+        "volume":  "4 L",
+        "price":  "600 USD",
+        "price_postapoc":  "120 USD",
+        "symbol":  "(",
+        "color":  "green",
+        "looks_like":  "huge_crossbow",
+        "material":  [
+                         "iron",
+                         "wood",
+                         "gold"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  22
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "PRIMITIVE_RANGED_WEAPON",
+                      "NO_SALVAGE"
+                  ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  75,
+        "durability":  6,
+        "range":  30,
+        "ranged_damage":  {
+                              "damage_type":  "biological",
+                              "amount":  16
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "satchel_eternity",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "satchel of eternity",
+                     "str_pl":  "satchels of eternity"
+                 },
+        "description":  "A small fabric pouch decorated with ornate textile imagery depicting an otherworldly abstract pattern, further adorned with copper rings and clasps.  It is said to represent the search for greater knowledge of the unknown, focused by a drive to find utility and purpose in new discoveries.  It uses the power of a vortex to store a great volume of items that can be easily accessed, but the portal\u0027s instability means being struck can potentially draw attention from Beyond or cause you to teleport.  You can also use it to set aside certain items for even faster access, if it serves as a magical focus.",
+        "weight":  "610 g",
+        "volume":  "500 ml",
+        "price":  "1000 USD",
+        "price_postapoc":  "100 USD",
+        "symbol":  "[",
+        "color":  "light_red",
+        "looks_like":  "leather_pouch",
+        "material":  [
+                         "cotton",
+                         "copper"
+                     ],
+        "to_hit":  1,
+        "melee_damage":  {
+                             "bash":  1
+                         },
+        "flags":  [
+                      "BELTED",
+                      "OVERSIZE",
+                      "TRADER_KEEP_EQUIPPED",
+                      "TARDIS"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  1,
+        "armor":  [
+                      {
+                          "encumbrance":  0,
+                          "coverage":  15,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "divine_sealing_charm",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "divine sealing charm"
+                 },
+        "description":  "A silver and gold relic encircling and framing a pitch-black gem.  All across the metal are holy symbols and engraved text mixing archaic Latin, Old Norse runes, and symbols that don\u0027t seem to match any writing humans have devised.  Combining dimensional fatigue research with the knowledge of multiple arcane orders, it was made to serve the same purpose as the Keepers\u0027 relics and Project Kairos.\n\nLinger near a portal to collapse it into a form you can harvest quintessence from, then fuel it with quintessence.  Channeling this energy will create a powerful healing effect affecting you and nearby allies, remove alien influence on your surroundings, as well as restore dead plant life nearby.  Note that essence loaded into it cannot be unloaded.",
+        "weight":  "1200 g",
+        "volume":  "750 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "150 USD",
+        "symbol":  "[",
+        "color":  "yellow",
+        "looks_like":  "small_relic",
+        "material":  [
+                         "silver",
+                         "gold",
+                         "steel"
+                     ],
+        "flags":  [
+                      "NO_SALVAGE",
+                      "NO_UNLOAD",
+                      "DIMENSIONAL_ANCHOR",
+                      "PSYSHIELD_PARTIAL",
+                      "PORTAL_PROOF"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "encyclopedia_arcana",
+        "type":  "ITEM",
+        "name":  {
+                     "str_sp":  "Rebuilding Civilization: Arcana"
+                 },
+        "description":  "The clear work of a lunatic, the arcana volume of the Rebuilding Civilization encyclopedia.  Evidently not intended for mass distribution, instead printed in limited numbers for reference purposes.  This book contains everything from fundamental anomalous materials to the properties of dimensional fatigue in extremely fine detail.  Literally any other book on the subject would be a more efficient way to learn, but this may be a good substitute until you find something better.",
+        "weight":  "1800 g",
+        "volume":  "2000 ml",
+        "price":  "100 USD",
+        "price_postapoc":  "10 USD",
+        "symbol":  "?",
+        "color":  "blue",
+        "looks_like":  "textbook_chemistry",
+        "material":  [
+                         "paper"
+                     ],
+        "melee_damage":  {
+                             "bash":  4
+                         }
+    },
+    {
+        "id":  "wyrmskin_piece",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "acrid fragment"
+                 },
+        "description":  "An discolored, leathery piece of hardened tissue broken off from an otherworldly monster, like a massive shed scale.  It might be useful, or it could be made into a trophy of some sort.",
+        "weight":  "120 g",
+        "volume":  "250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  ",",
+        "color":  "blue",
+        "looks_like":  "chitin_piece",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  3
+                         },
+        "flags":  [
+                      "NO_SALVAGE"
+                  ]
+    },
+    {
+        "id":  "integrated_scalypatches",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "Scaly Patches"
+                 },
+        "description":  "Your dermis has toughened and started to grow scales in places.",
+        "weight":  "1 kg",
+        "volume":  "900 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "x",
+        "color":  "light_red",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "hflesh",
+                         "bone",
+                         "chitin"
+                     ],
+        "flags":  [
+                      "INTEGRATED",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "UNBREAKABLE",
+                      "PERSONAL",
+                      "OVERSIZE",
+                      "WATER_FRIENDLY",
+                      "PADDED",
+                      "SOFT"
+                  ],
+        "category":  "armor",
+        "warmth":  1,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  0,
+                          "coverage":  100,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r",
+                                         "foot_l",
+                                         "foot_r",
+                                         "leg_l",
+                                         "leg_r",
+                                         "arm_l",
+                                         "arm_r",
+                                         "torso",
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "arrow_arcana_unpowered",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "exotic arrow"
+                 },
+        "description":  "A simple fletched wooden arrow shaft, with an arrowhead carved from some strange material.  Not magical on its own, but can be made into more powerful ammunition.  Stands a very good chance of remaining intact once fired.",
+        "weight":  "30 g",
+        "volume":  "125 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "1 USD",
+        "symbol":  "=",
+        "color":  "green",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  2
+                         }
+    },
+    {
+        "id":  "integrated_horns_draconic",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "curled horns"
+                 },
+        "description":  "You have a set of curling horns, like those of a ram.",
+        "weight":  "2000 g",
+        "volume":  "2500 ml",
+        "price":  "0 cent",
+        "price_postapoc":  "0 cent",
+        "symbol":  "V",
+        "color":  "dark_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "bone"
+                     ],
+        "flags":  [
+                      "INTEGRATED",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "UNBREAKABLE",
+                      "SKINTIGHT",
+                      "PADDED",
+                      "NO_SALVAGE",
+                      "PROVIDES_TECHNIQUES"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  2,
+                          "coverage":  20,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "jade_wreath",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "jade wreath"
+                 },
+        "description":  "A crown of dark green stone with strange geometric patterns carved into it.  Activating it will harden the body against heat and smoke, consuming vitae while it\u0027s in effect.",
+        "weight":  "600 g",
+        "volume":  "3 L",
+        "price":  "900 USD",
+        "price_postapoc":  "100 USD",
+        "symbol":  "[",
+        "color":  "green",
+        "looks_like":  "crown_golden",
+        "material":  [
+                         "stone"
+                     ],
+        "to_hit":  -1,
+        "flags":  [
+                      "BELTED",
+                      "OVERSIZE",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  1,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  20,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "armor_wyrmskin_chausses",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "wyrmskin chausses (pair)",
+                     "str_pl":  "pairs of wyrmskin chausses"
+                 },
+        "description":  "A set of well-decorated leather leg armor with serpentine patterns embossed onto it.  They provides protection from acid when worn, and to a lesser extent, from fire.  A full set will make you immune to being set on fire, reduce the effects of heat, and prevent acid from continuing to damage you.",
+        "weight":  "3500 g",
+        "volume":  "4000 ml",
+        "price":  "450 USD",
+        "price_postapoc":  "25 USD",
+        "symbol":  "[",
+        "color":  "green",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  1
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "STURDY"
+                  ],
+        "category":  "armor",
+        "warmth":  25,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  12,
+                          "coverage":  100,
+                          "covers":  [
+                                         "leg_l",
+                                         "leg_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "halo_flute_effect",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "elusive aura"
+                 },
+        "description":  "A strange radiance permeating your body, enhancing your movement and reflexes.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "white",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "somen_clairvoyance",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "mask of insight",
+                     "str_pl":  "masks of insight"
+                 },
+        "description":  "A mask faced with iron and decorated with other metal, depicting the face of some unknown divine figure.  Fueling it with consecrated essence will allow the wearer to sense otherworldly beings and provide protection from bright flashes, but greatly reduce the range of normal vision.",
+        "weight":  "710 g",
+        "volume":  "1 L",
+        "price":  "210 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_red",
+        "looks_like":  "mask_bal",
+        "material":  [
+                         "iron",
+                         "copper",
+                         "leather"
+                     ],
+        "flags":  [
+                      "NO_SALVAGE",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "category":  "armor",
+        "warmth":  10,
+        "material_thickness":  4,
+        "armor":  [
+                      {
+                          "encumbrance":  12,
+                          "coverage":  100,
+                          "covers":  [
+                                         "eyes",
+                                         "mouth"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "arcana_radio_relay_beacon",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "relay beacon"
+                 },
+        "description":  "A rugged metal case containing a transceiver adapted from surplus military equipment, a set of connectors designed to hook up to a radio terminal, and a tracking device.  Somewhat makeshift in appearance, it seems to have been purpose-built for some specialized task.",
+        "weight":  "21000 g",
+        "volume":  "2 L",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  ",",
+        "color":  "light_gray",
+        "looks_like":  "radio_repeater_mod",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  1,
+        "melee_damage":  {
+                             "bash":  4
+                         },
+        "flags":  [
+                      "TRADER_AVOID"
+                  ]
+    },
+    {
+        "id":  "helmet_skull_of_sacrifice",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "skull of sacrifice"
+                 },
+        "description":  "The top part of a large skull of some unknown creature, that either had three horns or an eye in the center of its forehead in life, equipped with leather straps to secure it on your head.  Every inch of the skull has been carved with a maze of fine, intertwined symbols, and the eye sockets are filled with dark red gems.  Activate it to greatly reduce the effects of pain on your abilities and focus, while increasing the effects of pain you will feel when the enchantment wears off.",
+        "weight":  "1 kg",
+        "volume":  "4 L",
+        "price":  "14 USD",
+        "price_postapoc":  "25 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "helmet_skull",
+        "material":  [
+                         "leather",
+                         "bone"
+                     ],
+        "flags":  [
+                      "WATER_FRIENDLY"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  60,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "rift_focus_cannon",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "rift focus cannon"
+                 },
+        "description":  "A bulky, heavy-duty experimental rifle with peculiar golden inlays along the length of its body.  Exploits otherworldly energy to tear a rift in reality, focusing it into a highly-destructive beam that risks carving wounds in the Veil with each shot.  While its impact creates an EMP effect, the beam itself is utterly useless against robotic targets, and some anomalous monsters may also be immune to it.  Consuming quintessence to fire makes its overall energy usage considerable, but its overwhelming power makes it more efficient than most energy weapons.",
+        "weight":  "6 kg",
+        "volume":  "4 L",
+        "price":  "1800 USD",
+        "price_postapoc":  "80 USD",
+        "symbol":  "(",
+        "color":  "light_blue",
+        "looks_like":  "laser_rifle",
+        "material":  [
+                         "steel",
+                         "plastic"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  14
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "NON_FOULING",
+                      "NEEDS_NO_LUBE"
+                  ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  20,
+        "durability":  7,
+        "range":  60,
+        "ranged_damage":  {
+                              "damage_type":  "cold",
+                              "amount":  1200
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "bloodaxe",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "veinreaver"
+                 },
+        "description":  "A hatchet with its axehead lightened a bit, stained the dull color of dried blood.  Using it will channel vitae into a nasty explosion, with a considerable blast radius.",
+        "weight":  "707 g",
+        "volume":  "750 ml",
+        "price":  "400 USD",
+        "price_postapoc":  "60 USD",
+        "symbol":  ";",
+        "color":  "brown",
+        "looks_like":  "fire_ax",
+        "material":  [
+                         "steel"
+                     ],
+        "weapon_category":  [
+                                "HAND_AXES"
+                            ],
+        "melee_damage":  {
+                             "cut":  18,
+                             "bash":  6
+                         }
+    },
+    {
+        "id":  "staff_druidic",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "druidic staff",
+                     "str_pl":  "druidic staves"
+                 },
+        "description":  "A short wooden staff decorated with engraved silver, depicting a mixture of exotic natural scenes and various holy symbols.  It is said to represent the instincts deep within the heart, tempered by restraint and reason.  Using it can repair and fortify items made of various plant or animal products and stone, but not more refined materials like metal or glass.",
+        "weight":  "1310 g",
+        "volume":  "2 L",
+        "price":  "800 USD",
+        "price_postapoc":  "90 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "cudgel",
+        "material":  [
+                         "wood",
+                         "silver"
+                     ],
+        "melee_damage":  {
+                             "bash":  12
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "MAGIC_FOCUS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "SHEATH_SPEAR"
+                  ],
+        "weapon_category":  [
+                                "BATONS"
+                            ]
+    },
+    {
+        "id":  "robe_shadow",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "mantle of shadows",
+                     "str_pl":  "mantles of shadows"
+                 },
+        "description":  "A loose-fitting robe of some sort, heavily altered with decorations resting on the shoulders, dyed in a simple dark gray.  Activating it will grant invisibility, constantly draining essence while in use.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "900 USD",
+        "price_postapoc":  "70 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "trenchcoat",
+        "material":  [
+                         "cotton"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  6,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "orb_veil",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "orb of the veil",
+                     "str_pl":  "orbs of the veil"
+                 },
+        "description":  "A mysterious orb made of a dark, almost glassy stone.  An eye pattern is worked into it, using gold for the irises and a diamond pupil.  It is said to represent a desire to protect the old knowledge and old ways, strengthened by a yearning for further enlightenment.  Using it will show you a vision of the surrounding area, along with other random side effects, along with attracting unwanted attention from Beyond…",
+        "weight":  "2000 g",
+        "volume":  "1 L",
+        "price":  "1200 USD",
+        "price_postapoc":  "100 USD",
+        "symbol":  "*",
+        "color":  "dark_gray",
+        "looks_like":  "diamond",
+        "material":  [
+                         "stone",
+                         "gold",
+                         "diamond"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  6
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "MAGIC_FOCUS",
+                      "TRADER_KEEP_EQUIPPED"
+                  ]
+    },
+    {
+        "id":  "somen_clairvoyance_xl_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "hunter\u0027s visor (on)",
+                     "str_pl":  "hunter\u0027s visors (on)"
+                 },
+        "description":  "A half-mask covering the top half of the face, made of iron decorated with other metal.  It vaguely gives the appearance of a hateful glare.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "head"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "living_bramble",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "living bramble"
+                 },
+        "description":  "A piece of bramble with long, sharp thorns, seemingly still fresh and supple despite being detached from any plants.  It might be useful, or it could be made into a trophy of some sort.",
+        "weight":  "20 g",
+        "volume":  "250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  ",",
+        "color":  "green",
+        "looks_like":  "withered",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  1
+                         }
+    },
+    {
+        "id":  "halo_amulet_effect",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "shrouded aura"
+                 },
+        "description":  "A strange radiance permeating your body, obscuring your life force from the undead.  You will be invisible to them, but not to other creatures, and they will still be able to hear and smell you.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "white",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "arrow_arcana_water",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "wintry exotic arrow"
+                 },
+        "description":  "An arrow radiating strange energy, tipped with a sliver of otherworldly material.  Capable of stunning targets on impact.  Stands a very good chance of remaining intact once fired.",
+        "weight":  "30 g",
+        "volume":  "125 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "250 cent",
+        "symbol":  "=",
+        "color":  "green",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood",
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  2
+                         }
+    },
+    {
+        "id":  "cloak_nature_hide",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "cloak of undergrowth",
+                     "str_pl":  "cloaks of undergrowth"
+                 },
+        "description":  "A cloak of leaves, somehow still fresh and green despite being woven into a garment.  Activate it to subsume your presence into the wilds, making you harder to spot while out in nature.",
+        "weight":  "1175 g",
+        "volume":  "3 L",
+        "price":  "5000 USD",
+        "price_postapoc":  "50 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "grass_cloak",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "integrated_dragonscales",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "Draconic Scales"
+                 },
+        "description":  "Leathery and heavily armored, your lamellar skin has been toughened for the fierce battles ahead.",
+        "weight":  "4 kg",
+        "volume":  "3600 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "x",
+        "color":  "light_red",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "leather",
+                         "flesh",
+                         "bone",
+                         "chitin"
+                     ],
+        "flags":  [
+                      "INTEGRATED",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "UNBREAKABLE",
+                      "NORMAL",
+                      "OVERSIZE",
+                      "WATER_FRIENDLY",
+                      "PADDED",
+                      "SOFT"
+                  ],
+        "category":  "armor",
+        "warmth":  5,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  0,
+                          "coverage":  100,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r",
+                                         "foot_l",
+                                         "foot_r",
+                                         "leg_l",
+                                         "leg_r",
+                                         "arm_l",
+                                         "arm_r",
+                                         "torso",
+                                         "head",
+                                         "mouth"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "offering_chalice_coalescent",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "coalescent chalice"
+                 },
+        "description":  "An exotic golden chalice, reinforced by an ornate lattice of steel and curious electronics.  A swirling, inky blackness resides inside it, resisting any attempt to pour it out.  Using it will focus your energy into it through a powerful ritual, converting it into quintessence.  Doing so will take 15 minutes and greatly exhaust you.  Overuse comes with the risk of lethal side effects.",
+        "weight":  "3 kg",
+        "volume":  "2 L",
+        "price":  "3200 USD",
+        "price_postapoc":  "35 USD",
+        "symbol":  ":",
+        "color":  "yellow",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "gold",
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  3
+                         },
+        "flags":  [
+                      "ALLOWS_REMOTE_USE",
+                      "MAGIC_FOCUS"
+                  ]
+    },
+    {
+        "id":  "unbio_electrothermal_arc_projector",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "salvaged electrothermal arc pistol"
+                 },
+        "description":  "An exotic bionic ranged weapon converted to use as a pistol, powered by UPS.  Fires bolts of exotic energy that bounces between targets, electrocuting with explosive bursts of lightning and immolating anything it hits.",
+        "weight":  "500 g",
+        "volume":  "3 L",
+        "price":  "8500 USD",
+        "price_postapoc":  "55 USD",
+        "symbol":  "(",
+        "color":  "magenta",
+        "looks_like":  "v29",
+        "material":  [
+                         "steel",
+                         "plastic"
+                     ],
+        "flags":  [
+                      "NEVER_JAMS",
+                      "NON_FOULING",
+                      "NEEDS_NO_LUBE"
+                  ],
+        "skill":  "pistol",
+        "ammo":  [
+                     "9mm"
+                 ],
+        "dispersion":  90,
+        "durability":  9,
+        "range":  40,
+        "ranged_damage":  {
+                              "damage_type":  "heat",
+                              "amount":  30
+                          },
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE",
+                                "rigid":  true,
+                                "ammo_restriction":  {
+                                                         "9mm":  10
+                                                     }
+                            }
+                        ]
+    },
+    {
+        "id":  "hand_of_armok",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "demon claw"
+                 },
+        "description":  "An ornate weapon resembling a clawed gauntlet, blades perpetually glowing red-hot.  Despite this, the weapon doesn\u0027t burn ones hand when grasped.  Firing it will smite your enemies and scour the land with wicked fire, to sate the god of blood.",
+        "weight":  "360 g",
+        "volume":  "750 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "120 USD",
+        "symbol":  "/",
+        "color":  "yellow",
+        "looks_like":  "bagh_nakha",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  3,
+        "melee_damage":  {
+                             "bash":  8,
+                             "cut":  16
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "UNBREAKABLE_MELEE",
+                      "FIRE",
+                      "FLAMING",
+                      "PRIMITIVE_RANGED_WEAPON",
+                      "TRADER_KEEP_EQUIPPED",
+                      "NO_TURRET"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1"
+                       ],
+        "weapon_category":  [
+                                "CLAWS"
+                            ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  200,
+        "durability":  10,
+        "range":  50,
+        "ranged_damage":  {
+                              "damage_type":  "heat",
+                              "amount":  600
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "arcane_purifier_intel",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "reconnaissance case"
+                 },
+        "description":  "A heavy-duty, ruggedized briefcase with an outdated laptop built into it, powered by an integral plutonium cell.  A concealed camera is also built into the case, and there\u0027s an old model of satellite phone inside too.  The phone seems to be out of minutes and the camera lens is broken, but the laptop contains all sorts of cryptic notes, photos of various strange landmarks, and maps of locations across the tri-county area.  Someone might be able to make use of the intel that could be gleaned from this device.",
+        "weight":  "10 g",
+        "volume":  "2500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  ";",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel",
+                         "aluminum"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  1
+                         },
+        "flags":  [
+                      "WATCH",
+                      "NO_SALVAGE",
+                      "TRADER_AVOID"
+                  ]
+    },
+    {
+        "id":  "dermatik_sting",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "barbed stinger"
+                 },
+        "description":  "An eight-inch barbed stinger, from some manner of monstrous creature.  Makes a mediocre melee weapon, or could be made into a trophy of some sort.",
+        "weight":  "570 g",
+        "volume":  "250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  ",",
+        "color":  "dark_gray",
+        "looks_like":  "wasp_sting",
+        "material":  [
+                         "flesh"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "stab":  10
+                         },
+        "flags":  [
+                      "MESSY"
+                  ],
+        "techniques":  [
+                           "PRECISE",
+                           "DEF_DISARM"
+                       ],
+        "weapon_category":  [
+                                "KNIVES"
+                            ]
+    },
+    {
+        "id":  "halo_phase_shield",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "sunstone halo"
+                 },
+        "description":  "A strange radiance permeating your body, repelling nearby attackers away from you.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "shield_wooden",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "jade_wreath_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "jade wreath (on)",
+                     "str_pl":  "jade wreaths (on)"
+                 },
+        "description":  "A crown of dark green stone with strange geometric patterns carved into it.  It is currently active, completely protecting you against heat and smoke.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "scourge_moonstone",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "moonstone scourge"
+                 },
+        "description":  "A lash modified with razor-sharp slivers of opalescent stone, and silver decoration along the handle.  While relatively effective as a weapon, fueling it with vitae will restore its life-draining properties, and make it a much more deadly weapon.",
+        "weight":  "3500 g",
+        "volume":  "2 L",
+        "price":  "200 USD",
+        "price_postapoc":  "150 USD",
+        "symbol":  "/",
+        "color":  "dark_gray",
+        "looks_like":  "bullwhip_razor",
+        "material":  [
+                         "leather",
+                         "stone",
+                         "silver"
+                     ],
+        "melee_damage":  {
+                             "bash":  3,
+                             "cut":  21
+                         },
+        "flags":  [
+                      "REACH_ATTACK",
+                      "REACH3",
+                      "NO_SALVAGE",
+                      "TRADER_KEEP_EQUIPPED",
+                      "DURABLE_MELEE"
+                  ],
+        "techniques":  [
+                           "WHIP_DISARM"
+                       ],
+        "weapon_category":  [
+                                "WHIPS"
+                            ]
+    },
+    {
+        "id":  "bloodaxe_act",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "glowing veinreaver"
+                 },
+        "description":  "A modified hatchet, the axehead giving off a wicked red glow.  Throwing it might be a smart idea, as you\u0027ll have little time to evade its blast.",
+        "weight":  "707 g",
+        "volume":  "750 ml",
+        "price":  "400 USD",
+        "price_postapoc":  "60 USD",
+        "symbol":  ";",
+        "color":  "brown",
+        "looks_like":  "hatchet",
+        "material":  [
+                         "steel",
+                         "wood"
+                     ],
+        "melee_damage":  {
+                             "cut":  20
+                         },
+        "flags":  [
+                      "DURABLE_MELEE",
+                      "NONCONDUCTIVE",
+                      "NO_SALVAGE",
+                      "NO_UNLOAD",
+                      "NO_RELOAD",
+                      "SPAWN_ACTIVE"
+                  ],
+        "weapon_category":  [
+                                "HAND_AXES"
+                            ]
+    },
+    {
+        "id":  "armor_wyrm_berserker",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "abyssal armor"
+                 },
+        "description":  "What was once a modified suit of leather armor, now radically altered with heavy steel and unnatural magic made from desecrating a holy relic.  Fully covering the body with plates that shift to accommodate the user\u0027s form, just wearing it makes the user look inhuman.  Fueling it with vitae will suppress pain and rapidly stabilize broken limbs, along with increasing the user\u0027s attack speed and reflexes.  However, its use will tax fatigue and healthiness over time, along with attracting attention both mundane and otherworldly.",
+        "weight":  "20 kg",
+        "volume":  "15 L",
+        "price":  "900 USD",
+        "price_postapoc":  "60 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  -5,
+        "melee_damage":  {
+                             "bash":  8
+                         },
+        "flags":  [
+                      "OUTER",
+                      "STURDY",
+                      "NO_SALVAGE",
+                      "OVERSIZE",
+                      "ALLOWS_NATURAL_ATTACKS"
+                  ],
+        "category":  "armor",
+        "warmth":  20,
+        "material_thickness":  5,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  100,
+                          "covers":  [
+                                         "torso",
+                                         "arm_l",
+                                         "arm_r",
+                                         "leg_l",
+                                         "leg_r",
+                                         "hand_l",
+                                         "hand_r",
+                                         "foot_l",
+                                         "foot_r",
+                                         "head",
+                                         "eyes",
+                                         "mouth"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "shrike_misericorde_folded",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "shrike\u0027s misericorde (pistol)",
+                     "str_pl":  "shrike\u0027s misericordes (pistol)"
+                 },
+        "description":  "An ornate silver weapon combining two flintlock barrels with a thin blade.  It\u0027s folded into its more compact pistol form, allowing it to be loaded and fired.  Its shots are imbued with a deathly chill.  The damage it adds to shots can ignore mundane armor, but robots and certain otherworldly monsters will only suffer the bullet\u0027s regular damage.  Activate it to revert back to blade form, making it better suited for melee but preventing you from being able to load or fire it.",
+        "weight":  "2 kg",
+        "volume":  "500 ml",
+        "price":  "1000 USD",
+        "price_postapoc":  "50 USD",
+        "symbol":  "(",
+        "color":  "light_gray",
+        "looks_like":  "pistol_flintlock",
+        "material":  [
+                         "iron",
+                         "silver"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  12,
+                             "stab":  8
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "DURABLE_MELEE",
+                      "NO_SALVAGE",
+                      "RELOAD_ONE",
+                      "NO_UNLOAD",
+                      "NON_FOULING",
+                      "NEEDS_NO_LUBE"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1"
+                       ],
+        "skill":  "pistol",
+        "ammo":  [
+                     "flintlock"
+                 ],
+        "dispersion":  700,
+        "durability":  6,
+        "range":  2,
+        "ranged_damage":  {
+                              "damage_type":  "cold",
+                              "amount":  10
+                          },
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE",
+                                "rigid":  true,
+                                "ammo_restriction":  {
+                                                         "flintlock":  10
+                                                     }
+                            }
+                        ]
+    },
+    {
+        "id":  "briarwitch_flint_knife",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "sapwood knife",
+                     "str_pl":  "sapwood knives"
+                 },
+        "description":  "A sharpened stone set into a hollowed handle.  It looks primitive at first, but on closer inspection you see that some sort of sap has been used to help to affix the blade to the handle and the blade is much sharper than its stone construction would indicate.  While wielding it your blood also flows like sap, slowing any bleeding you suffer from, and when activated, strikes can cause sticky sap to spread from your enemies wounds or, if they are one of the walking dead and on natural ground, entangle them.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "knife_combat",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  2,
+                             "stab":  8
+                         }
+    },
+    {
+        "id":  "halo_fadedaura",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "faded halo"
+                 },
+        "description":  "A strange radiance permeating your body, hiding your aura from otherworldly creatures in exchange for being more visible to wildlife and the undead.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "white",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "distortion_amp_motor_item",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "distortion amplifier motor"
+                 },
+        "description":  "A powerful electric motor relying on a spatial distortion, amplifying electrical current.  It suffers no skill penalty if multiple are installed.  While unnaturally efficient, its anomalous nature makes it impossible to attach an alternator to it.",
+        "weight":  "10 kg",
+        "volume":  "6 L",
+        "price":  "8000 USD",
+        "price_postapoc":  "70 USD",
+        "symbol":  ",",
+        "color":  "light_cyan",
+        "looks_like":  "motor",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  4
+                         }
+    },
+    {
+        "id":  "armor_wyrm",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "wyrmskin armor",
+                     "str_pl":  "sets of wyrmskin armor"
+                 },
+        "description":  "A full set of well-decorated leather armor, with serpentine patterns sewn into it and various adjustable straps added.  It provides protection from acid when worn, and to a lesser extent, from fire and heat.",
+        "weight":  "4400 g",
+        "volume":  "9 L",
+        "price":  "450 USD",
+        "price_postapoc":  "30 USD",
+        "symbol":  "[",
+        "color":  "green",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "melee_damage":  {
+                             "bash":  2
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "OUTER",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "STURDY"
+                  ],
+        "category":  "armor",
+        "warmth":  20,
+        "material_thickness":  4,
+        "armor":  [
+                      {
+                          "encumbrance":  9,
+                          "coverage":  100,
+                          "covers":  [
+                                         "torso",
+                                         "arm_l",
+                                         "arm_r",
+                                         "leg_l",
+                                         "leg_r",
+                                         "foot_l",
+                                         "foot_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "displacement_surge_generator_item",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "displacement surge motor"
+                 },
+        "description":  "A compact device built using otherworldly mechanisms of arcane nature.  Originally an unnaturally efficient motor, it has been \"upgraded\" with mechanisms that draw power from the fabric of reality itself.  A true source of perpetual kinetic energy when installed on a vehicle, though it still cannot be used to power batteries.",
+        "weight":  "12 kg",
+        "volume":  "7 L",
+        "price":  "9000 USD",
+        "price_postapoc":  "75 USD",
+        "symbol":  ":",
+        "color":  "light_cyan",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  4
+                         }
+    },
+    {
+        "id":  "mana_gem_pure",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "quintessence gem"
+                 },
+        "description":  "A strange precious stone set in a platinum talisman, worn around the neck.  It is specialized for storing a considerable reserve of quintessence, and can be used to reload magical weapons more quickly if worn.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "white",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "platinum",
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "armor_wyrmskin_cuirass",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "wyrmskin cuirass",
+                     "str_pl":  "wyrmskin cuirasses"
+                 },
+        "description":  "A set of well-decorated leather chest armor with serpentine patterns embossed onto it.  They provides protection from acid when worn, and to a lesser extent, from fire.  A full set will make you immune to being set on fire, reduce the effects of heat, and prevent acid from continuing to damage you.",
+        "weight":  "4000 g",
+        "volume":  "4500 ml",
+        "price":  "550 USD",
+        "price_postapoc":  "30 USD",
+        "symbol":  "[",
+        "color":  "green",
+        "looks_like":  "armor_plate",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  1
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "STURDY"
+                  ],
+        "category":  "armor",
+        "warmth":  25,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  12,
+                          "coverage":  90,
+                          "covers":  [
+                                         "torso",
+                                         "arm_l",
+                                         "arm_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "verge_meteoric",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "meteoric verge"
+                 },
+        "description":  "A short wooden staff, entirely covered in decorative motifs worked from a symbol of judgment.  The symbol\u0027s otherworldly presence is still evident in the twisted, flame-like prongs now entwined around a charm of dark, iridescent metal.  Using it will allow you to smite enemies with lightning, protecting you from electrical harm briefly as well.",
+        "weight":  "1585 g",
+        "volume":  "2500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "150 USD",
+        "symbol":  "/",
+        "color":  "yellow",
+        "looks_like":  "i_staff",
+        "material":  [
+                         "steel",
+                         "gold"
+                     ],
+        "melee_damage":  {
+                             "bash":  16,
+                             "stab":  4
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "MAGIC_FOCUS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "SHEATH_SPEAR",
+                      "DURABLE_MELEE"
+                  ],
+        "weapon_category":  [
+                                "BATONS"
+                            ]
+    },
+    {
+        "id":  "armor_wyrmskin_gauntlets",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "wyrmskin gauntlets (pair)",
+                     "str_pl":  "pairs of wyrmskin gauntlets"
+                 },
+        "description":  "A set of well-decorated leather gauntlets with serpentine patterns embossed onto them.  They provides protection from acid when worn, and to a lesser extent, from fire.  A full set will make you immune to being set on fire, reduce the effects of heat, and prevent acid from continuing to damage you.",
+        "weight":  "550 g",
+        "volume":  "1250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "10 USD",
+        "symbol":  "[",
+        "color":  "green",
+        "looks_like":  "gloves_tactical",
+        "material":  [
+                         "steel",
+                         "leather"
+                     ],
+        "melee_damage":  {
+                             "bash":  2
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "OUTER",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "STURDY"
+                  ],
+        "category":  "armor",
+        "warmth":  20,
+        "material_thickness":  4,
+        "armor":  [
+                      {
+                          "encumbrance":  9,
+                          "coverage":  100,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r",
+                                         "arm_l",
+                                         "arm_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "broken_mech_arcana",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "broken anomaly recon mech"
+                 },
+        "description":  "This is a prototype recon mech, once more a ruined mess of machinery.  Salvaging it for parts might enable remaking it once again.",
+        "weight":  "375 kg",
+        "volume":  "250 L",
+        "price":  "10 USD",
+        "price_postapoc":  "1 USD",
+        "symbol":  ";",
+        "color":  "cyan",
+        "looks_like":  "broken_mech_recon",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  -3,
+        "melee_damage":  {
+                             "bash":  7
+                         },
+        "flags":  [
+                      "TRADER_AVOID",
+                      "NO_REPAIR"
+                  ]
+    },
+    {
+        "id":  "electrothermal_arc_cannon",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "electrothermal arc cannon"
+                 },
+        "description":  "An advanced, though somewhat bulky, energy weapon exploiting exotic phenomenon.  Fires an anomalous bolt of energy that can jump from target to target, generating an electrothermal effect that leaves burning plasma and explosive bursts of electricity in its wake.  Highly indiscriminate, but equally destructive if used in a target-rich environment.",
+        "weight":  "5 kg",
+        "volume":  "3500 ml",
+        "price":  "16000 USD",
+        "price_postapoc":  "75 USD",
+        "symbol":  "(",
+        "color":  "yellow",
+        "looks_like":  "plasma_rifle",
+        "material":  [
+                         "steel",
+                         "plastic"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  12
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "NO_UNLOAD",
+                      "NON_FOULING",
+                      "NEEDS_NO_LUBE",
+                      "USE_UPS"
+                  ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "9mm"
+                 ],
+        "dispersion":  60,
+        "durability":  7,
+        "range":  45,
+        "ranged_damage":  {
+                              "damage_type":  "heat",
+                              "amount":  50
+                          },
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE",
+                                "rigid":  true,
+                                "ammo_restriction":  {
+                                                         "9mm":  10
+                                                     }
+                            }
+                        ]
+    },
+    {
+        "id":  "necklace_ivory_teeth",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "necklace of ivory",
+                     "str_pl":  "necklaces of ivory"
+                 },
+        "description":  "A necklace of teeth strung together bands of silver, the teeth reflect the light with a soft opalescent sheen.  Using it to grow your own teeth and nails out into vicious claws and fangs, as well as strengthen your bones, but you will only be able to eat meat while it is active and your thoughts will be filled with blood and the hunt.",
+        "weight":  "30 g",
+        "volume":  "25 ml",
+        "price":  "150 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "silver_necklace",
+        "material":  [
+                         "silver",
+                         "bone"
+                     ],
+        "flags":  [
+                      "NO_SALVAGE",
+                      "ALLOWS_NATURAL_ATTACKS",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "unbio_rift_focus_projector",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "salvaged rift focus pistol"
+                 },
+        "description":  "An exotic bionic ranged weapon converted to use as a pistol, powered by UPS.  Capable of creating small holes in reality, focusing them into beams of supernatural energy.  Reasonably potent with good range, but utterly useless against robotic targets, and some otherworldly monsters are also immune to it.  Its shots also carry a risk of creating temporary rifts in reality.",
+        "weight":  "500 g",
+        "volume":  "3 L",
+        "price":  "9400 USD",
+        "price_postapoc":  "60 USD",
+        "symbol":  "(",
+        "color":  "magenta",
+        "looks_like":  "v29",
+        "material":  [
+                         "steel",
+                         "plastic"
+                     ],
+        "flags":  [
+                      "NEVER_JAMS",
+                      "NON_FOULING",
+                      "NEEDS_NO_LUBE"
+                  ],
+        "skill":  "pistol",
+        "ammo":  [
+                     "9mm"
+                 ],
+        "dispersion":  30,
+        "durability":  9,
+        "range":  40,
+        "ranged_damage":  {
+                              "damage_type":  "cold",
+                              "amount":  40
+                          },
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE",
+                                "rigid":  true,
+                                "ammo_restriction":  {
+                                                         "9mm":  10
+                                                     }
+                            }
+                        ]
+    },
+    {
+        "id":  "revenant_crown_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "revenant crown (on)",
+                     "str_pl":  "revenant crowns (on)"
+                 },
+        "description":  "A wicked-looking crown made of precious metal, decorated with scenes of skeletons in a \"danse macabre\" motif.  A single brilliant gem adorns it, seemingly aglow with a blood-red tinge.  While active it protects against food poisoning and parasites, in exchange for increased hunger.  It will not cure existing ailments, only prevent them.  Use it to turn it back off.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "unbio_kinetic_amplifier_weapon",
+        "type":  "ITEM",
+        "name":  {
+                     "str_sp":  "salvaged kinetic amplifier"
+                 },
+        "description":  "A band of steel worn over the knuckles, etched with strange markings.  Salvaged from a CBM.  When used as an unarmed weapon, it can give your strikes the ability to send victims flying, with amplified damage and armor penetration.  Its impacts have a chance of letting loose a blinding flashbang effect, making this weapon a double-edged sword without protection.",
+        "weight":  "500 g",
+        "volume":  "250 ml",
+        "price":  "400 USD",
+        "price_postapoc":  "20 USD",
+        "symbol":  "{",
+        "color":  "light_gray",
+        "looks_like":  "knuckle_steel",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  24
+                         },
+        "flags":  [
+                      "UNBREAKABLE_MELEE",
+                      "TRADER_AVOID"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1"
+                       ]
+    },
+    {
+        "id":  "offering_chalice",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "offering chalice"
+                 },
+        "description":  "This is a strange chalice made of gold, engraved all over with some unfamiliar text.  It is filled with a thick black liquid that you seem unable to pour out.  Using it will allow you to perform a ritual that can convert your own life force into vitae.  Doing so will take 15 minutes, inflicting harm upon your body at the end, as well as dire consequences if overused…",
+        "weight":  "2500 g",
+        "volume":  "1 L",
+        "price":  "1600 USD",
+        "price_postapoc":  "30 USD",
+        "symbol":  ";",
+        "color":  "yellow",
+        "looks_like":  "small_relic",
+        "material":  [
+                         "gold"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  6
+                         },
+        "flags":  [
+                      "MAGIC_FOCUS"
+                  ]
+    },
+    {
+        "id":  "broken_mech_arcana_boss",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "broken autonomous anomaly recon mech"
+                 },
+        "description":  "This is a prototype recon mech, now a ruined mess of machinery.  It could be salvaged for rare and valuable parts, some anomalous in nature.",
+        "weight":  "375 kg",
+        "volume":  "250 L",
+        "price":  "10 USD",
+        "price_postapoc":  "1 USD",
+        "symbol":  ";",
+        "color":  "cyan",
+        "looks_like":  "broken_mech_recon",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  -3,
+        "melee_damage":  {
+                             "bash":  7
+                         },
+        "flags":  [
+                      "TRADER_AVOID",
+                      "NO_REPAIR"
+                  ]
+    },
+    {
+        "id":  "teeth_macuahuitl",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "teeth-bladed macuahuitl"
+                 },
+        "description":  "A multiversal Arcana piece of equipment.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  16,
+                             "cut":  30
+                         }
+    },
+    {
+        "id":  "halo_drainlife",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "horned halo"
+                 },
+        "description":  "A strange radiance permeating your body, granting you a life-draining touch.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "halo_shadowsnakes",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "obsidian halo"
+                 },
+        "description":  "A strange radiance permeating your body, blinding attackers with otherworldly magic.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "gilded_aegis",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "gilded aegis",
+                     "str_pl":  "gilded aegises"
+                 },
+        "description":  "A simple leather cloak, richly decorated with scales of gilded iron.  It resembles the hide of a golden dragon or serpent.  While not very protective, the enchantment can be activated to prevent the wearer\u0027s wounds from bleeding and make pain less debilitating, in exchange for suffering from increased pain.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "700 USD",
+        "price_postapoc":  "80 USD",
+        "symbol":  "[",
+        "color":  "yellow",
+        "looks_like":  "shield_wooden",
+        "material":  [
+                         "leather",
+                         "iron",
+                         "gold"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "gilded_aegis_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "gilded aegis (on)",
+                     "str_pl":  "gilded aegises (on)"
+                 },
+        "description":  "A multiversal Arcana piece of equipment.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "shield_wooden",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "hauberk_jade",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "jade hauberk"
+                 },
+        "description":  "A set of mail armor with a mantle made from a gilded aegis draped over it, splints of copper worked into the arms and sides.  Underneath the mantle is a gorget of copper, with otherworldly green stones set into it.  The copper conducts electric shocks around you, providing resistance to lightning.  Activating it will strengthen its protection against stabbing and ballistic attacks, in addition to the standard effects of a gilded aegis.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "150 USD",
+        "symbol":  "[",
+        "color":  "light_red",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "iron",
+                         "copper",
+                         "leather",
+                         "cotton"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  7,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "iron_thorn",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "iron thorn"
+                 },
+        "description":  "A curved, seven-inch spike resembling some sort of thorn or talon, with an otherworldly metallic shimmer to it.  Makes a mediocre melee weapon, or could be made into a trophy of some sort.",
+        "weight":  "860 g",
+        "volume":  "250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  ",",
+        "color":  "dark_gray",
+        "looks_like":  "fighter_sting",
+        "material":  [
+                         "iron"
+                     ],
+        "melee_damage":  {
+                             "stab":  10
+                         },
+        "flags":  [
+                      "SHEATH_KNIFE",
+                      "NO_SALVAGE"
+                  ],
+        "techniques":  [
+                           "PRECISE",
+                           "WBLOCK_1"
+                       ],
+        "weapon_category":  [
+                                "KNIVES"
+                            ]
+    },
+    {
+        "id":  "moonstone_fang",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "moonstone fang"
+                 },
+        "description":  "A short, curved spike made of a white opalescent gemstone, richly engraved with swirling serpentine imagery.  Wielding it grant a minor life-draining touch and potentially blind attackers with magic, but it can sicken body and mind.  Activating it will additionally harden the body against cold, draining essence over time.",
+        "weight":  "160 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "100 USD",
+        "symbol":  "/",
+        "color":  "dark_gray",
+        "looks_like":  "small_relic",
+        "material":  [
+                         "stone"
+                     ],
+        "melee_damage":  {
+                             "bash":  3,
+                             "stab":  18
+                         },
+        "flags":  [
+                      "SHEATH_KNIFE",
+                      "TRADER_KEEP_EQUIPPED",
+                      "DURABLE_MELEE"
+                  ],
+        "techniques":  [
+                           "RAPID",
+                           "DEF_DISARM"
+                       ],
+        "weapon_category":  [
+                                "KNIVES"
+                            ]
+    },
+    {
+        "id":  "robe_shadow_xl_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "illusory mantle (on)",
+                     "str_pl":  "illusory mantles (on)"
+                 },
+        "description":  "A loose-fitting, short cape with decorative trim over the shoulders, dyed a simple dark gray.  Loosely fits over the shoulders even for mutant survivors.  The air wavers around it, barely noticeable to you.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "trenchcoat",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "gauntlets_necro_xl",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str_sp":  "thunder demi-gaunts"
+                 },
+        "description":  "Heavy fingerless leather gauntlets, decorated with silver and leaving the user free to wear them even if they have claws or other mutations.  Touching the silver lines sends a faint electric tingle through you.  Use them to give a nearby enemy a powerful stunning jolt, draining health from your target.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "600 USD",
+        "price_postapoc":  "50 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "gloves_tactical",
+        "material":  [
+                         "leather",
+                         "silver"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  0,
+                          "coverage":  50,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "mut_dragonfire",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "dragonfire",
+                     "str_pl":  "dragonfire"
+                 },
+        "description":  "Cited by dragonfire mutation, this is a pseudo item.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "(",
+        "color":  "red",
+        "looks_like":  "m4a1",
+        "material":  [
+                         "steel"
+                     ],
+        "flags":  [
+                      "NEVER_JAMS",
+                      "TRADER_AVOID",
+                      "ZERO_WEIGHT"
+                  ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "9mm"
+                 ],
+        "dispersion":  300,
+        "durability":  10,
+        "range":  10,
+        "ranged_damage":  {
+                              "damage_type":  "heat",
+                              "amount":  120
+                          },
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE",
+                                "rigid":  true,
+                                "ammo_restriction":  {
+                                                         "9mm":  10
+                                                     }
+                            }
+                        ]
+    },
+    {
+        "id":  "sanguine_staff_lifesbane",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "horned staff of life\u0027s bane",
+                     "str_pl":  "horned staves of life\u0027s bane"
+                 },
+        "description":  "A wooden staff topped with a golden cage, enveloping a mass of petrified flesh from which sharp horns have grown.  The counter-argument to the Dragonblood Sacrament.  It draws energy from whatever you strike with it, fueling a protective effect that synergizes with the rituals of the silver athame.  Activating it channels a powerful life-draining beam of energy that blights the land around you.",
+        "weight":  "2800 g",
+        "volume":  "3 L",
+        "price":  "200 USD",
+        "price_postapoc":  "150 USD",
+        "symbol":  "/",
+        "color":  "red",
+        "looks_like":  "spear_steel",
+        "material":  [
+                         "wood",
+                         "bone",
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  22,
+                             "stab":  18
+                         },
+        "flags":  [
+                      "NO_SALVAGE",
+                      "MAGIC_FOCUS",
+                      "SHEATH_SPEAR",
+                      "UNBREAKABLE_MELEE"
+                  ]
+    },
+    {
+        "id":  "blood_athame",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "silver athame"
+                 },
+        "description":  "An ornate silver dagger, seemingly made for ritual purposes.  It seems sharper than silver has any right to be.  It can be used to perform a ritual converting your life force into vitae.  Doing so will take 5 minutes, inflicting blood loss and damage at the end, as well as potential consequences if overused…",
+        "weight":  "1302 g",
+        "volume":  "750 ml",
+        "price":  "240 USD",
+        "price_postapoc":  "20 USD",
+        "symbol":  "/",
+        "color":  "red",
+        "looks_like":  "knife_butcher",
+        "material":  [
+                         "silver"
+                     ],
+        "melee_damage":  {
+                             "bash":  3,
+                             "stab":  16
+                         },
+        "flags":  [
+                      "SHEATH_KNIFE"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1",
+                           "RAPID"
+                       ],
+        "weapon_category":  [
+                                "KNIVES"
+                            ]
+    },
+    {
+        "id":  "triffid_garland_empowered",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "verdant triffid garland"
+                 },
+        "description":  "A wreath of brightly-colored flowers from another world, worn around the neck.  Elemental magic has been woven into its structure, converting it into a primitive magic item.  Using it will grant a burst of renewed stamina, recovering pain and speeding up the body\u0027s natural healing.  It will take a long time to recharge after each use, and activating it also fatigues the user.  It can hold up to 5 uses, each use takes 12 hours in a forested area to charge.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "12 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "armor_plate",
+        "material":  [
+                         "steel"
+                     ],
+        "flags":  [
+                      "NO_RELOAD",
+                      "NO_UNLOAD",
+                      "TARDIS"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "arcana_mech_laser",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "rift focus weapon system"
+                 },
+        "description":  "This is the integral weapon system for the Anomaly Recon Mech, focusing a small-scale hole in reality into a powerful beam.  Potent but useless against robots and some anomalous monsters, and carries the risk of opening temporary holes in reality.  Activating this weapon will let you launch a dazzling ghostly flare, illuminating an area in exchange for draining fatigue.  This flare will inflict similar forms of supernatural harm on anything caught in its radius.",
+        "weight":  "12500 g",
+        "volume":  "5500 ml",
+        "price":  "95000 USD",
+        "price_postapoc":  "80 USD",
+        "symbol":  "(",
+        "color":  "blue",
+        "looks_like":  "laser_rifle",
+        "material":  [
+                         "steel",
+                         "plastic"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  6
+                         },
+        "flags":  [
+                      "NO_UNLOAD",
+                      "NEVER_JAMS",
+                      "NO_UNWIELD",
+                      "NO_SALVAGE",
+                      "NO_REPAIR",
+                      "UNBREAKABLE_MELEE",
+                      "NON_FOULING",
+                      "NEEDS_NO_LUBE",
+                      "USE_UPS"
+                  ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "9mm"
+                 ],
+        "dispersion":  15,
+        "durability":  8,
+        "range":  60,
+        "ranged_damage":  {
+                              "damage_type":  "cold",
+                              "amount":  160
+                          },
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE",
+                                "rigid":  true,
+                                "ammo_restriction":  {
+                                                         "9mm":  10
+                                                     }
+                            }
+                        ]
+    },
+    {
+        "id":  "halo_brooch_effect",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "guardian aura"
+                 },
+        "description":  "A strange radiance permeating your body, adding to your defenses.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "white",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "sun_sword",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "incorruptible sword"
+                 },
+        "description":  "This is some manner of sword, decorated with a golden cross motif worked into the blade.  When powered by consecrated magical essence, it has the power to cut through darkness itself.",
+        "weight":  "1360 g",
+        "volume":  "2 L",
+        "price":  "1500 USD",
+        "price_postapoc":  "75 USD",
+        "symbol":  "/",
+        "color":  "yellow",
+        "looks_like":  "arming_sword",
+        "material":  [
+                         "steel",
+                         "gold"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  35
+                         },
+        "flags":  [
+                      "DURABLE_MELEE",
+                      "SHEATH_SWORD",
+                      "NO_SALVAGE",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "techniques":  [
+                           "WBLOCK_2"
+                       ],
+        "weapon_category":  [
+                                "MEDIUM_SWORDS"
+                            ]
+    },
+    {
+        "id":  "meteoric_talisman",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "meteoric talisman"
+                 },
+        "description":  "An ornate necklace with a small charm resembling a round shield, made from a hard iridescent metal.  Activating it will ward against electricity at the expense of slowing you down slightly, consuming residuum while active.",
+        "weight":  "60 g",
+        "volume":  "250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "100 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "jade_brooch",
+        "material":  [
+                         "steel"
+                     ],
+        "flags":  [
+                      "NO_SALVAGE",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "draconic_heart_mutator",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "sacramental heart"
+                 },
+        "description":  "A vibrant red chunk of petrified flesh, purified and set in an ornamental mounting like a morbid brooch.  It resonates with unnatural power, as though imbued with the essence of the creature it was cut away from.  Channeling vitae through it will start you down the path to becoming something …else.  A path you can\u0027t return from.",
+        "weight":  "2500 g",
+        "volume":  "1 L",
+        "price":  "80000 USD",
+        "price_postapoc":  "120 USD",
+        "symbol":  "*",
+        "color":  "red",
+        "looks_like":  "petrified_eye",
+        "material":  [
+                         "stone",
+                         "steel"
+                     ],
+        "to_hit":  -2,
+        "melee_damage":  {
+                             "bash":  3
+                         }
+    },
+    {
+        "id":  "lichhook",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "lichhook"
+                 },
+        "description":  "A curved bronze blade, decorated with silver and honed to an unnaturally sharp edge.  Using it will channel vitae into ensnaring a nearby enemy in venomous tendrils, poisoning them and freezing them in place momentarily.  Robots and other creatures immune to biological damage will not suffer damage from it.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "720 USD",
+        "price_postapoc":  "45 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  9,
+                             "cut":  29
+                         }
+    },
+    {
+        "id":  "bloodscourge",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "hellfire staff",
+                     "str_pl":  "hellfire staves"
+                 },
+        "description":  "A staff decorated with silver and a skull motif, capped with a strange red gem.  The metal parts feel uncomfortably warm to the touch.  Firing it projects a gout of wicked flame.  It can also be used to spark magical flames, but this will drain fatigue to use.",
+        "weight":  "2800 g",
+        "volume":  "3 L",
+        "price":  "600 USD",
+        "price_postapoc":  "75 USD",
+        "symbol":  "/",
+        "color":  "red",
+        "looks_like":  "q_staff",
+        "material":  [
+                         "wood",
+                         "silver",
+                         "bone"
+                     ],
+        "to_hit":  3,
+        "melee_damage":  {
+                             "bash":  21
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "DURABLE_MELEE",
+                      "PRIMITIVE_RANGED_WEAPON",
+                      "NONCONDUCTIVE",
+                      "NO_SALVAGE",
+                      "MAGIC_FOCUS",
+                      "TRADER_KEEP_EQUIPPED",
+                      "SHEATH_SPEAR",
+                      "NO_TURRET"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1",
+                           "RAPID"
+                       ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  250,
+        "durability":  10,
+        "range":  20,
+        "ranged_damage":  {
+                              "damage_type":  "heat",
+                              "amount":  40
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "spatial_displacer",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "spatial displacer"
+                 },
+        "description":  "A cutting-edge piece of dimensional science, heavily modified to incorporate refinements from Beyond.  Using it will teleport you to a targeted location, a vast improvement over the uncertainty of previous devices, even destroying any obstacles that would make emergence unsafe.  However, using it might attract unwanted attention from things that do not belong in this world…",
+        "weight":  "1360 g",
+        "volume":  "2 L",
+        "price":  "9000 USD",
+        "price_postapoc":  "15 USD",
+        "symbol":  ";",
+        "color":  "magenta",
+        "looks_like":  "teleporter",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "bash":  4
+                         }
+    },
+    {
+        "id":  "crown_of_ivy_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "crown of ivy (on)",
+                     "str_pl":  "crowns of ivy (on)"
+                 },
+        "description":  "A circlet of intertwined strands of ivy, the leaves still green and flourishing.  When active, it protects you from pollen and fungal infection, as well as venomous attacks.  It is currently active.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "helmet_army",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "cleric_ring_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "ring of the fallen angel (on)",
+                     "str_pl":  "rings of the fallen angel (on)"
+                 },
+        "description":  "A simple silver ring, adorned with a small red gem and a wing motif.  The wings encircle the gem and shimmer with an eerie pale glow, its protective magic protecting against various anomalous influences.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "ballistic_vest_concealable",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "bone_twisted",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "twisted bones",
+                     "str_pl":  "twisted bones"
+                 },
+        "description":  "A mangled spike of woven, fused-together bones.  It might be useful, or it could be made into a trophy of some sort.",
+        "weight":  "225 g",
+        "volume":  "250 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "5 USD",
+        "symbol":  "%",
+        "color":  "white",
+        "looks_like":  "bone_human",
+        "material":  [
+                         "bone",
+                         "hflesh"
+                     ],
+        "to_hit":  -1,
+        "melee_damage":  {
+                             "stab":  8
+                         },
+        "flags":  [
+                      "NO_SALVAGE"
+                  ],
+        "weapon_category":  [
+                                "KNIVES"
+                            ]
+    },
+    {
+        "id":  "amulet_exotic_empowered",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "shrouded exotic amulet"
+                 },
+        "description":  "A makeshift necklace with a single gem, a charm worked from some manner of unnatural material.  Elemental magic has been woven into its structure, converting it into a primitive magic item.  Activating it will shroud your life force, rendering you invisible (but not inaudible) to the undead, in exchange for making mundane wildlife more aggressive towards you.  It will take a long time to recharge after each use, and activating it also fatigues the user.  It can hold up to 5 uses, each use takes 28 hours to charge.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "15 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "armor_plate",
+        "material":  [
+                         "steel"
+                     ],
+        "flags":  [
+                      "NO_RELOAD",
+                      "NO_UNLOAD",
+                      "TARDIS"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "bot_mech_arcana",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "inactive anomaly recon mech"
+                 },
+        "description":  "A hulking, yet unnaturally light, mass of parts running off anomalous technology, with an exotic laser weapon and advanced defensive tools.  With a completely bespoke power cell fueled by magical essence installed, use it to deploy and set up the mech for piloting, consuming a random amount of charges from its power cell to restore it to life.",
+        "weight":  "7500 g",
+        "volume":  "500 L",
+        "price":  "200 USD",
+        "price_postapoc":  "75 USD",
+        "symbol":  ",",
+        "color":  "cyan",
+        "looks_like":  "broken_mech_recon",
+        "material":  [
+                         "steel"
+                     ],
+        "to_hit":  -3,
+        "melee_damage":  {
+                             "bash":  8
+                         }
+    },
+    {
+        "id":  "stormbringer_on",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "cursed blade (on)",
+                     "str_pl":  "cursed blades (on)"
+                 },
+        "description":  "A two-handed sword, blade made of a dark metal, engraved with unfamiliar symbols.  You feel as if the blade thirsts for blood, refusing to leave your grasp until it is sated.",
+        "weight":  "2267 g",
+        "volume":  "3 L",
+        "price":  "45000 USD",
+        "price_postapoc":  "120 USD",
+        "symbol":  "/",
+        "color":  "dark_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  15,
+                             "cut":  41
+                         },
+        "flags":  [
+                      "UNBREAKABLE_MELEE",
+                      "NO_SALVAGE",
+                      "NO_UNWIELD",
+                      "NO_UNLOAD",
+                      "NO_RELOAD",
+                      "TRADER_KEEP_EQUIPPED",
+                      "SPAWN_ACTIVE"
+                  ],
+        "techniques":  [
+                           "WBLOCK_1",
+                           "WIDE",
+                           "BRUTAL",
+                           "SWEEP"
+                       ],
+        "weapon_category":  [
+                                "GREAT_SWORDS"
+                            ]
+    },
+    {
+        "id":  "sun_sword_on",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "incorruptible sword (on)",
+                     "str_pl":  "incorruptible swords (on)"
+                 },
+        "description":  "This is some manner of sword, decorated with a golden cross motif worked into the blade.  The blade is giving off an intense white light, and searing heat.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  35
+                         },
+        "techniques":  [
+                           "WBLOCK_2"
+                       ]
+    },
+    {
+        "id":  "ethereal_crossbow",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "GUN"
+                     ],
+        "name":  {
+                     "str":  "wraithslayer crossbow"
+                 },
+        "description":  "A crossbow decorated with golden symbols, seemingly lacking a bowstring.  Instead it propels bright green bolts of energy that do minimal damage to ordinary beings but sear interlopers from the Beyond.",
+        "weight":  "2928 g",
+        "volume":  "1500 ml",
+        "price":  "450 USD",
+        "price_postapoc":  "80 USD",
+        "symbol":  "(",
+        "color":  "green",
+        "looks_like":  "crossbow",
+        "material":  [
+                         "steel",
+                         "wood",
+                         "gold"
+                     ],
+        "melee_damage":  {
+                             "bash":  11
+                         },
+        "flags":  [
+                      "NEVER_JAMS",
+                      "PRIMITIVE_RANGED_WEAPON",
+                      "NO_SALVAGE",
+                      "TRADER_KEEP_EQUIPPED"
+                  ],
+        "skill":  "rifle",
+        "ammo":  [
+                     "battery"
+                 ],
+        "dispersion":  150,
+        "durability":  6,
+        "range":  20,
+        "ranged_damage":  {
+                              "damage_type":  "biological",
+                              "amount":  9
+                          },
+        "energy_drain":  "15 kJ",
+        "pocket_data":  [
+                            {
+                                "pocket_type":  "MAGAZINE_WELL",
+                                "rigid":  true,
+                                "flag_restriction":  [
+                                                         "BATTERY_MEDIUM",
+                                                         "BATTERY_HEAVY",
+                                                         "BATTERY_LIGHT"
+                                                     ],
+                                "default_magazine":  "medium_battery_cell"
+                            }
+                        ]
+    },
+    {
+        "id":  "briarwitch_flint_knife_on",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "sapwood knife (on)",
+                     "str_pl":  "sapwood knives (on)"
+                 },
+        "description":  "A sharpened stone set into a hollowed handle.  It looks primitive at first, but on closer inspection you see that some sort of sap has been used to help to affix the blade to the handle and the blade is much sharper than its stone construction would indicate.  While wielding it your blood also flows like sap, slowing any bleeding you suffer from, and now that it\u0027s activated, strikes can cause sticky sap to spread from your enemies wounds or, if they are one of the walking dead and on natural ground, entangle them.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "/",
+        "color":  "light_gray",
+        "looks_like":  "knife_combat",
+        "material":  [
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  2,
+                             "stab":  15
+                         }
+    },
+    {
+        "id":  "bolt_arcana_unpowered",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "exotic bolt"
+                 },
+        "description":  "A crossbow bolt radiating strange energy, the head carved from some strange material.  Not magical on its own, but can be made into more powerful ammunition.  Stands a very good chance of remaining intact once fired.",
+        "weight":  "27 g",
+        "volume":  "125 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "1 USD",
+        "symbol":  "=",
+        "color":  "green",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  2
+                         }
+    },
+    {
+        "id":  "robe_shadow_on",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "mantle of shadows (on)",
+                     "str_pl":  "mantles of shadows (on)"
+                 },
+        "description":  "A loose-fitting robe of some sort, heavily altered with decorations resting on the shoulders.  The air wavers around it, barely noticeable to you.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "trenchcoat",
+        "material":  [
+                         "steel"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "somen_clairvoyance_xl",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "hunter\u0027s visor"
+                 },
+        "description":  "A half-mask covering the top half of the face, made of iron decorated with other metal.  Loose-fitting and designed with mutant anatomy in mind, and to be worn over other items.  Fueling it with consecrated essence will grant the wearer clairvoyance within a limited range and protection from bright flashes, but blind you to anything beyond its effect.",
+        "weight":  "500 g",
+        "volume":  "750 ml",
+        "price":  "210 USD",
+        "price_postapoc":  "40 USD",
+        "symbol":  "[",
+        "color":  "light_red",
+        "looks_like":  "mask_bal",
+        "material":  [
+                         "iron",
+                         "copper",
+                         "leather"
+                     ],
+        "flags":  [
+                      "NO_SALVAGE",
+                      "OVERSIZE",
+                      "OUTER"
+                  ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  4,
+        "armor":  [
+                      {
+                          "encumbrance":  12,
+                          "coverage":  100,
+                          "covers":  [
+                                         "eyes"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "brooch_iridescent",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "iridescent brooch",
+                     "str_pl":  "iridescent brooches"
+                 },
+        "description":  "A hand-crafted disc brooch made from a strange, unearthly material vaguely resembling mother-of-pearl.",
+        "weight":  "52 g",
+        "volume":  "50 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "2 USD",
+        "symbol":  "[",
+        "color":  "dark_gray",
+        "looks_like":  "jade_brooch",
+        "material":  [
+                         "stone"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  10,
+                          "coverage":  85,
+                          "covers":  [
+                                         "torso"
+                                     ]
+                      }
+                  ]
+    },
+    {
+        "id":  "bolt_arcana_water",
+        "type":  "ITEM",
+        "name":  {
+                     "str":  "wintry exotic bolt"
+                 },
+        "description":  "A simple fletched wooden crossbow bolt, tipped with a sliver of otherworldly material.  Capable of stunning targets on impact.  Stands a very good chance of remaining intact once fired.",
+        "weight":  "27 g",
+        "volume":  "125 ml",
+        "price":  "200 USD",
+        "price_postapoc":  "250 cent",
+        "symbol":  "=",
+        "color":  "green",
+        "looks_like":  "broadsword",
+        "material":  [
+                         "wood",
+                         "steel"
+                     ],
+        "melee_damage":  {
+                             "bash":  6,
+                             "cut":  2
+                         }
+    },
+    {
+        "id":  "gauntlets_necro",
+        "type":  "ITEM",
+        "subtypes":  [
+                         "ARMOR"
+                     ],
+        "name":  {
+                     "str":  "pair of thunder gauntlets",
+                     "str_pl":  "pairs of thunder gauntlets"
+                 },
+        "description":  "A heavy set of leather gauntlets, decorated with gold.  Touching the golden lines sends a faint electric tingle through you.  Use them to give a nearby enemy a powerful stunning jolt, draining health from your target.",
+        "weight":  "1200 g",
+        "volume":  "1500 ml",
+        "price":  "600 USD",
+        "price_postapoc":  "50 USD",
+        "symbol":  "[",
+        "color":  "light_gray",
+        "looks_like":  "art_gloves",
+        "material":  [
+                         "leather",
+                         "gold"
+                     ],
+        "category":  "armor",
+        "warmth":  15,
+        "material_thickness":  3,
+        "armor":  [
+                      {
+                          "encumbrance":  0,
+                          "coverage":  50,
+                          "covers":  [
+                                         "hand_l",
+                                         "hand_r"
+                                     ]
+                      }
+                  ]
+    }
+]

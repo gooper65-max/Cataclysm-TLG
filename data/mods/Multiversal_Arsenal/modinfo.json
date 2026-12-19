@@ -1,0 +1,15 @@
+[
+    {
+        "type":  "MOD_INFO",
+        "id":  "multiversal_arsenal",
+        "name":  "Multiversal Arsenal (6-Mod Port)",
+        "authors":  [
+                        "Ported for Cataclysm-TLG"
+                    ],
+        "description":  "Curated Cataclysm-TLG port of weapons and armors from Arcana, Medieval Mod Reborn, Aftershock, Cata++, Xedra Evolved, and Secronom.",
+        "category":  "items",
+        "dependencies":  [
+                             "tlg"
+                         ]
+    }
+]

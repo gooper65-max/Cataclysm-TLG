@@ -64,6 +64,7 @@
 #include "iuse_actor.h"
 #include "lightmap.h"
 #include "line.h"
+#include "loot_rarity.h"
 #include "magic_ter_furn_transform.h"
 #include "map_iterator.h"
 #include "map_memory.h"
@@ -6106,6 +6107,10 @@ void map::spawn_item( const tripoint_bub_ms &p, const itype_id &type_id, const u
     new_item.rand_degradation();
     for( const flag_id &flag : flags ) {
         new_item.set_flag( flag );
+    }
+
+    if( loot_rarity::filter_world_spawn( new_item ) ) {
+        return;
     }
 
     add_item_or_charges( p, new_item );

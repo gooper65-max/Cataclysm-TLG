@@ -14,6 +14,7 @@
 #include "activity_type.h"
 #include "advanced_inv.h"
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 #include "auto_note.h"
 #include "auto_pickup.h"
 #include "avatar.h"
@@ -2955,7 +2956,11 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
             break;
 
         case ACTION_ALIFE_DOSSIER:
-            alife_nemesis::show_dossier_ui();
+            if( battle_royale::is_active() ) {
+                battle_royale::show_leaderboard_ui();
+            } else {
+                alife_nemesis::show_dossier_ui();
+            }
             break;
 
         case ACTION_FACTIONS:

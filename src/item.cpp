@@ -71,6 +71,7 @@
 #include "iuse.h"
 #include "iuse_actor.h"
 #include "line.h"
+#include "loot_rarity.h"
 #include "localized_comparator.h"
 #include "magic.h"
 #include "magic_enchantment.h"
@@ -6818,6 +6819,11 @@ std::string item::tname( unsigned int quantity, tname::segment_bitset const &seg
         ret += tname::print_segment( idx, *this, quantity, segments );
     }
 
+    const std::string rarity_pfx = loot_rarity::name_prefix( *this );
+    if( !rarity_pfx.empty() ) {
+        ret = rarity_pfx + ret;
+    }
+
     if( item_vars.find( "item_note" ) != item_vars.end() ) {
         //~ %s is an item name. This style is used to denote items with notes.
         return string_format( _( "*%s*" ), ret );
@@ -7487,6 +7493,10 @@ int item::damage_melee( const damage_type_id &dt ) const
     }
     if( dt->edged && has_flag( flag_DIAMOND ) ) {
         res *= 1.3;
+    }
+    const float rarity_mult = loot_rarity::damage_multiplier( *this );
+    if( rarity_mult > 1.0f && res > 0 ) {
+        res = static_cast<int>( std::lround( res * rarity_mult ) );
     }
 
     // consider any attached bayonets
@@ -11688,6 +11698,17 @@ damage_instance item::gun_damage( bool with_ammo, bool shot ) const
         }
     }
 
+    const float rarity_mult = loot_rarity::damage_multiplier( *this );
+    const int rarity_ap = loot_rarity::extra_armor_pen( *this );
+    if( rarity_mult > 1.0f || rarity_ap > 0 ) {
+        for( damage_unit &du : ret ) {
+            if( du.amount > 0.0f ) {
+                du.amount *= rarity_mult;
+            }
+            du.res_pen += static_cast<float>( rarity_ap );
+        }
+    }
+
     return ret;
 }
 
@@ -11713,6 +11734,17 @@ damage_instance item::gun_damage( itype_id ammo ) const
                 continue;
             }
             du.amount = std::max<float>( 1.0f, damage_adjusted_gun_damage( du.amount ) );
+        }
+    }
+
+    const float rarity_mult = loot_rarity::damage_multiplier( *this );
+    const int rarity_ap = loot_rarity::extra_armor_pen( *this );
+    if( rarity_mult > 1.0f || rarity_ap > 0 ) {
+        for( damage_unit &du : ret ) {
+            if( du.amount > 0.0f ) {
+                du.amount *= rarity_mult;
+            }
+            du.res_pen += static_cast<float>( rarity_ap );
         }
     }
 

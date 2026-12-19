@@ -1,0 +1,102 @@
+[
+  
+  {
+    "type": "emit",
+    "id": "emit_forest_dragon_track",
+    "field": "fd_leaves_pink",
+    "intensity": 1,
+    "chance": 50
+  },
+  {
+    "type": "emit",
+    "id": "emit_flying_fire_track",
+    "field": "fd_fire",
+    "intensity": 1,
+    "chance": 50
+  },
+  {
+    "type": "emit",
+    "id": "emit_ice_former_track",
+    "field": "fd_spikes_ice",
+    "intensity": 1,
+    "chance": 50
+  },
+  {
+    "type": "emit",
+    "id": "emit_beast_static_track",
+    "field": "fd_electricity",
+    "intensity": 1,
+    "chance": 50
+  },
+  {
+    "type": "emit",
+    "id": "emit_rapid_striker_track",
+    "field": "fd_monster_track",
+    "intensity": 1,
+    "chance": 50
+  },
+  {
+    "id": "emit_naturis_cold_aura",
+    "type": "emit",
+    "field": "fd_cold_air2",
+    "intensity": 3,
+    "qty": 9,
+    "chance": 100
+  },
+  {
+    "id": "emit_naturis_hot_aura",
+    "type": "emit",
+    "field": "fd_hot_air2",
+    "intensity": 3,
+    "qty": 9,
+    "chance": 100
+  },
+  {
+    "type": "emit",
+    "id": "emit_herbivore_track",
+    "field": "fd_monster_track_herb",
+    "intensity": 1,
+    "chance": 50
+  },
+  {
+    "id": "emit_crystal_bees",
+    "type": "emit",
+    "//": "Periodic swarm of bees",
+    "field": "fd_bee_swarm_crystal",
+    "intensity": 3,
+    "chance": 15
+  },
+  {
+    "type": "emit",
+    "id": "emit_grinding_mark",
+    "field": "fd_grinding_mark",
+    "intensity": 1,
+    "chance": 100
+  },
+  {
+    "type": "emit",
+    "id": "raptor_track",
+    "field": "fd_raptor_track",
+    "intensity": 1,
+    "chance": 50
+  },
+  {
+    "type": "emit",
+    "id": "primus_drop",
+    "field": "fd_serum_residues",
+    "intensity": 1,
+    "chance": 70
+  },
+  {
+    "type": "emit",
+    "id": "emit_strange_aura",
+    "field": "fd_strange_aura",
+    "intensity": 1,
+    "qty": 4,
+    "chance": 100
+  }
+  
+  
+  
+  
+]

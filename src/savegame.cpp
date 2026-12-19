@@ -13,6 +13,7 @@
 
 #include "achievement.h"
 #include "alife_nemesis.h"
+#include "battle_royale.h"
 #include "avatar.h"
 #include "basecamp.h"
 #include "cata_io.h"
@@ -162,6 +163,7 @@ void game::serialize_json( std::ostream &fout )
     Messages::serialize( json );
     json.member( "unique_npcs", unique_npcs );
     alife_nemesis::serialize( json );
+    battle_royale::serialize( json );
     json.end_object();
 }
 
@@ -328,6 +330,7 @@ void game::unserialize_impl( const JsonObject &data )
     inp_mngr.pump_events();
     Messages::deserialize( data );
     alife_nemesis::deserialize( data );
+    battle_royale::deserialize( data );
 }
 
 void scent_map::deserialize( const std::string &data, bool is_type )
