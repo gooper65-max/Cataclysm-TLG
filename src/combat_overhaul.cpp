@@ -805,7 +805,7 @@ void apply_ranged_suppression( Creature *shooter, const map &here,
     }
     const int radius = shots >= 3 ? 2 : 1;
     const int base_posture = shots >= 3 ? ( 14 + shots * 4 ) : 10;
-    const creature_tracker &creatures = get_creature_tracker();
+    creature_tracker &creatures = get_creature_tracker();
 
     for( const tripoint_bub_ms &p : here.points_in_radius( target_pos, radius ) ) {
         Creature *c = creatures.creature_at( p );
