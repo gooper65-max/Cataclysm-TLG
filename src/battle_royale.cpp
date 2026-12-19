@@ -35,7 +35,6 @@
 #include "string_formatter.h"
 #include "translations.h"
 #include "type_id.h"
-#include "uilist.h"
 
 extern bool test_mode;
 

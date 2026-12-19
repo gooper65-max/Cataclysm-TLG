@@ -4,9 +4,11 @@
 #include <array>
 
 #include "battle_royale.h"
+#include "damage.h"
 #include "item.h"
 #include "options.h"
 #include "rng.h"
+#include "skill.h"
 #include "translations.h"
 
 extern bool test_mode;
@@ -169,7 +171,7 @@ bool filter_world_spawn( item &it )
 {
     if( is_ranged_scarcity_active() ) {
         // ~85% of world-spawned firearms/guns are culled so melee & bows dominate early/mid game
-        if( it.is_gun() && !it.is_bow() && rng( 1, 100 ) <= 85 ) {
+        if( it.is_gun() && it.gun_skill().str() != "archery" && rng( 1, 100 ) <= 85 ) {
             return true;
         }
         // Trim world-spawned ammo stacks down to scarce 3-12 rounds
