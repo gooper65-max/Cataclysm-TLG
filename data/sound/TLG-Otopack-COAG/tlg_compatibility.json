@@ -1,4 +1,4 @@
-[
+﻿[
     {
         "type":  "sound_effect",
         "id":  "environment",
@@ -101,14 +101,14 @@
         "id":  "fire_ammo",
         "variant":  "12mm",
         "volume":  85,
-        "files":  "guns/12mm/12mm.ogg"
+        "files":  [ "guns/12mm/12mm.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "12mm",
         "volume":  45,
-        "files":  "guns/12mm/12mm.ogg"
+        "files":  [ "guns/12mm/12mm.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -539,14 +539,14 @@
         "id":  "fire_ammo",
         "variant":  "32",
         "volume":  85,
-        "files":  "guns/32/32.ogg"
+        "files":  [ "guns/32/32.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "32",
         "volume":  45,
-        "files":  "guns/32/32.ogg"
+        "files":  [ "guns/32/32.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -605,14 +605,14 @@
         "id":  "fire_ammo",
         "variant":  "357mag",
         "volume":  85,
-        "files":  "guns/357/357.ogg"
+        "files":  [ "guns/357/357.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "357mag",
         "volume":  45,
-        "files":  "guns/357/357.ogg"
+        "files":  [ "guns/357/357.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -632,14 +632,14 @@
         "id":  "fire_ammo",
         "variant":  "357sig",
         "volume":  85,
-        "files":  "guns/357/357.ogg"
+        "files":  [ "guns/357/357.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "357sig",
         "volume":  45,
-        "files":  "guns/357/357.ogg"
+        "files":  [ "guns/357/357.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -1102,14 +1102,14 @@
         "id":  "fire_ammo",
         "variant":  "450",
         "volume":  85,
-        "files":  "guns/454/454.ogg"
+        "files":  [ "guns/454/454.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "450",
         "volume":  45,
-        "files":  "guns/454/454.ogg"
+        "files":  [ "guns/454/454.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -1129,14 +1129,14 @@
         "id":  "fire_ammo",
         "variant":  "454",
         "volume":  85,
-        "files":  "guns/454/454.ogg"
+        "files":  [ "guns/454/454.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "454",
         "volume":  45,
-        "files":  "guns/454/454.ogg"
+        "files":  [ "guns/454/454.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -1156,14 +1156,14 @@
         "id":  "fire_ammo",
         "variant":  "4570",
         "volume":  85,
-        "files":  "guns/4570/4570.ogg"
+        "files":  [ "guns/4570/4570.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "4570",
         "volume":  45,
-        "files":  "guns/4570/4570.ogg"
+        "files":  [ "guns/4570/4570.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -1183,14 +1183,14 @@
         "id":  "fire_ammo",
         "variant":  "458wm",
         "volume":  85,
-        "files":  "guns/4570/4570.ogg"
+        "files":  [ "guns/4570/4570.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "458wm",
         "volume":  45,
-        "files":  "guns/4570/4570.ogg"
+        "files":  [ "guns/4570/4570.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -1294,14 +1294,14 @@
         "id":  "fire_ammo",
         "variant":  "460",
         "volume":  85,
-        "files":  "guns/454/454.ogg"
+        "files":  [ "guns/454/454.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "460",
         "volume":  45,
-        "files":  "guns/454/454.ogg"
+        "files":  [ "guns/454/454.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -2378,14 +2378,14 @@
         "id":  "fire_ammo",
         "variant":  "flare_nitrate",
         "volume":  85,
-        "files":  "guns/flare/flare.ogg"
+        "files":  [ "guns/flare/flare.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "flare_nitrate",
         "volume":  45,
-        "files":  "guns/flare/flare.ogg"
+        "files":  [ "guns/flare/flare.ogg" ]
     },
     {
         "type":  "sound_effect",
@@ -2743,13 +2743,13 @@
         "id":  "fire_ammo",
         "variant":  "signal_flare",
         "volume":  85,
-        "files":  "guns/flare/flare.ogg"
+        "files":  [ "guns/flare/flare.ogg" ]
     },
     {
         "type":  "sound_effect",
         "id":  "fire_ammo_distant",
         "variant":  "signal_flare",
         "volume":  45,
-        "files":  "guns/flare/flare.ogg"
+        "files":  [ "guns/flare/flare.ogg" ]
     }
 ]
