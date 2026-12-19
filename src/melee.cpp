@@ -43,6 +43,7 @@
 #include "item_location.h"
 #include "itype.h"
 #include "line.h"
+#include "proc_anim.h"
 #include "magic_enchantment.h"
 #include "make_static.h"
 #include "map.h"
@@ -624,6 +625,12 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
     }
     bool drop_weapon = false;
     melee::melee_stats.attack_count += 1;
+    {
+        const Character &you_char = get_player_character();
+        const bool vis = is_avatar() || t.is_avatar() || you_char.sees( here, *this ) ||
+                         you_char.sees( here, t );
+        proc_anim::trigger_melee_lunge( this, pos_abs(), t.pos_abs(), vis );
+    }
     int hit_spread = t.deal_melee_attack( this, hit_roll() );
     if( !t.is_avatar() ) {
         // TODO: Per-NPC tracking? Right now monster hit by either npc or player will draw aggro...

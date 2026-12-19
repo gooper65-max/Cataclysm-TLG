@@ -43,6 +43,8 @@
 #include "debug.h"
 #include "filesystem.h"
 #include "flag.h"
+#include "alife_nemesis.h"
+#include "proc_anim.h"
 #include "font_loader.h"
 #include "game.h"
 #include "game_constants.h"
@@ -3369,6 +3371,17 @@ void cata_tiles::draw_om( const point &dest, const tripoint_abs_omt &center_abs_
                     draw_from_id_string_om( "note_X_red", TILE_CATEGORY::OVERMAP_NOTE, "overmap_note",
                                             omp, 0, 0, lit_level::LIT, false, height_3d, 1.0f, 1.0f );
 
+                } else {
+                    std::string alife_sym;
+                    nc_color alife_col = c_white;
+                    if( alife_nemesis::get_overmap_marker( omp, alife_sym, alife_col ) ) {
+                        const std::string note_name = "note_" + alife_sym + "_" + string_from_color( alife_col );
+                        if( !draw_from_id_string_om( note_name, TILE_CATEGORY::OVERMAP_NOTE, "overmap_note",
+                                                     omp, 0, 0, lit_level::LIT, false, height_3d, 1.0f, 1.0f ) ) {
+                            draw_from_id_string_om( "note_!_red", TILE_CATEGORY::OVERMAP_NOTE, "overmap_note",
+                                                    omp, 0, 0, lit_level::LIT, false, height_3d, 1.0f, 1.0f );
+                        }
+                    }
                 }
             }
         }
@@ -3560,6 +3573,8 @@ void cata_tiles::draw_om( const point &dest, const tripoint_abs_omt &center_abs_
     for( om_vehicle &v : overmap_buffer.get_vehicle( center_pos ) ) {
         notes_window_text.emplace_back( c_white, v.name );
     }
+
+    alife_nemesis::get_overmap_hover_info( center_pos, notes_window_text );
 
     if( ! g->overmap_data.message.empty() ) {
         const int padding = 2;
@@ -6671,6 +6686,9 @@ static int input_wait_ms( const std::optional<uint32_t> &input_ms )
         // try_sdl_update presents once now - lastupdate >= interval
         s.present_ms = ms_until_elapsed_reaches( lastupdate, now, interval );
     }
+    if( proc_anim::has_active() ) {
+        s.present_ms = s.present_ms ? std::min( *s.present_ms, 16u ) : 16u;
+    }
     s.platform_ms = android_touch_wait_ms( now );
     return input_wait_timeout_ms( s );
 }
@@ -6717,6 +6735,13 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
         while( last_input.type == input_event_t::error ) {
             WaitForEvent( input_wait_ms( std::nullopt ) );
             CheckMessages();
+            if( last_input.type == input_event_t::error && proc_anim::has_active() ) {
+                if( g ) {
+                    g->invalidate_main_ui_adaptor();
+                }
+                ui_manager::redraw_invalidated();
+                refresh_display();
+            }
         }
     } else if( inputdelay > 0 ) {
         const uint32_t starttime = GetTicks();
@@ -6730,6 +6755,13 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
             }
             WaitForEvent( input_wait_ms( left ) );
             CheckMessages();
+            if( last_input.type == input_event_t::error && proc_anim::has_active() ) {
+                if( g ) {
+                    g->invalidate_main_ui_adaptor();
+                }
+                ui_manager::redraw_invalidated();
+                refresh_display();
+            }
         }
     } else {
         CheckMessages();

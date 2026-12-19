@@ -1729,6 +1729,29 @@ void options_manager::add_options_general()
 
     add_empty_line();
 
+    add_option_group( "general", Group( "alife_nemesis_opts", to_translation( "A-Life & Nemesis Options" ),
+                                        to_translation( "Options for A-Life world simulation and the Nemesis rival system." ) ),
+    [&]( const std::string & page_id ) {
+        add( "ALIFE_WORLD_SIM", page_id, to_translation( "A-Life world simulation" ),
+             to_translation( "If true, roaming squads simulate off-screen movement, skirmishes, aftermath sites, and rumors across the overmap." ),
+             true
+           );
+
+        add( "NEMESIS_SYSTEM", page_id, to_translation( "Nemesis system" ),
+             to_translation( "If true, elite survivors and apex creatures can rise as recurring Nemesis rivals with scars, adaptations, and hunting behavior." ),
+             true
+           );
+
+        add( "NEMESIS_GRACE_DAYS", page_id, to_translation( "Nemesis grace period (days)" ),
+             to_translation( "Days before unprovoked Nemesis rivals begin actively tracking your position across the overmap (0-14)." ),
+             0, 14, 3
+           );
+
+        get_option( "NEMESIS_GRACE_DAYS" ).setPrerequisite( "NEMESIS_SYSTEM" );
+    } );
+
+    add_empty_line();
+
     add_option_group( "general", Group( "soundpacks_opts", to_translation( "Soundpack Options" ),
                                         to_translation( "Options regarding Soundpack." ) ),
     [&]( const std::string & page_id ) {
@@ -1743,8 +1766,11 @@ void options_manager::add_options_general()
              to_translation( "Choose the soundpack you want to use.  Requires restart." ),
              soundpacks, std::any_of( soundpacks.begin(), soundpacks.end(),
         []( const id_and_option & option ) {
+            return option.first == "TLG-Otopack-COAG";
+        } )  ? "TLG-Otopack-COAG" : ( std::any_of( soundpacks.begin(), soundpacks.end(),
+        []( const id_and_option & option ) {
             return option.first == "CC-Sounds";
-        } )  ? "CC-Sounds" : "basic",
+        } )  ? "CC-Sounds" : "basic" ),
         COPT_NO_SOUND_HIDE
            ); // populate the options dynamically
 
@@ -2244,6 +2270,27 @@ void options_manager::add_options_graphics()
            );
 
         get_option( "ANIMATION_DELAY" ).setPrerequisite( "ANIMATIONS" );
+
+        add( "PROCEDURAL_ANIMATIONS", page_id, to_translation( "Procedural animations" ),
+             to_translation( "If true, creatures play smooth procedural walk, melee lunge, hit-flash, recoil, and death animations." ),
+             true, COPT_CURSES_HIDE
+           );
+
+        get_option( "PROCEDURAL_ANIMATIONS" ).setPrerequisite( "ANIMATIONS" );
+
+        add( "CAMERA_SCREEN_SHAKE", page_id, to_translation( "Camera screen shake" ),
+             to_translation( "If true, heavy hits, critical strikes, and explosions trigger subtle camera micro-shake." ),
+             true, COPT_CURSES_HIDE
+           );
+
+        get_option( "CAMERA_SCREEN_SHAKE" ).setPrerequisite( "PROCEDURAL_ANIMATIONS" );
+
+        add( "PROCEDURAL_ANIMATION_SPEED", page_id, to_translation( "Procedural animation speed" ),
+             to_translation( "Playback speed percentage for procedural animations (50% = slower, 200% = faster)." ),
+             50, 200, 100, COPT_CURSES_HIDE
+           );
+
+        get_option( "PROCEDURAL_ANIMATION_SPEED" ).setPrerequisite( "PROCEDURAL_ANIMATIONS" );
 
         add( "BLINK_SPEED", page_id, to_translation( "Blinking effects speed" ),
              to_translation( "The speed of every blinking effects in ms." ),

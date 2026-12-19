@@ -1,0 +1,2755 @@
+[
+    {
+        "type":  "sound_effect",
+        "id":  "environment",
+        "variant":  "WEATHER_RAINSTORM",
+        "volume":  45,
+        "files":  [
+                      "env/ambience_and_weather/rain.ogg",
+                      "env/ambience_and_weather/thunderstorm.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_gun_suppressed",
+        "variant":  "default",
+        "volume":  75,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "10mm",
+        "volume":  85,
+        "files":  [
+                      "guns/40/40_1.ogg",
+                      "guns/40/40_2.ogg",
+                      "guns/40/40_3.ogg",
+                      "guns/40/40_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "10mm",
+        "volume":  45,
+        "files":  [
+                      "guns/40/40_1.ogg",
+                      "guns/40/40_2.ogg",
+                      "guns/40/40_3.ogg",
+                      "guns/40/40_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "10mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "120mm",
+        "volume":  85,
+        "files":  [
+                      "guns/50/50_1.ogg",
+                      "guns/50/50_2.ogg",
+                      "guns/50/50_3.ogg",
+                      "guns/50/50_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "120mm",
+        "volume":  45,
+        "files":  [
+                      "guns/50/50_1.ogg",
+                      "guns/50/50_2.ogg",
+                      "guns/50/50_3.ogg",
+                      "guns/50/50_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "120mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "12mm",
+        "volume":  85,
+        "files":  "guns/12mm/12mm.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "12mm",
+        "volume":  45,
+        "files":  "guns/12mm/12mm.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "12mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "22",
+        "volume":  85,
+        "files":  [
+                      "guns/22/22_1.ogg",
+                      "guns/22/22_2.ogg",
+                      "guns/22/22_3.ogg",
+                      "guns/22/22_4.ogg",
+                      "guns/22/22_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "22",
+        "volume":  45,
+        "files":  [
+                      "guns/22/22_1.ogg",
+                      "guns/22/22_2.ogg",
+                      "guns/22/22_3.ogg",
+                      "guns/22/22_4.ogg",
+                      "guns/22/22_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "22",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "223",
+        "volume":  85,
+        "files":  [
+                      "guns/223/223_1.ogg",
+                      "guns/223/223_10.ogg",
+                      "guns/223/223_2.ogg",
+                      "guns/223/223_3.ogg",
+                      "guns/223/223_4.ogg",
+                      "guns/223/223_5.ogg",
+                      "guns/223/223_6.ogg",
+                      "guns/223/223_7.ogg",
+                      "guns/223/223_8.ogg",
+                      "guns/223/223_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "223",
+        "volume":  45,
+        "files":  [
+                      "guns/223/223_1.ogg",
+                      "guns/223/223_10.ogg",
+                      "guns/223/223_2.ogg",
+                      "guns/223/223_3.ogg",
+                      "guns/223/223_4.ogg",
+                      "guns/223/223_5.ogg",
+                      "guns/223/223_6.ogg",
+                      "guns/223/223_7.ogg",
+                      "guns/223/223_8.ogg",
+                      "guns/223/223_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "223",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "270win",
+        "volume":  85,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "270win",
+        "volume":  45,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "270win",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "300",
+        "volume":  85,
+        "files":  [
+                      "guns/300/300_1.ogg",
+                      "guns/300/300_2.ogg",
+                      "guns/300/300_3.ogg",
+                      "guns/300/300_4.ogg",
+                      "guns/300/300_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "300",
+        "volume":  45,
+        "files":  [
+                      "guns/300/300_1.ogg",
+                      "guns/300/300_2.ogg",
+                      "guns/300/300_3.ogg",
+                      "guns/300/300_4.ogg",
+                      "guns/300/300_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "300",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "3006",
+        "volume":  85,
+        "files":  [
+                      "guns/3006/3006_1.ogg",
+                      "guns/3006/3006_2.ogg",
+                      "guns/3006/3006_3.ogg",
+                      "guns/3006/3006_4.ogg",
+                      "guns/3006/3006_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "3006",
+        "volume":  45,
+        "files":  [
+                      "guns/3006/3006_1.ogg",
+                      "guns/3006/3006_2.ogg",
+                      "guns/3006/3006_3.ogg",
+                      "guns/3006/3006_4.ogg",
+                      "guns/3006/3006_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "3006",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "300blk",
+        "volume":  85,
+        "files":  [
+                      "guns/223/223_1.ogg",
+                      "guns/223/223_10.ogg",
+                      "guns/223/223_2.ogg",
+                      "guns/223/223_3.ogg",
+                      "guns/223/223_4.ogg",
+                      "guns/223/223_5.ogg",
+                      "guns/223/223_6.ogg",
+                      "guns/223/223_7.ogg",
+                      "guns/223/223_8.ogg",
+                      "guns/223/223_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "300blk",
+        "volume":  45,
+        "files":  [
+                      "guns/223/223_1.ogg",
+                      "guns/223/223_10.ogg",
+                      "guns/223/223_2.ogg",
+                      "guns/223/223_3.ogg",
+                      "guns/223/223_4.ogg",
+                      "guns/223/223_5.ogg",
+                      "guns/223/223_6.ogg",
+                      "guns/223/223_7.ogg",
+                      "guns/223/223_8.ogg",
+                      "guns/223/223_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "300blk",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "303",
+        "volume":  85,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "303",
+        "volume":  45,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "303",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "308",
+        "volume":  85,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "308",
+        "volume":  45,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "308",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "30carbine",
+        "volume":  85,
+        "files":  [
+                      "guns/223/223_1.ogg",
+                      "guns/223/223_10.ogg",
+                      "guns/223/223_2.ogg",
+                      "guns/223/223_3.ogg",
+                      "guns/223/223_4.ogg",
+                      "guns/223/223_5.ogg",
+                      "guns/223/223_6.ogg",
+                      "guns/223/223_7.ogg",
+                      "guns/223/223_8.ogg",
+                      "guns/223/223_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "30carbine",
+        "volume":  45,
+        "files":  [
+                      "guns/223/223_1.ogg",
+                      "guns/223/223_10.ogg",
+                      "guns/223/223_2.ogg",
+                      "guns/223/223_3.ogg",
+                      "guns/223/223_4.ogg",
+                      "guns/223/223_5.ogg",
+                      "guns/223/223_6.ogg",
+                      "guns/223/223_7.ogg",
+                      "guns/223/223_8.ogg",
+                      "guns/223/223_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "30carbine",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "32",
+        "volume":  85,
+        "files":  "guns/32/32.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "32",
+        "volume":  45,
+        "files":  "guns/32/32.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "32",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "338lapua",
+        "volume":  85,
+        "files":  [
+                      "guns/300/300_1.ogg",
+                      "guns/300/300_2.ogg",
+                      "guns/300/300_3.ogg",
+                      "guns/300/300_4.ogg",
+                      "guns/300/300_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "338lapua",
+        "volume":  45,
+        "files":  [
+                      "guns/300/300_1.ogg",
+                      "guns/300/300_2.ogg",
+                      "guns/300/300_3.ogg",
+                      "guns/300/300_4.ogg",
+                      "guns/300/300_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "338lapua",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "357mag",
+        "volume":  85,
+        "files":  "guns/357/357.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "357mag",
+        "volume":  45,
+        "files":  "guns/357/357.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "357mag",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "357sig",
+        "volume":  85,
+        "files":  "guns/357/357.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "357sig",
+        "volume":  45,
+        "files":  "guns/357/357.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "357sig",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "36paper",
+        "volume":  85,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "36paper",
+        "volume":  45,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "36paper",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "38",
+        "volume":  85,
+        "files":  [
+                      "guns/38/38_1.ogg",
+                      "guns/38/38_2.ogg",
+                      "guns/38/38_3.ogg",
+                      "guns/38/38_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "38",
+        "volume":  45,
+        "files":  [
+                      "guns/38/38_1.ogg",
+                      "guns/38/38_2.ogg",
+                      "guns/38/38_3.ogg",
+                      "guns/38/38_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "38",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "380",
+        "volume":  85,
+        "files":  [
+                      "guns/38/38_1.ogg",
+                      "guns/38/38_2.ogg",
+                      "guns/38/38_3.ogg",
+                      "guns/38/38_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "380",
+        "volume":  45,
+        "files":  [
+                      "guns/38/38_1.ogg",
+                      "guns/38/38_2.ogg",
+                      "guns/38/38_3.ogg",
+                      "guns/38/38_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "380",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "38super",
+        "volume":  85,
+        "files":  [
+                      "guns/38/38_1.ogg",
+                      "guns/38/38_2.ogg",
+                      "guns/38/38_3.ogg",
+                      "guns/38/38_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "38super",
+        "volume":  45,
+        "files":  [
+                      "guns/38/38_1.ogg",
+                      "guns/38/38_2.ogg",
+                      "guns/38/38_3.ogg",
+                      "guns/38/38_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "38super",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "40",
+        "volume":  85,
+        "files":  [
+                      "guns/40/40_1.ogg",
+                      "guns/40/40_2.ogg",
+                      "guns/40/40_3.ogg",
+                      "guns/40/40_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "40",
+        "volume":  45,
+        "files":  [
+                      "guns/40/40_1.ogg",
+                      "guns/40/40_2.ogg",
+                      "guns/40/40_3.ogg",
+                      "guns/40/40_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "40",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "40x46mm",
+        "volume":  85,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "40x46mm",
+        "volume":  45,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "40x46mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "40x53mm",
+        "volume":  85,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "40x53mm",
+        "volume":  45,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "40x53mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "410shot",
+        "volume":  85,
+        "files":  [
+                      "guns/410shot/410_1.ogg",
+                      "guns/410shot/410_2.ogg",
+                      "guns/410shot/410_3.ogg",
+                      "guns/410shot/410_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "410shot",
+        "volume":  45,
+        "files":  [
+                      "guns/410shot/410_1.ogg",
+                      "guns/410shot/410_2.ogg",
+                      "guns/410shot/410_3.ogg",
+                      "guns/410shot/410_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "410shot",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "44",
+        "volume":  85,
+        "files":  [
+                      "guns/44/44_1.ogg",
+                      "guns/44/44_2.ogg",
+                      "guns/44/44_3.ogg",
+                      "guns/44/44_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "44",
+        "volume":  45,
+        "files":  [
+                      "guns/44/44_1.ogg",
+                      "guns/44/44_2.ogg",
+                      "guns/44/44_3.ogg",
+                      "guns/44/44_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "44",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "44paper",
+        "volume":  85,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "44paper",
+        "volume":  45,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "44paper",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "45",
+        "volume":  85,
+        "files":  [
+                      "guns/45/45_1.ogg",
+                      "guns/45/45_2.ogg",
+                      "guns/45/45_3.ogg",
+                      "guns/45/45_4.ogg",
+                      "guns/45/45_5.ogg",
+                      "guns/45/45_6.ogg",
+                      "guns/45/45_7.ogg",
+                      "guns/45/45_8.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "45",
+        "volume":  45,
+        "files":  [
+                      "guns/45/45_1.ogg",
+                      "guns/45/45_2.ogg",
+                      "guns/45/45_3.ogg",
+                      "guns/45/45_4.ogg",
+                      "guns/45/45_5.ogg",
+                      "guns/45/45_6.ogg",
+                      "guns/45/45_7.ogg",
+                      "guns/45/45_8.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "45",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "450",
+        "volume":  85,
+        "files":  "guns/454/454.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "450",
+        "volume":  45,
+        "files":  "guns/454/454.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "450",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "454",
+        "volume":  85,
+        "files":  "guns/454/454.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "454",
+        "volume":  45,
+        "files":  "guns/454/454.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "454",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "4570",
+        "volume":  85,
+        "files":  "guns/4570/4570.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "4570",
+        "volume":  45,
+        "files":  "guns/4570/4570.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "4570",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "458wm",
+        "volume":  85,
+        "files":  "guns/4570/4570.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "458wm",
+        "volume":  45,
+        "files":  "guns/4570/4570.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "458wm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "45colt",
+        "volume":  85,
+        "files":  [
+                      "guns/45/45_1.ogg",
+                      "guns/45/45_2.ogg",
+                      "guns/45/45_3.ogg",
+                      "guns/45/45_4.ogg",
+                      "guns/45/45_5.ogg",
+                      "guns/45/45_6.ogg",
+                      "guns/45/45_7.ogg",
+                      "guns/45/45_8.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "45colt",
+        "volume":  45,
+        "files":  [
+                      "guns/45/45_1.ogg",
+                      "guns/45/45_2.ogg",
+                      "guns/45/45_3.ogg",
+                      "guns/45/45_4.ogg",
+                      "guns/45/45_5.ogg",
+                      "guns/45/45_6.ogg",
+                      "guns/45/45_7.ogg",
+                      "guns/45/45_8.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "45colt",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "46",
+        "volume":  85,
+        "files":  [
+                      "guns/46/46_1.ogg",
+                      "guns/46/46_2.ogg",
+                      "guns/46/46_3.ogg",
+                      "guns/46/46_4.ogg",
+                      "guns/46/46_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "46",
+        "volume":  45,
+        "files":  [
+                      "guns/46/46_1.ogg",
+                      "guns/46/46_2.ogg",
+                      "guns/46/46_3.ogg",
+                      "guns/46/46_4.ogg",
+                      "guns/46/46_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "46",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "460",
+        "volume":  85,
+        "files":  "guns/454/454.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "460",
+        "volume":  45,
+        "files":  "guns/454/454.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "460",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "50",
+        "volume":  85,
+        "files":  [
+                      "guns/50/50_1.ogg",
+                      "guns/50/50_2.ogg",
+                      "guns/50/50_3.ogg",
+                      "guns/50/50_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "50",
+        "volume":  45,
+        "files":  [
+                      "guns/50/50_1.ogg",
+                      "guns/50/50_2.ogg",
+                      "guns/50/50_3.ogg",
+                      "guns/50/50_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "50",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "500",
+        "volume":  85,
+        "files":  [
+                      "guns/500/500.ogg",
+                      "guns/500/500_2.ogg",
+                      "guns/500/500_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "500",
+        "volume":  45,
+        "files":  [
+                      "guns/500/500.ogg",
+                      "guns/500/500_2.ogg",
+                      "guns/500/500_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "500",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "50ae",
+        "volume":  85,
+        "files":  [
+                      "guns/500/500.ogg",
+                      "guns/500/500_2.ogg",
+                      "guns/500/500_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "50ae",
+        "volume":  45,
+        "files":  [
+                      "guns/500/500.ogg",
+                      "guns/500/500_2.ogg",
+                      "guns/500/500_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "50ae",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "50beowulf",
+        "volume":  85,
+        "files":  [
+                      "guns/500/500.ogg",
+                      "guns/500/500_2.ogg",
+                      "guns/500/500_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "50beowulf",
+        "volume":  45,
+        "files":  [
+                      "guns/500/500.ogg",
+                      "guns/500/500_2.ogg",
+                      "guns/500/500_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "50beowulf",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "545x39",
+        "volume":  85,
+        "files":  [
+                      "guns/545x39/545x39_1.ogg",
+                      "guns/545x39/545x39_2.ogg",
+                      "guns/545x39/545x39_3.ogg",
+                      "guns/545x39/545x39_4.ogg",
+                      "guns/545x39/545x39_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "545x39",
+        "volume":  45,
+        "files":  [
+                      "guns/545x39/545x39_1.ogg",
+                      "guns/545x39/545x39_2.ogg",
+                      "guns/545x39/545x39_3.ogg",
+                      "guns/545x39/545x39_4.ogg",
+                      "guns/545x39/545x39_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "545x39",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "57",
+        "volume":  85,
+        "files":  [
+                      "guns/57/57_1.ogg",
+                      "guns/57/57_2.ogg",
+                      "guns/57/57_3.ogg",
+                      "guns/57/57_4.ogg",
+                      "guns/57/57_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "57",
+        "volume":  45,
+        "files":  [
+                      "guns/57/57_1.ogg",
+                      "guns/57/57_2.ogg",
+                      "guns/57/57_3.ogg",
+                      "guns/57/57_4.ogg",
+                      "guns/57/57_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "57",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "5x50",
+        "volume":  85,
+        "files":  [
+                      "guns/5x50/5x50_1.ogg",
+                      "guns/5x50/5x50_2.ogg",
+                      "guns/5x50/5x50_3.ogg",
+                      "guns/5x50/5x50_4.ogg",
+                      "guns/5x50/5x50_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "5x50",
+        "volume":  45,
+        "files":  [
+                      "guns/5x50/5x50_1.ogg",
+                      "guns/5x50/5x50_2.ogg",
+                      "guns/5x50/5x50_3.ogg",
+                      "guns/5x50/5x50_4.ogg",
+                      "guns/5x50/5x50_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "5x50",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "66mm",
+        "volume":  85,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "66mm",
+        "volume":  45,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "66mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "762",
+        "volume":  85,
+        "files":  [
+                      "guns/762/762_1.ogg",
+                      "guns/762/762_2.ogg",
+                      "guns/762/762_3.ogg",
+                      "guns/762/762_4.ogg",
+                      "guns/762/762_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "762",
+        "volume":  45,
+        "files":  [
+                      "guns/762/762_1.ogg",
+                      "guns/762/762_2.ogg",
+                      "guns/762/762_3.ogg",
+                      "guns/762/762_4.ogg",
+                      "guns/762/762_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "762",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "762R",
+        "volume":  85,
+        "files":  [
+                      "guns/762R/762R_1.ogg",
+                      "guns/762R/762R_2.ogg",
+                      "guns/762R/762R_3.ogg",
+                      "guns/762R/762R_4.ogg",
+                      "guns/762R/762R_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "762R",
+        "volume":  45,
+        "files":  [
+                      "guns/762R/762R_1.ogg",
+                      "guns/762R/762R_2.ogg",
+                      "guns/762R/762R_3.ogg",
+                      "guns/762R/762R_4.ogg",
+                      "guns/762R/762R_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "762R",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "762x25",
+        "volume":  85,
+        "files":  [
+                      "guns/762x25/762x25_1.ogg",
+                      "guns/762x25/762x25_2.ogg",
+                      "guns/762x25/762x25_3.ogg",
+                      "guns/762x25/762x25_4.ogg",
+                      "guns/762x25/762x25_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "762x25",
+        "volume":  45,
+        "files":  [
+                      "guns/762x25/762x25_1.ogg",
+                      "guns/762x25/762x25_2.ogg",
+                      "guns/762x25/762x25_3.ogg",
+                      "guns/762x25/762x25_4.ogg",
+                      "guns/762x25/762x25_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "762x25",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "77mm_arisaka",
+        "volume":  85,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "77mm_arisaka",
+        "volume":  45,
+        "files":  [
+                      "guns/308/308_1.ogg",
+                      "guns/308/308_10.ogg",
+                      "guns/308/308_2.ogg",
+                      "guns/308/308_3.ogg",
+                      "guns/308/308_4.ogg",
+                      "guns/308/308_5.ogg",
+                      "guns/308/308_6.ogg",
+                      "guns/308/308_7.ogg",
+                      "guns/308/308_8.ogg",
+                      "guns/308/308_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "77mm_arisaka",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "84x246mm",
+        "volume":  85,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "84x246mm",
+        "volume":  45,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "84x246mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "8x40mm",
+        "volume":  85,
+        "files":  [
+                      "guns/8x40/8x40_1.ogg",
+                      "guns/8x40/8x40_2.ogg",
+                      "guns/8x40/8x40_3.ogg",
+                      "guns/8x40/8x40_4.ogg",
+                      "guns/8x40/8x40_5.ogg",
+                      "guns/8x40/8x40_6.ogg",
+                      "guns/8x40/8x40_7.ogg",
+                      "guns/8x40/8x40_8.ogg",
+                      "guns/8x40/8x40_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "8x40mm",
+        "volume":  45,
+        "files":  [
+                      "guns/8x40/8x40_1.ogg",
+                      "guns/8x40/8x40_2.ogg",
+                      "guns/8x40/8x40_3.ogg",
+                      "guns/8x40/8x40_4.ogg",
+                      "guns/8x40/8x40_5.ogg",
+                      "guns/8x40/8x40_6.ogg",
+                      "guns/8x40/8x40_7.ogg",
+                      "guns/8x40/8x40_8.ogg",
+                      "guns/8x40/8x40_9.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "8x40mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "9mm",
+        "volume":  85,
+        "files":  [
+                      "guns/9mm/9mm_1.ogg",
+                      "guns/9mm/9mm_2.ogg",
+                      "guns/9mm/9mm_3.ogg",
+                      "guns/9mm/9mm_4.ogg",
+                      "guns/9mm/9mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "9mm",
+        "volume":  45,
+        "files":  [
+                      "guns/9mm/9mm_1.ogg",
+                      "guns/9mm/9mm_2.ogg",
+                      "guns/9mm/9mm_3.ogg",
+                      "guns/9mm/9mm_4.ogg",
+                      "guns/9mm/9mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "9mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "9x18",
+        "volume":  85,
+        "files":  [
+                      "guns/9mm/9mm_1.ogg",
+                      "guns/9mm/9mm_2.ogg",
+                      "guns/9mm/9mm_3.ogg",
+                      "guns/9mm/9mm_4.ogg",
+                      "guns/9mm/9mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "9x18",
+        "volume":  45,
+        "files":  [
+                      "guns/9mm/9mm_1.ogg",
+                      "guns/9mm/9mm_2.ogg",
+                      "guns/9mm/9mm_3.ogg",
+                      "guns/9mm/9mm_4.ogg",
+                      "guns/9mm/9mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "9x18",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "airgun_pellet",
+        "volume":  85,
+        "files":  [
+                      "guns/22/22_1.ogg",
+                      "guns/22/22_2.ogg",
+                      "guns/22/22_3.ogg",
+                      "guns/22/22_4.ogg",
+                      "guns/22/22_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "airgun_pellet",
+        "volume":  45,
+        "files":  [
+                      "guns/22/22_1.ogg",
+                      "guns/22/22_2.ogg",
+                      "guns/22/22_3.ogg",
+                      "guns/22/22_4.ogg",
+                      "guns/22/22_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "airgun_pellet",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "arrow",
+        "volume":  85,
+        "files":  [
+                      "guns/archery/archery_1.ogg",
+                      "guns/archery/archery_2.ogg",
+                      "guns/archery/archery_3.ogg",
+                      "guns/archery/archery_4.ogg",
+                      "guns/archery/archery_5.ogg",
+                      "guns/archery/takearrow_1.ogg",
+                      "guns/archery/takearrow_2.ogg",
+                      "guns/archery/takearrow_3.ogg",
+                      "guns/archery/takearrow_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "arrow",
+        "volume":  45,
+        "files":  [
+                      "guns/archery/archery_1.ogg",
+                      "guns/archery/archery_2.ogg",
+                      "guns/archery/archery_3.ogg",
+                      "guns/archery/archery_4.ogg",
+                      "guns/archery/archery_5.ogg",
+                      "guns/archery/takearrow_1.ogg",
+                      "guns/archery/takearrow_2.ogg",
+                      "guns/archery/takearrow_3.ogg",
+                      "guns/archery/takearrow_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "atgm",
+        "volume":  85,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "atgm",
+        "volume":  45,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "atgm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "atlatl",
+        "volume":  85,
+        "files":  [
+                      "guns/archery/archery_1.ogg",
+                      "guns/archery/archery_2.ogg",
+                      "guns/archery/archery_3.ogg",
+                      "guns/archery/archery_4.ogg",
+                      "guns/archery/archery_5.ogg",
+                      "guns/archery/takearrow_1.ogg",
+                      "guns/archery/takearrow_2.ogg",
+                      "guns/archery/takearrow_3.ogg",
+                      "guns/archery/takearrow_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "atlatl",
+        "volume":  45,
+        "files":  [
+                      "guns/archery/archery_1.ogg",
+                      "guns/archery/archery_2.ogg",
+                      "guns/archery/archery_3.ogg",
+                      "guns/archery/archery_4.ogg",
+                      "guns/archery/archery_5.ogg",
+                      "guns/archery/takearrow_1.ogg",
+                      "guns/archery/takearrow_2.ogg",
+                      "guns/archery/takearrow_3.ogg",
+                      "guns/archery/takearrow_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "battery",
+        "volume":  85,
+        "files":  [
+                      "guns/eweapons/bio_blaster_gun_1.ogg",
+                      "guns/eweapons/bio_blaster_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_1.ogg",
+                      "guns/eweapons/bio_laser_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_3.ogg",
+                      "guns/eweapons/bio_lightning_1.ogg",
+                      "guns/eweapons/bio_lightning_2.ogg",
+                      "guns/eweapons/emp_gun_1.ogg",
+                      "guns/eweapons/emp_gun_2.ogg",
+                      "guns/eweapons/ftk93.ogg",
+                      "guns/eweapons/gatling_mech_laser_1.ogg",
+                      "guns/eweapons/gatling_mech_laser_2.ogg",
+                      "guns/eweapons/gatling_mech_laser_3.ogg",
+                      "guns/eweapons/gatling_mech_laser_4.ogg",
+                      "guns/eweapons/gatling_mech_laser_5.ogg",
+                      "guns/eweapons/heavy_rail_rifle_1.ogg",
+                      "guns/eweapons/heavy_rail_rifle_2.ogg",
+                      "guns/eweapons/heavy_rail_rifle_3.ogg",
+                      "guns/eweapons/laser_cannon.ogg",
+                      "guns/eweapons/laser_rifle_1.ogg",
+                      "guns/eweapons/laser_rifle_2.ogg",
+                      "guns/eweapons/laser_rifle_3.ogg",
+                      "guns/eweapons/plasma_gun.ogg",
+                      "guns/eweapons/plasma_rifle.ogg",
+                      "guns/eweapons/rebar_rifle_1.ogg",
+                      "guns/eweapons/rebar_rifle_2.ogg",
+                      "guns/eweapons/rebar_rifle_3.ogg",
+                      "guns/eweapons/recon_mech_laser_1.ogg",
+                      "guns/eweapons/recon_mech_laser_2.ogg",
+                      "guns/eweapons/recon_mech_laser_3.ogg",
+                      "guns/eweapons/v29_1.ogg",
+                      "guns/eweapons/v29_2.ogg",
+                      "guns/eweapons/v29_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "battery",
+        "volume":  45,
+        "files":  [
+                      "guns/eweapons/bio_blaster_gun_1.ogg",
+                      "guns/eweapons/bio_blaster_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_1.ogg",
+                      "guns/eweapons/bio_laser_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_3.ogg",
+                      "guns/eweapons/bio_lightning_1.ogg",
+                      "guns/eweapons/bio_lightning_2.ogg",
+                      "guns/eweapons/emp_gun_1.ogg",
+                      "guns/eweapons/emp_gun_2.ogg",
+                      "guns/eweapons/ftk93.ogg",
+                      "guns/eweapons/gatling_mech_laser_1.ogg",
+                      "guns/eweapons/gatling_mech_laser_2.ogg",
+                      "guns/eweapons/gatling_mech_laser_3.ogg",
+                      "guns/eweapons/gatling_mech_laser_4.ogg",
+                      "guns/eweapons/gatling_mech_laser_5.ogg",
+                      "guns/eweapons/heavy_rail_rifle_1.ogg",
+                      "guns/eweapons/heavy_rail_rifle_2.ogg",
+                      "guns/eweapons/heavy_rail_rifle_3.ogg",
+                      "guns/eweapons/laser_cannon.ogg",
+                      "guns/eweapons/laser_rifle_1.ogg",
+                      "guns/eweapons/laser_rifle_2.ogg",
+                      "guns/eweapons/laser_rifle_3.ogg",
+                      "guns/eweapons/plasma_gun.ogg",
+                      "guns/eweapons/plasma_rifle.ogg",
+                      "guns/eweapons/rebar_rifle_1.ogg",
+                      "guns/eweapons/rebar_rifle_2.ogg",
+                      "guns/eweapons/rebar_rifle_3.ogg",
+                      "guns/eweapons/recon_mech_laser_1.ogg",
+                      "guns/eweapons/recon_mech_laser_2.ogg",
+                      "guns/eweapons/recon_mech_laser_3.ogg",
+                      "guns/eweapons/v29_1.ogg",
+                      "guns/eweapons/v29_2.ogg",
+                      "guns/eweapons/v29_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "BB",
+        "volume":  85,
+        "files":  [
+                      "guns/22/22_1.ogg",
+                      "guns/22/22_2.ogg",
+                      "guns/22/22_3.ogg",
+                      "guns/22/22_4.ogg",
+                      "guns/22/22_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "BB",
+        "volume":  45,
+        "files":  [
+                      "guns/22/22_1.ogg",
+                      "guns/22/22_2.ogg",
+                      "guns/22/22_3.ogg",
+                      "guns/22/22_4.ogg",
+                      "guns/22/22_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "BB",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "blunderbuss",
+        "volume":  85,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "blunderbuss",
+        "volume":  45,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "blunderbuss",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "bolt",
+        "volume":  85,
+        "files":  [
+                      "guns/crossbows/crossbows_1.ogg",
+                      "guns/crossbows/crossbows_2.ogg",
+                      "guns/crossbows/crossbows_3.ogg",
+                      "guns/crossbows/crossbows_4.ogg",
+                      "guns/crossbows/reload_1.ogg",
+                      "guns/crossbows/reload_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "bolt",
+        "volume":  45,
+        "files":  [
+                      "guns/crossbows/crossbows_1.ogg",
+                      "guns/crossbows/crossbows_2.ogg",
+                      "guns/crossbows/crossbows_3.ogg",
+                      "guns/crossbows/crossbows_4.ogg",
+                      "guns/crossbows/reload_1.ogg",
+                      "guns/crossbows/reload_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "bolt_ballista",
+        "volume":  85,
+        "files":  [
+                      "guns/crossbows/crossbows_1.ogg",
+                      "guns/crossbows/crossbows_2.ogg",
+                      "guns/crossbows/crossbows_3.ogg",
+                      "guns/crossbows/crossbows_4.ogg",
+                      "guns/crossbows/reload_1.ogg",
+                      "guns/crossbows/reload_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "bolt_ballista",
+        "volume":  45,
+        "files":  [
+                      "guns/crossbows/crossbows_1.ogg",
+                      "guns/crossbows/crossbows_2.ogg",
+                      "guns/crossbows/crossbows_3.ogg",
+                      "guns/crossbows/crossbows_4.ogg",
+                      "guns/crossbows/reload_1.ogg",
+                      "guns/crossbows/reload_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "cannon",
+        "volume":  85,
+        "files":  [
+                      "guns/50/50_1.ogg",
+                      "guns/50/50_2.ogg",
+                      "guns/50/50_3.ogg",
+                      "guns/50/50_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "cannon",
+        "volume":  45,
+        "files":  [
+                      "guns/50/50_1.ogg",
+                      "guns/50/50_2.ogg",
+                      "guns/50/50_3.ogg",
+                      "guns/50/50_4.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "cannon",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "flammable",
+        "volume":  85,
+        "files":  [
+                      "guns/flammable/flammable_1.ogg",
+                      "guns/flammable/flammable_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "flammable",
+        "volume":  45,
+        "files":  [
+                      "guns/flammable/flammable_1.ogg",
+                      "guns/flammable/flammable_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "flare_nitrate",
+        "volume":  85,
+        "files":  "guns/flare/flare.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "flare_nitrate",
+        "volume":  45,
+        "files":  "guns/flare/flare.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "flintlock",
+        "volume":  85,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "flintlock",
+        "volume":  45,
+        "files":  [
+                      "guns/flintlock/flintlock_1.ogg",
+                      "guns/flintlock/flintlock_2.ogg",
+                      "guns/flintlock/flintlock_3.ogg",
+                      "guns/flintlock/flintlock_4.ogg",
+                      "guns/flintlock/flintlock_5.ogg",
+                      "guns/flintlock/pistol_1.ogg",
+                      "guns/flintlock/pistol_2.ogg",
+                      "guns/flintlock/pistol_3.ogg",
+                      "guns/flintlock/pistol_4.ogg",
+                      "guns/flintlock/pistol_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "flintlock",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "m235",
+        "volume":  85,
+        "files":  [
+                      "guns/flammable/flammable_1.ogg",
+                      "guns/flammable/flammable_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "m235",
+        "volume":  45,
+        "files":  [
+                      "guns/flammable/flammable_1.ogg",
+                      "guns/flammable/flammable_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "mortar_60mm",
+        "volume":  85,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "mortar_60mm",
+        "volume":  45,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "mortar_60mm",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "nail",
+        "volume":  85,
+        "files":  [
+                      "guns/nail/coilgun.ogg",
+                      "guns/nail/nailgun_1.ogg",
+                      "guns/nail/nailgun_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "nail",
+        "volume":  45,
+        "files":  [
+                      "guns/nail/coilgun.ogg",
+                      "guns/nail/nailgun_1.ogg",
+                      "guns/nail/nailgun_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "paintball",
+        "volume":  85,
+        "files":  [
+                      "guns/nail/coilgun.ogg",
+                      "guns/nail/nailgun_1.ogg",
+                      "guns/nail/nailgun_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "paintball",
+        "volume":  45,
+        "files":  [
+                      "guns/nail/coilgun.ogg",
+                      "guns/nail/nailgun_1.ogg",
+                      "guns/nail/nailgun_2.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "plasma",
+        "volume":  85,
+        "files":  [
+                      "guns/eweapons/bio_blaster_gun_1.ogg",
+                      "guns/eweapons/bio_blaster_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_1.ogg",
+                      "guns/eweapons/bio_laser_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_3.ogg",
+                      "guns/eweapons/bio_lightning_1.ogg",
+                      "guns/eweapons/bio_lightning_2.ogg",
+                      "guns/eweapons/emp_gun_1.ogg",
+                      "guns/eweapons/emp_gun_2.ogg",
+                      "guns/eweapons/ftk93.ogg",
+                      "guns/eweapons/gatling_mech_laser_1.ogg",
+                      "guns/eweapons/gatling_mech_laser_2.ogg",
+                      "guns/eweapons/gatling_mech_laser_3.ogg",
+                      "guns/eweapons/gatling_mech_laser_4.ogg",
+                      "guns/eweapons/gatling_mech_laser_5.ogg",
+                      "guns/eweapons/heavy_rail_rifle_1.ogg",
+                      "guns/eweapons/heavy_rail_rifle_2.ogg",
+                      "guns/eweapons/heavy_rail_rifle_3.ogg",
+                      "guns/eweapons/laser_cannon.ogg",
+                      "guns/eweapons/laser_rifle_1.ogg",
+                      "guns/eweapons/laser_rifle_2.ogg",
+                      "guns/eweapons/laser_rifle_3.ogg",
+                      "guns/eweapons/plasma_gun.ogg",
+                      "guns/eweapons/plasma_rifle.ogg",
+                      "guns/eweapons/rebar_rifle_1.ogg",
+                      "guns/eweapons/rebar_rifle_2.ogg",
+                      "guns/eweapons/rebar_rifle_3.ogg",
+                      "guns/eweapons/recon_mech_laser_1.ogg",
+                      "guns/eweapons/recon_mech_laser_2.ogg",
+                      "guns/eweapons/recon_mech_laser_3.ogg",
+                      "guns/eweapons/v29_1.ogg",
+                      "guns/eweapons/v29_2.ogg",
+                      "guns/eweapons/v29_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "plasma",
+        "volume":  45,
+        "files":  [
+                      "guns/eweapons/bio_blaster_gun_1.ogg",
+                      "guns/eweapons/bio_blaster_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_1.ogg",
+                      "guns/eweapons/bio_laser_gun_2.ogg",
+                      "guns/eweapons/bio_laser_gun_3.ogg",
+                      "guns/eweapons/bio_lightning_1.ogg",
+                      "guns/eweapons/bio_lightning_2.ogg",
+                      "guns/eweapons/emp_gun_1.ogg",
+                      "guns/eweapons/emp_gun_2.ogg",
+                      "guns/eweapons/ftk93.ogg",
+                      "guns/eweapons/gatling_mech_laser_1.ogg",
+                      "guns/eweapons/gatling_mech_laser_2.ogg",
+                      "guns/eweapons/gatling_mech_laser_3.ogg",
+                      "guns/eweapons/gatling_mech_laser_4.ogg",
+                      "guns/eweapons/gatling_mech_laser_5.ogg",
+                      "guns/eweapons/heavy_rail_rifle_1.ogg",
+                      "guns/eweapons/heavy_rail_rifle_2.ogg",
+                      "guns/eweapons/heavy_rail_rifle_3.ogg",
+                      "guns/eweapons/laser_cannon.ogg",
+                      "guns/eweapons/laser_rifle_1.ogg",
+                      "guns/eweapons/laser_rifle_2.ogg",
+                      "guns/eweapons/laser_rifle_3.ogg",
+                      "guns/eweapons/plasma_gun.ogg",
+                      "guns/eweapons/plasma_rifle.ogg",
+                      "guns/eweapons/rebar_rifle_1.ogg",
+                      "guns/eweapons/rebar_rifle_2.ogg",
+                      "guns/eweapons/rebar_rifle_3.ogg",
+                      "guns/eweapons/recon_mech_laser_1.ogg",
+                      "guns/eweapons/recon_mech_laser_2.ogg",
+                      "guns/eweapons/recon_mech_laser_3.ogg",
+                      "guns/eweapons/v29_1.ogg",
+                      "guns/eweapons/v29_2.ogg",
+                      "guns/eweapons/v29_3.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "RPG-7",
+        "volume":  85,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "RPG-7",
+        "volume":  45,
+        "files":  [
+                      "guns/40mm/40mm_1.ogg",
+                      "guns/40mm/40mm_2.ogg",
+                      "guns/40mm/40mm_3.ogg",
+                      "guns/40mm/40mm_4.ogg",
+                      "guns/40mm/40mm_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "RPG-7",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "shot",
+        "volume":  85,
+        "files":  [
+                      "guns/00shot/00shot1.ogg",
+                      "guns/00shot/00shot2.ogg",
+                      "guns/00shot/00shot3.ogg",
+                      "guns/00shot/00shot4.ogg",
+                      "guns/00shot/00shot5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "shot",
+        "volume":  45,
+        "files":  [
+                      "guns/00shot/00shot1.ogg",
+                      "guns/00shot/00shot2.ogg",
+                      "guns/00shot/00shot3.ogg",
+                      "guns/00shot/00shot4.ogg",
+                      "guns/00shot/00shot5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "shot",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "shotpaper",
+        "volume":  85,
+        "files":  [
+                      "guns/00shot/00shot1.ogg",
+                      "guns/00shot/00shot2.ogg",
+                      "guns/00shot/00shot3.ogg",
+                      "guns/00shot/00shot4.ogg",
+                      "guns/00shot/00shot5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "shotpaper",
+        "volume":  45,
+        "files":  [
+                      "guns/00shot/00shot1.ogg",
+                      "guns/00shot/00shot2.ogg",
+                      "guns/00shot/00shot3.ogg",
+                      "guns/00shot/00shot4.ogg",
+                      "guns/00shot/00shot5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_suppressed",
+        "variant":  "shotpaper",
+        "volume":  70,
+        "files":  [
+                      "guns/gunfire-distance/weapon_fire_suppressed_1.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_2.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_3.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_4.ogg",
+                      "guns/gunfire-distance/weapon_fire_suppressed_5.ogg"
+                  ]
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo",
+        "variant":  "signal_flare",
+        "volume":  85,
+        "files":  "guns/flare/flare.ogg"
+    },
+    {
+        "type":  "sound_effect",
+        "id":  "fire_ammo_distant",
+        "variant":  "signal_flare",
+        "volume":  45,
+        "files":  "guns/flare/flare.ogg"
+    }
+]

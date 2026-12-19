@@ -43,6 +43,7 @@
 #include "line.h"
 #include "make_static.h"
 #include "map.h"
+#include "proc_anim.h"
 #include "map_iterator.h"
 #include "mapdata.h"
 #include "math_defines.h"
@@ -685,6 +686,9 @@ void _make_explosion( map *m, const Creature *source, const tripoint_bub_ms &p,
         } else if( noise > 0 ) {
             sounds::sound( bubble_pos, 3, sounds::sound_t::combat, _( "a loud pop!" ), false, "explosion",
                            "small" );
+        }
+        if( ex.power > 0.0f ) {
+            proc_anim::trigger_camera_shake( std::clamp( ex.power * 0.012f, 0.12f, 0.50f ), 280 );
         }
     }
 

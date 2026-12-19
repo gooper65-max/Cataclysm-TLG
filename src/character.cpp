@@ -19,6 +19,7 @@
 #include "action.h"
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
+#include "alife_nemesis.h"
 #include "anatomy.h"
 #include "avatar.h"
 #include "avatar_action.h"
@@ -5226,6 +5227,11 @@ bool Character::is_mute() const
 void Character::on_damage_of_type( const effect_source &source, int adjusted_damage,
                                    const damage_type_id &dt, const bodypart_id &bp )
 {
+    if( is_npc() ) {
+        alife_nemesis::record_npc_damage( *as_npc(), source.resolve_creature(), dt, adjusted_damage );
+    } else if( is_avatar() ) {
+        alife_nemesis::record_player_wounded_by( source.resolve_creature(), dt, adjusted_damage );
+    }
     // Handle bp onhit effects
     bodypart *body_part = get_part( bp );
     const bool is_minor = bp->main_part != bp->id;
@@ -5340,6 +5346,9 @@ void Character::reset_bonuses()
     int_bonus = 0;
 
     Creature::reset_bonuses();
+    if( is_npc() ) {
+        alife_nemesis::apply_npc_bonuses( *as_npc() );
+    }
 }
 
 int Character::get_max_healthy() const
@@ -8378,6 +8387,7 @@ void Character::passive_absorb_hit( const bodypart_id &bp, damage_unit &du ) con
     }
     du.amount -= bionic_armor_bonus( bp, du.type ); //Check for passive armor bionics
     du.amount -= mabuff_armor_bonus( du.type );
+    du.amount -= get_armor_res_bonus( du.type );
     du.amount = std::max( 0.0f, du.amount );
 }
 

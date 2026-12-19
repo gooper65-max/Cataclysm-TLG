@@ -579,6 +579,7 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
 #endif
 
     has_animated_tiles_ = false;
+    proc_anim::tick();
 
     {
         // Set clipping to prevent drawing over stuff we shouldn't.
@@ -599,7 +600,7 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
 
     o = is_isometric() ? center.xy().raw() : center.xy().raw() - point( POSX, POSY );
 
-    op = dest;
+    op = dest + proc_anim::get_camera_shake_px( tile_width );
     screentile_width = s.x;
     screentile_height = s.y;
 
@@ -1440,6 +1441,36 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
         cur_zlevel += 1;
     }
     m_zlev_tint_bound = false;
+
+    // Render active procedural death ghosts (tipping over + fading out)
+    if( proc_anim::is_enabled() ) {
+        const std::vector<proc_anim::death_ghost_draw> ghosts = proc_anim::get_active_death_ghosts();
+        for( const proc_anim::death_ghost_draw &ghost : ghosts ) {
+            if( !here.inbounds( ghost.pos_abs ) ) {
+                continue;
+            }
+            const tripoint_bub_ms gpos = here.get_bub( ghost.pos_abs );
+            if( gpos.z() != center.z() ) {
+                continue;
+            }
+            restore_on_out_of_scope<std::optional<proc_anim::sprite_transform>> restore_anim( m_cur_anim );
+            m_cur_anim = ghost.transform;
+            int ghost_h3d = 0;
+            draw_options opts{};
+            opts.category = TILE_CATEGORY::MONSTER;
+            opts.subcategory = ghost.subcategory;
+            draw_from_id_string(
+                ghost.sprite_id,
+                gpos,
+                corner,
+                ghost.facing_rot,
+                lit_level::LIT,
+                false,
+                ghost_h3d,
+                opts
+            );
+        }
+    }
     // The prompt redraws the UI, so it must run outside every render target scope
     if( invalid_silhouette_sprite ) {
         debugmsg( "tileset %s has no silhouette for sprite %d", tileset_ptr->get_tileset_id(),
@@ -3274,6 +3305,22 @@ bool cata_tiles::draw_sprite_at(
     destination.h = static_cast<int>( height * tile_height * tile.pixelscale /
                                       tileset_height * effective_scale_y );
 
+    if( m_cur_anim.has_value() ) {
+        destination.x += static_cast<int>( std::lround( m_cur_anim->offset_x * tile_width ) );
+        destination.y += static_cast<int>( std::lround( m_cur_anim->offset_y * tile_height ) );
+        if( m_cur_anim->scale_x != 1.0f || m_cur_anim->scale_y != 1.0f ) {
+            const int orig_w = destination.w;
+            const int orig_h = destination.h;
+            const int new_w = std::max( 1, static_cast<int>( std::lround( orig_w * m_cur_anim->scale_x ) ) );
+            const int new_h = std::max( 1, static_cast<int>( std::lround( orig_h * m_cur_anim->scale_y ) ) );
+            // Anchor squash-and-stretch to bottom-center so feet stay planted
+            destination.x += ( orig_w - new_w ) / 2;
+            destination.y += ( orig_h - new_h );
+            destination.w = new_w;
+            destination.h = new_h;
+        }
+    }
+
     CataFlipMode flip = SDL_FLIP_NONE;
 
     if( mirror == 1 ) {
@@ -3340,6 +3387,10 @@ bool cata_tiles::draw_sprite_at(
         }
     }
 
+    if( m_cur_anim.has_value() && m_cur_anim->angle_deg != 0.0 ) {
+        render_angle += m_cur_anim->angle_deg;
+    }
+
     // Record this sprite for silhouette mask replay. Must happen before the
     // actual render because the render path may modify destination (d3d offset
     // workaround). Only active for ortho tiles that need tinting.
@@ -3363,7 +3414,22 @@ bool cata_tiles::draw_sprite_at(
         SetTextureAlphaMod( sprite_tex->get_texture_ptr(), mod.a );
     }
 
-    if( lit_sprite ) {
+    const bool proc_custom_render = m_cur_anim.has_value() &&
+                                    ( m_cur_anim->angle_deg != 0.0 ||
+                                      m_cur_anim->flash_strength > 0.01f ||
+                                      m_cur_anim->alpha < 0.999f );
+    if( proc_custom_render ) {
+        const float f = std::clamp( m_cur_anim->flash_strength, 0.0f, 1.0f );
+        const uint8_t cr = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_r * f ) );
+        const uint8_t cg = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_g * f ) );
+        const uint8_t cb = static_cast<uint8_t>( std::lround( 255.0f * ( 1.0f - f ) + m_cur_anim->flash_b * f ) );
+        const uint8_t ca = static_cast<uint8_t>( std::lround( std::clamp( m_cur_anim->alpha, 0.0f, 1.0f ) * 255.0f ) );
+        SetTextureColorMod( sprite_tex->get_texture_ptr(), cr, cg, cb );
+        SetTextureAlphaMod( sprite_tex->get_texture_ptr(), ca );
+        ret = sprite_tex->render_copy_ex( renderer, &destination, render_angle, nullptr, render_flip );
+        SetTextureColorMod( sprite_tex->get_texture_ptr(), 255, 255, 255 );
+        SetTextureAlphaMod( sprite_tex->get_texture_ptr(), 255 );
+    } else if( lit_sprite ) {
         bool standing = false;
         if( !lit_per_tile ) {
             const std::optional<smooth_lighting::light_anchor> anchor =
@@ -4713,6 +4779,14 @@ bool cata_tiles::draw_critter_at( const tripoint_bub_ms &p, lit_level ll, int &h
         sees_player = false;
         is_player = false;
         attitude = Creature::Attitude::ANY;
+        proc_anim::observe_creature_pos( pcritter, critter.pos_abs() );
+        restore_on_out_of_scope<std::optional<proc_anim::sprite_transform>> restore_anim( m_cur_anim );
+        {
+            const proc_anim::sprite_transform anim = proc_anim::get_creature_transform( pcritter );
+            if( !anim.is_identity() ) {
+                m_cur_anim = anim;
+            }
+        }
         const monster *m = dynamic_cast<const monster *>( &critter );
         if( m != nullptr ) {
             const TILE_CATEGORY ent_category = TILE_CATEGORY::MONSTER;

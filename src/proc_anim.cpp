@@ -1,0 +1,548 @@
+#include "proc_anim.h"
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <unordered_map>
+
+#include "game.h"
+#include "options.h"
+#include "output.h"
+#include "ui_manager.h"
+
+#if defined(TILES)
+#include "sdl_wrappers.h"
+#endif
+
+extern bool test_mode;
+
+namespace proc_anim
+{
+
+namespace
+{
+
+using clock_t = std::chrono::steady_clock;
+using time_pt = clock_t::time_point;
+
+constexpr float PI_F = 3.14159265358979323846f;
+
+struct walk_tween {
+    bool active = false;
+    time_pt start;
+    float duration_ms = 140.0f;
+    float from_dx = 0.0f; // starting offset in tiles relative to new pos
+    float from_dy = 0.0f;
+    float tilt_sign = 1.0f;
+};
+
+struct lunge_tween {
+    bool active = false;
+    time_pt start;
+    float duration_ms = 155.0f;
+    float dir_x = 0.0f; // normalized direction toward target
+    float dir_y = 0.0f;
+};
+
+struct hit_tween {
+    bool active = false;
+    time_pt start;
+    float duration_ms = 185.0f;
+    bool is_crit = false;
+};
+
+struct recoil_tween {
+    bool active = false;
+    time_pt start;
+    float duration_ms = 130.0f;
+    float dir_x = 0.0f; // normalized kickback direction (away from target)
+    float dir_y = 0.0f;
+};
+
+struct entity_state {
+    bool has_last_pos = false;
+    tripoint_abs_ms last_pos;
+    int step_parity = 0;
+    time_pt last_seen;
+    walk_tween walk;
+    lunge_tween lunge;
+    hit_tween hit;
+    recoil_tween recoil;
+};
+
+struct death_ghost_entry {
+    tripoint_abs_ms pos_abs;
+    std::string sprite_id;
+    std::string subcategory;
+    int facing_rot = 0;
+    float tip_sign = 1.0f;
+    time_pt start;
+    float duration_ms = 280.0f;
+};
+
+struct camera_shake_state {
+    bool active = false;
+    time_pt start;
+    float duration_ms = 220.0f;
+    float intensity_tiles = 0.0f;
+    float phase_x = 0.0f;
+    float phase_y = 1.7f;
+};
+
+std::unordered_map<const Creature *, entity_state> &entities()
+{
+    static std::unordered_map<const Creature *, entity_state> map;
+    return map;
+}
+
+std::vector<death_ghost_entry> &death_ghosts()
+{
+    static std::vector<death_ghost_entry> ghosts;
+    return ghosts;
+}
+
+camera_shake_state &cam_shake()
+{
+    static camera_shake_state shake;
+    return shake;
+}
+
+float elapsed_ms( const time_pt &start, const time_pt &now )
+{
+    return std::chrono::duration<float, std::milli>( now - start ).count();
+}
+
+float scaled_duration( const float base_ms )
+{
+    const float mult = std::clamp( speed_multiplier(), 0.25f, 4.0f );
+    return std::max( 25.0f, base_ms / mult );
+}
+
+} // namespace
+
+bool is_enabled()
+{
+    if( test_mode ) {
+        return false;
+    }
+    return get_option<bool>( "PROCEDURAL_ANIMATIONS" );
+}
+
+bool is_screen_shake_enabled()
+{
+    if( !is_enabled() ) {
+        return false;
+    }
+    return get_option<bool>( "CAMERA_SCREEN_SHAKE" );
+}
+
+float speed_multiplier()
+{
+    const int pct = get_option<int>( "PROCEDURAL_ANIMATION_SPEED" );
+    return std::clamp( static_cast<float>( pct ) / 100.0f, 0.5f, 2.0f );
+}
+
+void tick()
+{
+    const time_pt now = clock_t::now();
+
+    auto &ents = entities();
+    for( auto it = ents.begin(); it != ents.end(); ) {
+        entity_state &st = it->second;
+        if( st.walk.active && elapsed_ms( st.walk.start, now ) >= st.walk.duration_ms ) {
+            st.walk.active = false;
+        }
+        if( st.lunge.active && elapsed_ms( st.lunge.start, now ) >= st.lunge.duration_ms ) {
+            st.lunge.active = false;
+        }
+        if( st.hit.active && elapsed_ms( st.hit.start, now ) >= st.hit.duration_ms ) {
+            st.hit.active = false;
+        }
+        if( st.recoil.active && elapsed_ms( st.recoil.start, now ) >= st.recoil.duration_ms ) {
+            st.recoil.active = false;
+        }
+        // Evict stale offscreen entities after 5 seconds with no active tweens
+        const bool any_active = st.walk.active || st.lunge.active || st.hit.active || st.recoil.active;
+        if( !any_active && elapsed_ms( st.last_seen, now ) > 5000.0f ) {
+            it = ents.erase( it );
+        } else {
+            ++it;
+        }
+    }
+
+    auto &ghosts = death_ghosts();
+    ghosts.erase(
+        std::remove_if( ghosts.begin(), ghosts.end(), [&now]( const death_ghost_entry & g ) {
+            return elapsed_ms( g.start, now ) >= g.duration_ms;
+        } ),
+        ghosts.end()
+    );
+
+    camera_shake_state &sh = cam_shake();
+    if( sh.active && elapsed_ms( sh.start, now ) >= sh.duration_ms ) {
+        sh.active = false;
+    }
+}
+
+bool has_active()
+{
+    if( !is_enabled() ) {
+        return false;
+    }
+    tick();
+    if( cam_shake().active && is_screen_shake_enabled() ) {
+        return true;
+    }
+    if( !death_ghosts().empty() ) {
+        return true;
+    }
+    for( const auto &kv : entities() ) {
+        const entity_state &st = kv.second;
+        if( st.walk.active || st.lunge.active || st.hit.active || st.recoil.active ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void observe_creature_pos( const Creature *c, const tripoint_abs_ms &pos_abs )
+{
+    if( c == nullptr || !is_enabled() ) {
+        return;
+    }
+    const time_pt now = clock_t::now();
+    entity_state &st = entities()[c];
+    st.last_seen = now;
+
+    if( !st.has_last_pos ) {
+        st.last_pos = pos_abs;
+        st.has_last_pos = true;
+        return;
+    }
+
+    if( st.last_pos == pos_abs ) {
+        return;
+    }
+
+    const point delta = ( pos_abs - st.last_pos ).xy().raw();
+    const int dz = pos_abs.z() - st.last_pos.z();
+    const int dist = std::max( std::abs( delta.x ), std::abs( delta.y ) );
+
+    // Smoothly animate 1-2 tile steps on the same z-level; snap on teleports/stairs
+    if( dz == 0 && dist >= 1 && dist <= 2 ) {
+        // Carry over any remaining in-flight offset so rapid walking blends smoothly
+        float carry_x = 0.0f;
+        float carry_y = 0.0f;
+        if( st.walk.active ) {
+            const float t = std::clamp( elapsed_ms( st.walk.start, now ) / st.walk.duration_ms, 0.0f, 1.0f );
+            const float rem = ( 1.0f - t ) * ( 1.0f - t );
+            carry_x = st.walk.from_dx * rem;
+            carry_y = st.walk.from_dy * rem;
+        }
+
+        st.step_parity = 1 - st.step_parity;
+        st.walk.active = true;
+        st.walk.start = now;
+        st.walk.duration_ms = scaled_duration( 140.0f );
+        st.walk.from_dx = std::clamp( static_cast<float>( -delta.x ) + carry_x, -2.0f, 2.0f );
+        st.walk.from_dy = std::clamp( static_cast<float>( -delta.y ) + carry_y, -2.0f, 2.0f );
+        st.walk.tilt_sign = ( st.step_parity == 0 ) ? 1.0f : -1.0f;
+    } else {
+        st.walk.active = false;
+    }
+
+    st.last_pos = pos_abs;
+}
+
+void trigger_melee_lunge( const Creature *attacker, const tripoint_abs_ms &attacker_pos,
+                          const tripoint_abs_ms &target_pos, const bool is_visible_combat )
+{
+    if( attacker == nullptr || !is_enabled() ) {
+        return;
+    }
+    const time_pt now = clock_t::now();
+    entity_state &st = entities()[attacker];
+    st.last_seen = now;
+    st.last_pos = attacker_pos;
+    st.has_last_pos = true;
+
+    const point d = ( target_pos - attacker_pos ).xy().raw();
+    const float len = std::hypot( static_cast<float>( d.x ), static_cast<float>( d.y ) );
+    const float nx = len > 0.001f ? static_cast<float>( d.x ) / len : 1.0f;
+    const float ny = len > 0.001f ? static_cast<float>( d.y ) / len : 0.0f;
+
+    st.lunge.active = true;
+    st.lunge.start = now;
+    st.lunge.duration_ms = scaled_duration( 155.0f );
+    st.lunge.dir_x = nx;
+    st.lunge.dir_y = ny;
+
+    if( is_visible_combat ) {
+        run_combat_beat();
+    }
+}
+
+void trigger_hit_reaction( const Creature *target, const bool is_crit, const bool is_player_hit )
+{
+    if( target == nullptr || !is_enabled() ) {
+        return;
+    }
+    const time_pt now = clock_t::now();
+    entity_state &st = entities()[target];
+    st.last_seen = now;
+
+    st.hit.active = true;
+    st.hit.start = now;
+    st.hit.duration_ms = scaled_duration( is_crit ? 220.0f : 175.0f );
+    st.hit.is_crit = is_crit;
+
+    if( is_player_hit ) {
+        trigger_camera_shake( is_crit ? 0.24f : 0.14f, is_crit ? 240 : 170 );
+    } else if( is_crit ) {
+        trigger_camera_shake( 0.12f, 160 );
+    }
+}
+
+void trigger_ranged_recoil( const Creature *shooter, const tripoint_abs_ms &shooter_pos,
+                            const tripoint_abs_ms &target_pos )
+{
+    if( shooter == nullptr || !is_enabled() ) {
+        return;
+    }
+    const time_pt now = clock_t::now();
+    entity_state &st = entities()[shooter];
+    st.last_seen = now;
+    st.last_pos = shooter_pos;
+    st.has_last_pos = true;
+
+    const point d = ( shooter_pos - target_pos ).xy().raw();
+    const float len = std::hypot( static_cast<float>( d.x ), static_cast<float>( d.y ) );
+    const float nx = len > 0.001f ? static_cast<float>( d.x ) / len : -1.0f;
+    const float ny = len > 0.001f ? static_cast<float>( d.y ) / len : 0.0f;
+
+    st.recoil.active = true;
+    st.recoil.start = now;
+    st.recoil.duration_ms = scaled_duration( 130.0f );
+    st.recoil.dir_x = nx;
+    st.recoil.dir_y = ny;
+}
+
+void trigger_death_ghost( const Creature *victim, const tripoint_abs_ms &pos_abs,
+                          const std::string &sprite_id, const std::string &subcategory,
+                          const int facing_rot )
+{
+    if( !is_enabled() || sprite_id.empty() ) {
+        return;
+    }
+    if( victim != nullptr ) {
+        clear_creature( victim );
+    }
+    death_ghost_entry g;
+    g.pos_abs = pos_abs;
+    g.sprite_id = sprite_id;
+    g.subcategory = subcategory;
+    g.facing_rot = facing_rot;
+    g.tip_sign = ( facing_rot == -1 ) ? -1.0f : 1.0f;
+    g.start = clock_t::now();
+    g.duration_ms = scaled_duration( 280.0f );
+
+    auto &ghosts = death_ghosts();
+    if( ghosts.size() >= 32 ) {
+        ghosts.erase( ghosts.begin() );
+    }
+    ghosts.push_back( std::move( g ) );
+}
+
+void trigger_camera_shake( const float intensity_tiles, const int duration_ms )
+{
+    if( !is_screen_shake_enabled() || intensity_tiles <= 0.0f ) {
+        return;
+    }
+    camera_shake_state &sh = cam_shake();
+    const float clamped = std::clamp( intensity_tiles, 0.04f, 0.55f );
+    // Keep the stronger shake if one is already active
+    if( !sh.active || clamped >= sh.intensity_tiles * 0.7f ) {
+        sh.active = true;
+        sh.start = clock_t::now();
+        sh.duration_ms = scaled_duration( static_cast<float>( duration_ms ) );
+        sh.intensity_tiles = clamped;
+        sh.phase_x += 1.13f;
+        sh.phase_y += 2.07f;
+    }
+}
+
+void clear_creature( const Creature *c )
+{
+    if( c == nullptr ) {
+        return;
+    }
+    entities().erase( c );
+}
+
+void clear_all()
+{
+    entities().clear();
+    death_ghosts().clear();
+    cam_shake().active = false;
+}
+
+sprite_transform get_creature_transform( const Creature *c )
+{
+    sprite_transform out;
+    if( c == nullptr || !is_enabled() ) {
+        return out;
+    }
+    auto &ents = entities();
+    auto it = ents.find( c );
+    if( it == ents.end() ) {
+        return out;
+    }
+
+    const time_pt now = clock_t::now();
+    const entity_state &st = it->second;
+
+    // 1. Walk glide + juicy step-hop + squash-and-stretch + waddle tilt
+    if( st.walk.active ) {
+        const float t = std::clamp( elapsed_ms( st.walk.start, now ) / st.walk.duration_ms, 0.0f, 1.0f );
+        const float rem = ( 1.0f - t ) * ( 1.0f - t ); // quadratic ease-out
+        const float arc = std::sin( PI_F * t );
+        const float squash = std::sin( 2.0f * PI_F * t );
+
+        out.offset_x += st.walk.from_dx * rem;
+        out.offset_y += st.walk.from_dy * rem - 0.22f * arc;
+        out.scale_x *= ( 1.0f - 0.12f * arc + 0.08f * squash );
+        out.scale_y *= ( 1.0f + 0.14f * arc - 0.08f * squash );
+        out.angle_deg += static_cast<double>( 8.5f * st.walk.tilt_sign * arc );
+    }
+
+    // 2. Melee lunge: fast punch-out to ~48% tile, snappy ease-out return
+    if( st.lunge.active ) {
+        const float t = std::clamp( elapsed_ms( st.lunge.start, now ) / st.lunge.duration_ms, 0.0f, 1.0f );
+        float curve = 0.0f;
+        if( t < 0.28f ) {
+            const float u = t / 0.28f;
+            curve = std::sin( u * PI_F * 0.5f );
+        } else {
+            const float u = ( t - 0.28f ) / 0.72f;
+            curve = ( 1.0f - u ) * ( 1.0f - u );
+        }
+        out.offset_x += st.lunge.dir_x * 0.48f * curve;
+        out.offset_y += st.lunge.dir_y * 0.48f * curve - 0.08f * curve;
+        out.scale_x *= ( 1.0f + 0.16f * curve );
+        out.scale_y *= ( 1.0f - 0.10f * curve );
+        const float lean = st.lunge.dir_x >= 0.0f ? 1.0f : -1.0f;
+        out.angle_deg += static_cast<double>( 14.0f * lean * curve );
+    }
+
+    // 3. Ranged recoil: quick kickback + brief squash
+    if( st.recoil.active ) {
+        const float t = std::clamp( elapsed_ms( st.recoil.start, now ) / st.recoil.duration_ms, 0.0f, 1.0f );
+        const float curve = ( t < 0.2f ) ? ( t / 0.2f ) : ( ( 1.0f - t ) / 0.8f ) * ( ( 1.0f - t ) / 0.8f );
+        out.offset_x += st.recoil.dir_x * 0.22f * curve;
+        out.offset_y += st.recoil.dir_y * 0.22f * curve;
+        out.scale_x *= ( 1.0f + 0.12f * curve );
+        out.scale_y *= ( 1.0f - 0.12f * curve );
+        const float kick_lean = st.recoil.dir_x >= 0.0f ? 1.0f : -1.0f;
+        out.angle_deg += static_cast<double>( 9.0f * kick_lean * curve );
+    }
+
+    // 4. Hit reaction: damped micro-shake + squash + red/white flash
+    if( st.hit.active ) {
+        const float t = std::clamp( elapsed_ms( st.hit.start, now ) / st.hit.duration_ms, 0.0f, 1.0f );
+        const float decay = 1.0f - t;
+        const float amp = st.hit.is_crit ? 0.18f : 0.12f;
+        out.offset_x += amp * decay * std::sin( t * 30.0f );
+        out.offset_y += ( amp * 0.5f ) * decay * std::cos( t * 24.0f );
+        out.scale_x *= ( 1.0f + 0.18f * decay * decay );
+        out.scale_y *= ( 1.0f - 0.16f * decay * decay );
+
+        out.flash_strength = decay * decay;
+        if( st.hit.is_crit ) {
+            // Bright white-gold flash on crits
+            out.flash_r = 255;
+            out.flash_g = 235;
+            out.flash_b = 160;
+        } else {
+            // Crisp crimson hit flash
+            out.flash_r = 255;
+            out.flash_g = 80;
+            out.flash_b = 80;
+        }
+    }
+
+    return out;
+}
+
+std::vector<death_ghost_draw> get_active_death_ghosts()
+{
+    std::vector<death_ghost_draw> out;
+    if( !is_enabled() ) {
+        return out;
+    }
+    const time_pt now = clock_t::now();
+    for( const death_ghost_entry &g : death_ghosts() ) {
+        const float t = std::clamp( elapsed_ms( g.start, now ) / g.duration_ms, 0.0f, 1.0f );
+        if( t >= 1.0f ) {
+            continue;
+        }
+        const float ease = 1.0f - ( 1.0f - t ) * ( 1.0f - t );
+        death_ghost_draw d;
+        d.pos_abs = g.pos_abs;
+        d.sprite_id = g.sprite_id;
+        d.subcategory = g.subcategory;
+        d.facing_rot = g.facing_rot;
+        d.transform.angle_deg = static_cast<double>( 90.0f * g.tip_sign * ease );
+        d.transform.offset_y = 0.15f * ease;
+        d.transform.alpha = std::max( 0.0f, 1.0f - t * t );
+        d.transform.flash_strength = std::max( 0.0f, ( 1.0f - t * 2.5f ) );
+        d.transform.flash_r = 255;
+        d.transform.flash_g = 70;
+        d.transform.flash_b = 70;
+        out.push_back( std::move( d ) );
+    }
+    return out;
+}
+
+point get_camera_shake_px( const int tile_width )
+{
+    if( !is_screen_shake_enabled() || tile_width <= 0 ) {
+        return point::zero;
+    }
+    camera_shake_state &sh = cam_shake();
+    if( !sh.active ) {
+        return point::zero;
+    }
+    const time_pt now = clock_t::now();
+    const float t = std::clamp( elapsed_ms( sh.start, now ) / sh.duration_ms, 0.0f, 1.0f );
+    if( t >= 1.0f ) {
+        sh.active = false;
+        return point::zero;
+    }
+    const float decay = ( 1.0f - t ) * ( 1.0f - t );
+    const float px = sh.intensity_tiles * static_cast<float>( tile_width ) * decay;
+    const int sx = static_cast<int>( std::lround( px * std::sin( t * 42.0f + sh.phase_x ) ) );
+    const int sy = static_cast<int>( std::lround( px * 0.85f * std::cos( t * 37.0f + sh.phase_y ) ) );
+    return point( sx, sy );
+}
+
+void run_combat_beat()
+{
+#if defined(TILES)
+    if( !is_enabled() ) {
+        return;
+    }
+    const float beat_ms = scaled_duration( 95.0f );
+    const time_pt start = clock_t::now();
+    while( elapsed_ms( start, clock_t::now() ) < beat_ms ) {
+        SDL_PumpEvents();
+        if( g ) {
+            g->invalidate_main_ui_adaptor();
+        }
+        ui_manager::redraw_invalidated();
+        refresh_display();
+        SDL_Delay( 14 );
+    }
+#endif
+}
+
+} // namespace proc_anim

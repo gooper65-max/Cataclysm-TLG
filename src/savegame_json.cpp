@@ -2273,6 +2273,8 @@ void npc::load( const JsonObject &data )
     activity = std::move( saved_activity );
     data.read( "may_activity_occupancy_after_end_items_loc",
                may_activity_occupancy_after_end_items_loc );
+    data.read( "alife_squad_id", alife_squad_id );
+    data.read( "alife_nemesis_id", alife_nemesis_id );
 }
 
 /*
@@ -2344,6 +2346,12 @@ void npc::store( JsonOut &json ) const
     json.member( "unique_id", unique_id );
     json.member( "may_activity_occupancy_after_end_items_loc",
                  may_activity_occupancy_after_end_items_loc );
+    if( alife_squad_id != 0 ) {
+        json.member( "alife_squad_id", alife_squad_id );
+    }
+    if( alife_nemesis_id != 0 ) {
+        json.member( "alife_nemesis_id", alife_nemesis_id );
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -2623,6 +2631,8 @@ void monster::load( const JsonObject &data )
     data.read( "path", path );
 
     data.read( "grabbed_limbs", grabbed_limbs );
+    data.read( "alife_squad_id", alife_squad_id );
+    data.read( "alife_nemesis_id", alife_nemesis_id );
 }
 
 /*
@@ -2702,6 +2712,12 @@ void monster::store( JsonOut &json ) const
 
     // store grabbed limbs
     json.member( "grabbed_limbs", grabbed_limbs );
+    if( alife_squad_id != 0 ) {
+        json.member( "alife_squad_id", alife_squad_id );
+    }
+    if( alife_nemesis_id != 0 ) {
+        json.member( "alife_nemesis_id", alife_nemesis_id );
+    }
 }
 
 void mon_special_attack::serialize( JsonOut &json ) const

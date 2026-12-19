@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "achievement.h"
+#include "alife_nemesis.h"
 #include "avatar.h"
 #include "basecamp.h"
 #include "cata_io.h"
@@ -160,6 +161,7 @@ void game::serialize_json( std::ostream &fout )
     global_variables_instance.serialize( json );
     Messages::serialize( json );
     json.member( "unique_npcs", unique_npcs );
+    alife_nemesis::serialize( json );
     json.end_object();
 }
 
@@ -325,6 +327,7 @@ void game::unserialize_impl( const JsonObject &data )
     data.read( "achievements_tracker", *achievements_tracker_ptr );
     inp_mngr.pump_events();
     Messages::deserialize( data );
+    alife_nemesis::deserialize( data );
 }
 
 void scent_map::deserialize( const std::string &data, bool is_type )

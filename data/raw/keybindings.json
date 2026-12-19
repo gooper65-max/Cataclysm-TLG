@@ -3484,6 +3484,13 @@
   },
   {
     "type": "keybinding",
+    "id": "alife_dossier",
+    "name": "A-Life & Nemesis Dossier",
+    "category": "DEFAULTMODE",
+    "bindings": [ { "input_method": "keyboard_any", "key": "]" } ]
+  },
+  {
+    "type": "keybinding",
     "id": "SCROLL_ITEM_INFO_UP",
     "category": "LIST_ITEMS",
     "name": "Scroll item info up",

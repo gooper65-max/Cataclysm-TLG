@@ -1458,6 +1458,9 @@ class npc : public Character
         bool hallucination = false; // If true, NPC is an hallucination
         bool spawn_corpse = true;
         bool quiet_death = false; // supress messages about death
+        // A-Life squad & Nemesis system tracking IDs (0 = none)
+        int alife_squad_id = 0;
+        int alife_nemesis_id = 0;
         std::vector<npc_need> needs;
         std::optional<int> confident_range_cache;
         // Dummy point that indicates that the goal is invalid.

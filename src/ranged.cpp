@@ -43,6 +43,7 @@
 #include "input_context.h"
 #include "item.h"
 #include "item_location.h"
+#include "proc_anim.h"
 #include "itype.h"
 #include "line.h"
 #include "magic.h"
@@ -1171,6 +1172,7 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
         // Add gunshot noise
         make_gun_sound_effect( *this, shots > 2, &gun );
         sfx::generate_gun_sound( *this, gun );
+        proc_anim::trigger_ranged_recoil( this, pos_abs(), here.get_abs( aim ) );
 
         weakpoint_attack wp_attack;
         wp_attack.weapon = &gun;

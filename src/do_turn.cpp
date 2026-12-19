@@ -19,6 +19,7 @@
 
 #include "action.h"
 #include "activity_type.h"
+#include "alife_nemesis.h"
 #include "avatar.h"
 #include "bionics.h"
 #include "cached_options.h"
@@ -476,6 +477,12 @@ bool do_turn()
         if( u.has_trait( trait_HAS_NEMESIS ) ) {
             overmap_buffer.move_nemesis();
         }
+    }
+    if( calendar::once_every( 15_minutes ) ) {
+        alife_nemesis::tick_15_minutes();
+    }
+    if( calendar::once_every( 1_minutes ) ) {
+        alife_nemesis::tick_1_minute();
     }
 
     g->debug_hour_timer.print_time();

@@ -43,6 +43,7 @@
 #include "item.h"
 #include "item_location.h"
 #include "json_error.h"
+#include "proc_anim.h"
 #include "level_cache.h"
 #include "lightmap.h"
 #include "line.h"
@@ -1615,6 +1616,11 @@ dealt_damage_instance Creature::deal_damage( Creature *source, bodypart_id bp,
         mod_pain( total_pain );
     }
     apply_damage( source, bp, total_damage );
+    if( total_damage > 0 ) {
+        const bool is_crit = ( total_damage >= 20 ) ||
+                             ( total_base_damage > 0 && total_damage > total_base_damage );
+        proc_anim::trigger_hit_reaction( this, is_crit, is_avatar() );
+    }
     if( wkpt != nullptr ) {
         wkpt->apply_effects( *this, total_damage, attack );
     }

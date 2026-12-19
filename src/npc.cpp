@@ -1,5 +1,7 @@
 #include "npc.h"
 
+#include "alife_nemesis.h"
+
 #include <algorithm>
 #include <climits>
 #include <cmath>
@@ -3226,6 +3228,7 @@ void npc::die( map *here, Creature *nkiller )
         }
     }
     dead = true;
+    alife_nemesis::on_npc_death( *this, here, nkiller );
     Character::die( here, nkiller );
 
     if( !quiet_death ) {
@@ -3433,6 +3436,7 @@ void npc::add_new_mission( class mission *miss )
 
 void npc::on_unload()
 {
+    alife_nemesis::on_npc_unload( *this );
 }
 
 void npc::update_bodytemp_and_wetness()

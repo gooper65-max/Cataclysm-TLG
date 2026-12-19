@@ -11,6 +11,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <tuple>
 #include <unordered_map>
@@ -33,6 +34,7 @@
 #include "mapdata.h"
 #include "options.h"
 #include "pimpl.h"
+#include "proc_anim.h"
 #include "point.h"
 #include "sdl_wrappers.h"
 #include "sdl_geometry.h"
@@ -1270,6 +1272,8 @@ class cata_tiles
         bool nv_goggles_activated = false;
         // Set during draw() when any tile with animated=true is rendered.
         bool has_animated_tiles_ = false;
+        // Scoped procedural animation transform for the entity currently being drawn.
+        std::optional<proc_anim::sprite_transform> m_cur_anim;
 
         pimpl<pixel_minimap> minimap;
 

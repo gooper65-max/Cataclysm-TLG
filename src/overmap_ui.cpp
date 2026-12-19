@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "activity_actor_definitions.h"
+#include "alife_nemesis.h"
 #include "all_enum_values.h"
 #include "basecamp.h"
 #include "calendar.h"
@@ -911,6 +912,8 @@ static void draw_ascii( const catacurses::window &w, overmap_draw_data_t &data )
     for( om_vehicle &v : overmap_buffer.get_vehicle( cursor_pos ) ) {
         corner_text.emplace_back( c_white, v.name );
     }
+
+    alife_nemesis::get_overmap_hover_info( cursor_pos, corner_text );
 
     if( !corner_text.empty() ) {
         int maxlen = 0;
@@ -2485,6 +2488,8 @@ std::pair<std::string, nc_color> oter_symbol_and_color( const tripoint_abs_omt &
         // Display notes in all situations, even when not seen
         std::tie( ret.first, ret.second,
                   std::ignore ) = overmap_ui::get_note_display_info( overmap_buffer.note( omp ) );
+    } else if( blink && alife_nemesis::get_overmap_marker( omp, ret.first, ret.second ) ) {
+        // A-Life sighting / Nemesis / Skirmish aftermath marker
     } else if( args.vision == om_vision_level::unseen ) {
         // All cases above ignore the seen-status,
         ret.second = oter_unexplored.obj().get_color( om_vision_level::full );

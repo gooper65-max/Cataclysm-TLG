@@ -42,7 +42,9 @@
 #include "map_iterator.h"
 #include "mapdata.h"
 #include "mattack_common.h"
+#include "alife_nemesis.h"
 #include "melee.h"
+#include "proc_anim.h"
 #include "messages.h"
 #include "mission.h"
 #include "mod_manager.h"
@@ -2225,6 +2227,13 @@ bool monster::melee_attack( Creature &target, float accuracy )
         return false;
     }
 
+    {
+        Character &you_char = get_player_character();
+        const bool vis = target.is_avatar() || you_char.sees( here, *this ) ||
+                         you_char.sees( here, target );
+        proc_anim::trigger_melee_lunge( this, pos_abs(), target.pos_abs(), vis );
+    }
+
     Character &player_character = get_player_character();
     if( target.is_avatar() ||
         ( target.is_npc() && player_character.attitude_to( target ) == Attitude::FRIENDLY ) ) {
@@ -2419,6 +2428,9 @@ void monster::deal_damage_handle_type( const effect_source &source, const damage
     const int adjusted_damage = du.amount * du.damage_multiplier * du.unconditional_damage_mult;
     if( is_immune_damage( du.type ) ) {
         return; // immunity
+    }
+    if( adjusted_damage > 0 ) {
+        alife_nemesis::record_monster_damage( *this, source.resolve_creature(), du.type, adjusted_damage );
     }
     // FIXME: Hardcoded damage type effects (bash, bullet)
     if( du.type == damage_bash ) {
@@ -2953,6 +2965,7 @@ void monster::reset_bonuses()
     effect_cache.reset();
 
     Creature::reset_bonuses();
+    alife_nemesis::apply_monster_bonuses( *this );
 }
 
 void monster::reset_stats()
@@ -3140,6 +3153,12 @@ void monster::die( map *here, Creature *nkiller )
     }
     g->set_critter_died();
     dead = true;
+    alife_nemesis::on_monster_death( *this, here, nkiller );
+    if( !is_hallucination() && type != nullptr ) {
+        const std::string subcat = type->species.empty() ? std::string() : type->species.begin()->str();
+        const int facing_rot = ( facing == FacingDirection::LEFT ) ? -1 : 0;
+        proc_anim::trigger_death_ghost( this, pos_abs(), type->id.str(), subcat, facing_rot );
+    }
     set_killer( nkiller );
     if( get_killer() != nullptr ) {
         Character *ch = get_killer()->as_character();
@@ -4171,12 +4190,12 @@ void monster::on_hit( map *here, Creature *source, bodypart_id,
 
 int monster::get_hp_max( const bodypart_id & ) const
 {
-    return type->hp;
+    return type->hp + alife_nemesis::get_nemesis_hp_bonus( *this );
 }
 
 int monster::get_hp_max() const
 {
-    return type->hp;
+    return type->hp + alife_nemesis::get_nemesis_hp_bonus( *this );
 }
 
 int monster::get_hp( const bodypart_id & ) const

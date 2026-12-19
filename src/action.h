@@ -271,6 +271,8 @@ enum action_id : int {
     ACTION_HELP,
     /** Display Diary window*/
     ACTION_DIARY,
+    /** Display A-Life & Nemesis Dossier */
+    ACTION_ALIFE_DOSSIER,
     /** Open body status menu **/
     ACTION_BODYSTATUS,
     /** Display main menu */

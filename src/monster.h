@@ -562,6 +562,9 @@ class monster : public Creature
         bool made_footstep = false;
         //if we are a nemesis monster from the 'hunted' trait
         bool is_nemesis() const;
+        // A-Life squad & Nemesis system tracking IDs (0 = none)
+        int alife_squad_id = 0;
+        int alife_nemesis_id = 0;
         // If we're unique
         std::string unique_name;
         // Player given nickname

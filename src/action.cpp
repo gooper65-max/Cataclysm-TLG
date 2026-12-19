@@ -396,6 +396,8 @@ std::string action_ident( action_id act )
             return "main_menu";
         case ACTION_DIARY:
             return "diary";
+        case ACTION_ALIFE_DOSSIER:
+            return "alife_dossier";
         case ACTION_KEYBINDINGS:
             return "HELP_KEYBINDINGS";
         case ACTION_OPTIONS:
@@ -445,6 +447,7 @@ bool can_action_change_worldstate( const action_id act )
         case ACTION_SKY:
         case ACTION_MISSIONS:
         case ACTION_FACTIONS:
+        case ACTION_ALIFE_DOSSIER:
         case ACTION_MORALE:
         case ACTION_MEDICAL:
         case ACTION_BODYSTATUS:
@@ -1041,6 +1044,7 @@ action_id handle_action_menu( map &here )
             REGISTER_ACTION( ACTION_BODYSTATUS );
             REGISTER_ACTION( ACTION_MESSAGES );
             REGISTER_ACTION( ACTION_DIARY );
+            REGISTER_ACTION( ACTION_ALIFE_DOSSIER );
         } else if( category == _( "Misc" ) ) {
             REGISTER_ACTION( ACTION_WAIT );
             REGISTER_ACTION( ACTION_SLEEP );

@@ -42,6 +42,7 @@
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
 #include "activity_type.h"
+#include "alife_nemesis.h"
 #include "auto_note.h"
 #include "auto_pickup.h"
 #include "avatar.h"
@@ -869,6 +870,7 @@ void game::setup()
     global_variables &globvars = get_globals();
     globvars.clear_global_values();
     unique_npcs.clear();
+    alife_nemesis::clear();
     get_weather().weather_override = WEATHER_NULL;
     // back to menu for save loading, new game etc
 }
@@ -1067,6 +1069,7 @@ bool game::start_game()
             }
         }
     }
+    alife_nemesis::on_new_game();
 
     //Create mutation_category_level
     u.calc_mutation_levels();
@@ -12749,6 +12752,8 @@ point_rel_sm game::update_map( int &x, int &y, bool z_level_changed )
     // This call will generate new monsters in addition to loading, so it's placed after NPC loading
     here.spawn_monsters( false ); // Static monsters
 
+    alife_nemesis::on_reality_bubble_shift();
+
     // Update what parts of the world map we can see
     update_overmap_seen();
 
@@ -12810,8 +12815,9 @@ void game::update_overmap_seen()
 void game::despawn_monster( monster &critter )
 {
     critter.on_unload();
-    // hallucinations aren't stored, they come and go as they like
-    if( !critter.is_hallucination() ) {
+    if( critter.alife_squad_id > 0 || critter.alife_nemesis_id > 0 ) {
+        alife_nemesis::on_monster_despawn( critter );
+    } else if( !critter.is_hallucination() ) {
         // despawn_monster saves a copy of the monster in the overmap, so
         // this must be called after on_unload (which updates state)
         overmap_buffer.despawn_monster( critter );

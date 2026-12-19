@@ -1,0 +1,5 @@
+﻿#Cataclysm-TLG Hybrid Soundpack: Otopack SFX + CO.AG Music (Android-optimized)
+#Name of the soundpack
+NAME: TLG-Otopack-COAG
+#Viewing name of the soundpack
+VIEW: TLG Otopack + CO.AG
