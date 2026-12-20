@@ -6816,7 +6816,8 @@ static int input_wait_ms( const std::optional<uint32_t> &input_ms )
         s.present_ms = ms_until_elapsed_reaches( lastupdate, now, interval );
     }
     if( proc_anim::has_active() ) {
-        s.present_ms = s.present_ms ? std::min( *s.present_ms, 24u ) : 24u;
+        const uint32_t anim_wait = ms_until_elapsed_reaches( lastupdate, now, 16u );
+        s.present_ms = s.present_ms ? std::min( *s.present_ms, anim_wait ) : anim_wait;
     }
     s.platform_ms = android_touch_wait_ms( now );
     return input_wait_timeout_ms( s );
@@ -6865,7 +6866,7 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
             WaitForEvent( input_wait_ms( std::nullopt ) );
             CheckMessages();
             if( last_input.type == input_event_t::error && proc_anim::has_active() &&
-                ( GetTicks() - lastupdate ) >= 24 ) {
+                ( GetTicks() - lastupdate ) >= 16 ) {
                 if( g ) {
                     g->invalidate_main_ui_adaptor();
                 }
@@ -6886,7 +6887,7 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
             WaitForEvent( input_wait_ms( left ) );
             CheckMessages();
             if( last_input.type == input_event_t::error && proc_anim::has_active() &&
-                ( GetTicks() - lastupdate ) >= 24 ) {
+                ( GetTicks() - lastupdate ) >= 16 ) {
                 if( g ) {
                     g->invalidate_main_ui_adaptor();
                 }

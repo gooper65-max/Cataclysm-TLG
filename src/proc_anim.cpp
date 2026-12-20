@@ -640,6 +640,28 @@ point get_camera_shake_px( const int tile_width )
     return point( sx, sy );
 }
 
+point get_camera_glide_px( const Creature *player, const int tile_width, const int tile_height )
+{
+    if( player == nullptr || !is_enabled() || tile_width <= 0 || tile_height <= 0 ) {
+        return point::zero;
+    }
+    auto &ents = entities();
+    auto it = ents.find( player );
+    if( it == ents.end() || !it->second.walk.active ) {
+        return point::zero;
+    }
+    const entity_state &st = it->second;
+    const float t = std::clamp( elapsed_ms( st.walk.start, clock_t::now() ) / st.walk.duration_ms,
+                                0.0f, 1.0f );
+    if( t >= 1.0f ) {
+        return point::zero;
+    }
+    const float rem = ( 1.0f - t ) * ( 1.0f - t );
+    const int gx = static_cast<int>( std::lround( -st.walk.from_dx * rem * tile_width ) );
+    const int gy = static_cast<int>( std::lround( -st.walk.from_dy * rem * tile_height ) );
+    return point( gx, gy );
+}
+
 void run_combat_beat()
 {
 #if defined(TILES)

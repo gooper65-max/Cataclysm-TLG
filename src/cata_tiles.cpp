@@ -601,7 +601,12 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
 
     o = is_isometric() ? center.xy().raw() : center.xy().raw() - point( POSX, POSY );
 
-    op = dest + proc_anim::get_camera_shake_px( tile_width );
+    avatar &you_for_anim = get_avatar();
+    proc_anim::observe_creature_pos( &you_for_anim, you_for_anim.pos_abs() );
+    op = dest +
+         ( is_isometric() ? point::zero : proc_anim::get_camera_glide_px( &you_for_anim, tile_width,
+                 tile_height ) ) +
+         proc_anim::get_camera_shake_px( tile_width );
     screentile_width = s.x;
     screentile_height = s.y;
 

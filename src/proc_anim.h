@@ -111,6 +111,10 @@ std::vector<floating_popup> get_active_popups();
 // Query current camera shake offset in pixels (scaled by tile_width)
 point get_camera_shake_px( int tile_width );
 
+// Query smooth camera glide offset in pixels for the player's current walk tween
+// so the world scrolls smoothly underneath the player instead of snapping 1 tile at a time.
+point get_camera_glide_px( const Creature *player, int tile_width, int tile_height );
+
 // Brief (~95ms scaled by speed) non-stalling combat beat for visible melee lunges
 // so combat exchanges read clearly without blocking walking.
 void run_combat_beat();
