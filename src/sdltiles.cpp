@@ -4016,6 +4016,205 @@ void cata_cursesport::curses_drawwindow( const catacurses::window &w )
             x_offset = width;
         }
 
+        // Render RimWorld-style Combat Interaction Bubbles over the map viewport
+        if( proc_anim::are_combat_bubbles_enabled() && map_font && map_font->width > 0 &&
+            map_font->height > 0 ) {
+            const std::vector<proc_anim::interaction_bubble> bubbles = proc_anim::get_active_bubbles();
+            if( !bubbles.empty() ) {
+                const map &here = get_map();
+                const point p0( win->pos.x * fontwidth, win->pos.y * fontheight );
+                const int vp_w = TERRAIN_WINDOW_TERM_WIDTH * font->width;
+                const int vp_h = TERRAIN_WINDOW_TERM_HEIGHT * font->height;
+                const int tile_w = tilecontext->get_tile_width();
+                const int tile_h = tilecontext->get_tile_height();
+                const int pad_x = std::max( 6, map_font->width );
+                const int pad_y = std::max( 4, map_font->height / 3 );
+                const int tail_h = std::max( 5, map_font->height / 3 );
+                constexpr int max_cols = 28;
+
+                auto wrap_lines = []( const std::string & text ) -> std::vector<std::string> {
+                    std::vector<std::string> lines;
+                    std::string cur;
+                    size_t pos = 0;
+                    while( pos < text.size() ) {
+                        size_t next_sp = text.find( ' ', pos );
+                        std::string word = ( next_sp == std::string::npos )
+                                           ? text.substr( pos )
+                                           : text.substr( pos, next_sp - pos );
+                        if( cur.empty() ) {
+                            cur = word;
+                        } else if( static_cast<int>( cur.size() + 1 + word.size() ) <= max_cols ) {
+                            cur += ' ';
+                            cur += word;
+                        } else {
+                            lines.push_back( cur );
+                            cur = word;
+                            if( lines.size() >= 2 ) {
+                                break;
+                            }
+                        }
+                        if( next_sp == std::string::npos ) {
+                            break;
+                        }
+                        pos = next_sp + 1;
+                    }
+                    if( !cur.empty() && lines.size() < 2 ) {
+                        lines.push_back( cur );
+                    }
+                    if( lines.empty() ) {
+                        lines.push_back( text );
+                    }
+                    return lines;
+                };
+
+                SDL_BlendMode prev_blend;
+                GetRenderDrawBlendMode( renderer, prev_blend );
+                SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_BLEND );
+
+                std::vector<SDL_Rect> placed_rects;
+                placed_rects.reserve( bubbles.size() );
+
+                for( const proc_anim::interaction_bubble &b : bubbles ) {
+                    if( !here.inbounds( b.pos_abs ) ) {
+                        continue;
+                    }
+                    const tripoint_bub_ms bpos = here.get_bub( b.pos_abs );
+                    if( bpos.z() != g->ter_view_p.z() ) {
+                        continue;
+                    }
+
+                    const std::vector<std::string> lines = wrap_lines( b.text );
+                    int max_line_cols = 1;
+                    for( const std::string &ln : lines ) {
+                        max_line_cols = std::max( max_line_cols, utf8_width( ln ) );
+                    }
+
+                    const int card_w = max_line_cols * map_font->width + pad_x * 2 + 4;
+                    const int card_h = static_cast<int>( lines.size() ) * map_font->height + pad_y * 2;
+                    const point sp = tilecontext->player_to_screen( bpos.xy() ) + p0;
+                    const int anchor_x = sp.x + tile_w / 2;
+                    const int anchor_y = sp.y - tail_h - 2 + static_cast<int>( std::lround( b.rise_px ) );
+
+                    SDL_Rect card{
+                        anchor_x - card_w / 2,
+                        anchor_y - card_h,
+                        card_w,
+                        card_h
+                    };
+
+                    // Clamp horizontally into viewport
+                    card.x = std::clamp( card.x, p0.x + 4, std::max( p0.x + 4, p0.x + vp_w - card.w - 4 ) );
+
+                    // Anti-overlap: nudge colliding bubbles cleanly upward
+                    for( int tries = 0; tries < 6; ++tries ) {
+                        bool collided = false;
+                        for( const SDL_Rect &pr : placed_rects ) {
+                            const bool overlap_x = card.x < pr.x + pr.w + 4 && card.x + card.w + 4 > pr.x;
+                            const bool overlap_y = card.y < pr.y + pr.h + 4 && card.y + card.h + 4 > pr.y;
+                            if( overlap_x && overlap_y ) {
+                                card.y = pr.y - card.h - 4;
+                                collided = true;
+                                break;
+                            }
+                        }
+                        if( !collided ) {
+                            break;
+                        }
+                    }
+
+                    // Clamp vertically into viewport
+                    card.y = std::clamp( card.y, p0.y + 4,
+                                         std::max( p0.y + 4, p0.y + vp_h - card.h - tail_h - 4 ) );
+                    placed_rects.push_back( card );
+
+                    // Tone palette: accent border + text color
+                    SDL_Color accent{ 200, 210, 225, 255 };
+                    int text_col = 15; // bright white
+                    switch( b.tone ) {
+                        case proc_anim::bubble_tone::good_hit:
+                            accent = SDL_Color{ 130, 230, 155, 255 };
+                            text_col = 15;
+                            break;
+                        case proc_anim::bubble_tone::crit_hit:
+                            accent = SDL_Color{ 255, 95, 85, 255 };
+                            text_col = 14; // bright yellow
+                            break;
+                        case proc_anim::bubble_tone::player_hurt:
+                            accent = SDL_Color{ 255, 70, 70, 255 };
+                            text_col = 12; // light red
+                            break;
+                        case proc_anim::bubble_tone::block_parry:
+                            accent = SDL_Color{ 95, 225, 255, 255 };
+                            text_col = 11; // light cyan
+                            break;
+                        case proc_anim::bubble_tone::dodge_miss:
+                            accent = SDL_Color{ 165, 185, 215, 255 };
+                            text_col = 7; // light gray
+                            break;
+                        case proc_anim::bubble_tone::stagger_gold:
+                            accent = SDL_Color{ 255, 215, 65, 255 };
+                            text_col = 14; // yellow
+                            break;
+                        case proc_anim::bubble_tone::status_effect:
+                            accent = SDL_Color{ 215, 130, 255, 255 };
+                            text_col = 13; // light magenta
+                            break;
+                        case proc_anim::bubble_tone::neutral:
+                        default:
+                            break;
+                    }
+
+                    const float a = std::clamp( b.alpha, 0.0f, 1.0f );
+                    const uint8_t shadow_a = static_cast<uint8_t>( 115.0f * a );
+                    const uint8_t bg_a = static_cast<uint8_t>( 225.0f * a );
+                    const uint8_t border_a = static_cast<uint8_t>( 240.0f * a );
+
+                    // Soft drop shadow
+                    SDL_Rect shadow{ card.x + 2, card.y + 2, card.w, card.h };
+                    SetRenderDrawColor( renderer, 0, 0, 0, shadow_a );
+                    RenderFillRect( renderer, &shadow );
+
+                    // Speech bubble card body
+                    SetRenderDrawColor( renderer, 18, 22, 30, bg_a );
+                    RenderFillRect( renderer, &card );
+
+                    // Left color-coded accent bar
+                    SDL_Rect stripe{ card.x + 1, card.y + 1, 3, std::max( 1, card.h - 2 ) };
+                    SetRenderDrawColor( renderer, accent.r, accent.g, accent.b, border_a );
+                    RenderFillRect( renderer, &stripe );
+
+                    // Crisp outer border
+                    SetRenderDrawColor( renderer, accent.r, accent.g, accent.b, border_a );
+                    RenderDrawRect( renderer, &card );
+
+                    // Bottom pointer tail anchored toward creature
+                    const int tail_x = std::clamp( anchor_x, card.x + 8, card.x + card.w - 8 );
+                    for( int row = 0; row < tail_h; ++row ) {
+                        const int half_w = std::max( 0, tail_h - row - 1 );
+                        SDL_Rect tspan{ tail_x - half_w, card.y + card.h + row, half_w * 2 + 1, 1 };
+                        SetRenderDrawColor( renderer, 18, 22, 30, bg_a );
+                        RenderFillRect( renderer, &tspan );
+                    }
+                    SDL_RenderLine( renderer.get(),
+                                    static_cast<float>( tail_x - tail_h ), static_cast<float>( card.y + card.h ),
+                                    static_cast<float>( tail_x ), static_cast<float>( card.y + card.h + tail_h ) );
+                    SDL_RenderLine( renderer.get(),
+                                    static_cast<float>( tail_x + tail_h ), static_cast<float>( card.y + card.h ),
+                                    static_cast<float>( tail_x ), static_cast<float>( card.y + card.h + tail_h ) );
+
+                    // Crisp wrapped bubble text
+                    for( size_t li = 0; li < lines.size(); ++li ) {
+                        const point tp( card.x + pad_x + 3,
+                                        card.y + pad_y + static_cast<int>( li ) * map_font->height );
+                        map_font->OutputChar( renderer, lines[li], tp, text_col, a );
+                    }
+                    ( void )tile_h;
+                }
+
+                SetRenderDrawBlendMode( renderer, prev_blend );
+            }
+        }
+
         update = true;
     } else if( g && w == g->w_terrain && map_font ) {
         // When the terrain updates, predraw a black space around its edge

@@ -712,7 +712,9 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         const ma_technique miss_recovery = martial_arts_data->get_miss_recovery( *this );
 
         if( is_avatar() ) { // Only display messages if this is the player.
-
+            proc_anim::trigger_combat_bubble( this, pos_abs(),
+                                              string_format( _( "You miss %s!" ), t.disp_name( false, false ) ),
+                                              proc_anim::bubble_tone::dodge_miss, 2000 );
             if( one_in( 3 ) ) {
                 const std::string reason_for_miss = get_miss_reason();
                 if( !reason_for_miss.empty() ) {
@@ -1020,6 +1022,11 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         if( t.is_dead_state() ) {
             // trigger martial arts on-kill effects
             martial_arts_data->ma_onkill_effects( *this );
+            if( is_avatar() || player_character.sees( here, t ) ) {
+                proc_anim::trigger_combat_bubble( nullptr, t.pos_abs(),
+                                                  string_format( _( "%s defeated!" ), t.disp_name( false, true ) ),
+                                                  proc_anim::bubble_tone::stagger_gold, 2600 );
+            }
         }
     }
 

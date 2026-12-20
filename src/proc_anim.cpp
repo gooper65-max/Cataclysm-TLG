@@ -91,6 +91,15 @@ struct popup_entry {
     float duration_ms = 750.0f;
 };
 
+struct bubble_entry {
+    const Creature *anchor = nullptr;
+    tripoint_abs_ms pos_abs;
+    std::string text;
+    bubble_tone tone = bubble_tone::neutral;
+    time_pt start;
+    float duration_ms = 2800.0f;
+};
+
 struct camera_shake_state {
     bool active = false;
     time_pt start;
@@ -116,6 +125,12 @@ std::vector<popup_entry> &combat_popups()
 {
     static std::vector<popup_entry> popups;
     return popups;
+}
+
+std::vector<bubble_entry> &combat_bubbles()
+{
+    static std::vector<bubble_entry> bubbles;
+    return bubbles;
 }
 
 camera_shake_state &cam_shake()
@@ -151,6 +166,14 @@ bool is_screen_shake_enabled()
         return false;
     }
     return get_option<bool>( "CAMERA_SCREEN_SHAKE" );
+}
+
+bool are_combat_bubbles_enabled()
+{
+    if( test_mode ) {
+        return false;
+    }
+    return get_option<bool>( "COMBAT_INTERACTION_BUBBLES" );
 }
 
 float speed_multiplier()
@@ -203,6 +226,14 @@ void tick()
         popups.end()
     );
 
+    auto &bubbles = combat_bubbles();
+    bubbles.erase(
+        std::remove_if( bubbles.begin(), bubbles.end(), [&now]( const bubble_entry & b ) {
+            return elapsed_ms( b.start, now ) >= b.duration_ms;
+        } ),
+        bubbles.end()
+    );
+
     camera_shake_state &sh = cam_shake();
     if( sh.active && elapsed_ms( sh.start, now ) >= sh.duration_ms ) {
         sh.active = false;
@@ -211,10 +242,18 @@ void tick()
 
 bool has_active()
 {
-    if( !is_enabled() ) {
+    const bool anims = is_enabled();
+    const bool bubbles = are_combat_bubbles_enabled();
+    if( !anims && !bubbles ) {
         return false;
     }
     tick();
+    if( bubbles && !combat_bubbles().empty() ) {
+        return true;
+    }
+    if( !anims ) {
+        return false;
+    }
     if( cam_shake().active && is_screen_shake_enabled() ) {
         return true;
     }
@@ -363,6 +402,46 @@ void trigger_combat_popup( const tripoint_abs_ms &pos_abs, const std::string &te
     popups.push_back( std::move( p ) );
 }
 
+void trigger_combat_bubble( const Creature *anchor, const tripoint_abs_ms &pos_abs,
+                            const std::string &text, const bubble_tone tone,
+                            const int duration_ms )
+{
+    if( text.empty() || !are_combat_bubbles_enabled() ) {
+        return;
+    }
+    auto &bubbles = combat_bubbles();
+
+    // Limit to at most 2 concurrent bubbles per creature so stacks stay clean
+    if( anchor != nullptr ) {
+        int count_for_anchor = 0;
+        for( const bubble_entry &b : bubbles ) {
+            if( b.anchor == anchor ) {
+                ++count_for_anchor;
+            }
+        }
+        if( count_for_anchor >= 2 ) {
+            for( auto it = bubbles.begin(); it != bubbles.end(); ++it ) {
+                if( it->anchor == anchor ) {
+                    bubbles.erase( it );
+                    break;
+                }
+            }
+        }
+    }
+    if( bubbles.size() >= 10 ) {
+        bubbles.erase( bubbles.begin() );
+    }
+
+    bubble_entry b;
+    b.anchor = anchor;
+    b.pos_abs = pos_abs;
+    b.text = text;
+    b.tone = tone;
+    b.start = clock_t::now();
+    b.duration_ms = static_cast<float>( std::clamp( duration_ms, 1200, 6000 ) );
+    bubbles.push_back( std::move( b ) );
+}
+
 void trigger_ranged_recoil( const Creature *shooter, const tripoint_abs_ms &shooter_pos,
                             const tripoint_abs_ms &target_pos )
 {
@@ -437,6 +516,12 @@ void clear_creature( const Creature *c )
         return;
     }
     entities().erase( c );
+    // Detach anchor from any live bubbles so they stay at last known position safely
+    for( bubble_entry &b : combat_bubbles() ) {
+        if( b.anchor == c ) {
+            b.anchor = nullptr;
+        }
+    }
 }
 
 void clear_all()
@@ -444,6 +529,7 @@ void clear_all()
     entities().clear();
     death_ghosts().clear();
     combat_popups().clear();
+    combat_bubbles().clear();
     cam_shake().active = false;
 }
 
@@ -614,6 +700,46 @@ std::vector<floating_popup> get_active_popups()
         fp.offset_y = -0.35f - 0.85f * ease;
         fp.alpha = t < 0.65f ? 1.0f : std::max( 0.0f, 1.0f - ( t - 0.65f ) / 0.35f );
         out.push_back( std::move( fp ) );
+    }
+    return out;
+}
+
+std::vector<interaction_bubble> get_active_bubbles()
+{
+    std::vector<interaction_bubble> out;
+    if( !are_combat_bubbles_enabled() ) {
+        return out;
+    }
+    const time_pt now = clock_t::now();
+    const auto &ents = entities();
+    for( const bubble_entry &b : combat_bubbles() ) {
+        const float t = std::clamp( elapsed_ms( b.start, now ) / b.duration_ms, 0.0f, 1.0f );
+        if( t >= 1.0f ) {
+            continue;
+        }
+        interaction_bubble ib;
+        ib.pos_abs = b.pos_abs;
+        if( b.anchor != nullptr ) {
+            auto it = ents.find( b.anchor );
+            if( it != ents.end() && it->second.has_last_pos ) {
+                ib.pos_abs = it->second.last_pos;
+            }
+        }
+        ib.text = b.text;
+        ib.tone = b.tone;
+        // Snappy pop-in (first 8%), steady read, smooth fade-out (last 28%)
+        if( t < 0.08f ) {
+            ib.alpha = t / 0.08f;
+            ib.rise_px = ( 1.0f - ib.alpha ) * 8.0f;
+        } else if( t > 0.72f ) {
+            const float u = ( t - 0.72f ) / 0.28f;
+            ib.alpha = std::max( 0.0f, 1.0f - u );
+            ib.rise_px = -u * 10.0f;
+        } else {
+            ib.alpha = 1.0f;
+            ib.rise_px = 0.0f;
+        }
+        out.push_back( std::move( ib ) );
     }
     return out;
 }

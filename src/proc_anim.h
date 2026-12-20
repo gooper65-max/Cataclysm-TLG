@@ -81,6 +81,35 @@ struct floating_popup {
     float alpha = 1.0f;
 };
 
+enum class bubble_tone : int {
+    neutral = 0,
+    good_hit,
+    crit_hit,
+    player_hurt,
+    block_parry,
+    dodge_miss,
+    stagger_gold,
+    status_effect
+};
+
+struct interaction_bubble {
+    tripoint_abs_ms pos_abs;
+    std::string text;
+    bubble_tone tone = bubble_tone::neutral;
+    float alpha = 1.0f;
+    float rise_px = 0.0f;
+};
+
+bool are_combat_bubbles_enabled();
+
+// Trigger a RimWorld-style combat interaction bubble above a creature on the map.
+void trigger_combat_bubble( const Creature *anchor, const tripoint_abs_ms &pos_abs,
+                            const std::string &text, bubble_tone tone = bubble_tone::neutral,
+                            int duration_ms = 2800 );
+
+// Query active combat interaction bubbles to render over the map viewport.
+std::vector<interaction_bubble> get_active_bubbles();
+
 // Trigger combat/action animations
 void trigger_melee_lunge( const Creature *attacker, const tripoint_abs_ms &attacker_pos,
                           const tripoint_abs_ms &target_pos, bool is_visible_combat );

@@ -2302,6 +2302,11 @@ void options_manager::add_options_graphics()
 
         get_option( "PROCEDURAL_ANIMATION_SPEED" ).setPrerequisite( "PROCEDURAL_ANIMATIONS" );
 
+        add( "COMBAT_INTERACTION_BUBBLES", page_id, to_translation( "Combat interaction bubbles" ),
+             to_translation( "If true, shows RimWorld-style speech/action bubbles above creatures during combat (hits, crits, misses, dodges, parries, posture breaks, suppression) so you don't need to watch the log." ),
+             true, COPT_CURSES_HIDE
+           );
+
         add( "BLINK_SPEED", page_id, to_translation( "Blinking effects speed" ),
              to_translation( "The speed of every blinking effects in ms." ),
              100, 5000, 800

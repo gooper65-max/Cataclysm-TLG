@@ -1065,6 +1065,11 @@ int Creature::deal_melee_attack( Creature *source, int hitroll )
     // If attacker missed call targets on_dodge event
     if( dodge > 0.0 && hit_spread <= 0 && source != nullptr && !source->is_hallucination() ) {
         on_dodge( source, source->get_melee() );
+        if( is_avatar() || ( g && get_player_character().sees( get_map(), *this ) ) ) {
+            proc_anim::trigger_combat_bubble( this, pos_abs(),
+                                              is_avatar() ? _( "You dodge!" ) : _( "Dodged!" ),
+                                              proc_anim::bubble_tone::dodge_miss, 1900 );
+        }
     } else if( !is_monster() && dodge > 0.0 && source != nullptr && !source->is_hallucination() &&
                one_in( 4 ) ) {
         on_fail_dodge( source, source->get_melee() - 2 );
@@ -1114,6 +1119,14 @@ void Creature::deal_melee_hit( Creature *source, int hit_spread, bool critical_h
     dam.onhit_effects( source, this ); // on-hit effects for inflicted damage types
     dealt_dam = deal_damage( source, bp_hit, d, attack_copy );
     dealt_dam.bp_hit = bp_hit;
+    if( is_avatar() && source->is_monster() && dealt_dam.total_damage() > 0 ) {
+        proc_anim::trigger_combat_bubble( this, pos_abs(),
+                                          string_format( _( "%s hits your %s for %d!" ),
+                                                  source->disp_name( false, true ),
+                                                  body_part_name_accusative( bp_hit ),
+                                                  dealt_dam.total_damage() ),
+                                          proc_anim::bubble_tone::player_hurt, 2800 );
+    }
 }
 
 double Creature::accuracy_projectile_attack( const int &speed, const double &missed_by ) const

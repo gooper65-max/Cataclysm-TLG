@@ -143,16 +143,25 @@ void cycle_player_stance( Character &you )
             add_msg( m_warning,
                      _( "Combat stance: <color_light_red>Aggressive</color> (+damage & posture break, slower recovery)." ) );
             proc_anim::trigger_combat_popup( you.pos_abs(), _( "AGGRESSIVE" ), 255, 110, 90 );
+            proc_anim::trigger_combat_bubble( &you, you.pos_abs(),
+                                              _( "Stance: Aggressive" ),
+                                              proc_anim::bubble_tone::crit_hit, 1900 );
             break;
         case combat_stance::guard:
             add_msg( m_info,
                      _( "Combat stance: <color_light_cyan>Guard/Parry</color> (halves posture loss, enables riposte)." ) );
             proc_anim::trigger_combat_popup( you.pos_abs(), _( "GUARD" ), 95, 225, 255 );
+            proc_anim::trigger_combat_bubble( &you, you.pos_abs(),
+                                              _( "Stance: Guard/Parry" ),
+                                              proc_anim::bubble_tone::block_parry, 1900 );
             break;
         case combat_stance::balanced:
         default:
             add_msg( m_neutral, _( "Combat stance: <color_white>Balanced</color>." ) );
             proc_anim::trigger_combat_popup( you.pos_abs(), _( "BALANCED" ), 220, 220, 220 );
+            proc_anim::trigger_combat_bubble( &you, you.pos_abs(),
+                                              _( "Stance: Balanced" ),
+                                              proc_anim::bubble_tone::neutral, 1700 );
             break;
     }
 }
@@ -288,6 +297,10 @@ bool deal_posture_damage( Creature &target, Creature *source, int amount,
                                                     target.is_avatar() );
             proc_anim::trigger_camera_shake( target.is_avatar() ? 0.28f : 0.18f, 240 );
             proc_anim::trigger_combat_popup( target.pos_abs(), _( "STAGGER!" ), 255, 215, 65 );
+            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                              target.is_avatar() ? _( "Your posture breaks — STAGGERED!" )
+                                              : _( "Posture shattered — STAGGER!" ),
+                                              proc_anim::bubble_tone::stagger_gold, 2800 );
             sfx::play_variant_sound( "melee_hit_flesh", "bash",
                                      sfx::get_heard_volume( target.pos_bub() ),
                                      sfx::get_heard_angle( target.pos_bub() ), 0.72, 0.85 );
@@ -479,6 +492,9 @@ bool apply_melee_attack_modifiers( Character &attacker, const item &weap, Creatu
         d.mult_damage( 1.20 );
         if( is_visible_to_player( attacker ) ) {
             proc_anim::trigger_combat_popup( attacker.pos_abs(), _( "RIPOSTE!" ), 95, 235, 255 );
+            proc_anim::trigger_combat_bubble( &attacker, attacker.pos_abs(),
+                                              _( "Counter RIPOSTE!" ),
+                                              proc_anim::bubble_tone::block_parry, 2200 );
         }
     }
 
@@ -585,24 +601,41 @@ void on_melee_hit_resolved( Character &attacker, const item &weap, Creature &tar
     // Multiversal / Sci-Fi / Alien on-hit procs
     apply_multiversal_traits_on_hit( &attacker, weap.is_null() ? nullptr : &weap, target, false );
 
-    // Diegetic floating combat popup
+    // Diegetic floating combat popup & RimWorld-style interaction bubble
     if( is_visible_to_player( target ) && dealt_dmg > 0 ) {
-        if( consumed_stagger ) {
+        const std::string tname = target.disp_name( false, false );
+        if( target.is_avatar() ) {
+            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                              string_format( _( "%s hits you for %d!" ),
+                                                      attacker.disp_name( false, true ), dealt_dmg ),
+                                              proc_anim::bubble_tone::player_hurt, 2800 );
+        } else if( consumed_stagger ) {
             proc_anim::trigger_tinted_hit_reaction( &target, proc_anim::flash_style::crit_weakpoint,
                                                     target.is_avatar() );
             proc_anim::trigger_combat_popup( target.pos_abs(),
                                              string_format( _( "CRIT! -%d" ), dealt_dmg ),
                                              255, 75, 75 );
+            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                              string_format( _( "WEAKPOINT CRIT! %d dmg to %s!" ),
+                                                      dealt_dmg, tname ),
+                                              proc_anim::bubble_tone::crit_hit, 2800 );
         } else if( is_crit && !broke_posture ) {
             proc_anim::trigger_tinted_hit_reaction( &target, proc_anim::flash_style::crit_weakpoint,
                                                     target.is_avatar() );
             proc_anim::trigger_combat_popup( target.pos_abs(),
                                              string_format( _( "CRIT -%d" ), dealt_dmg ),
                                              255, 110, 80 );
+            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                              string_format( _( "CRIT! %d dmg to %s!" ),
+                                                      dealt_dmg, tname ),
+                                              proc_anim::bubble_tone::crit_hit, 2600 );
         } else if( !broke_posture ) {
             proc_anim::trigger_combat_popup( target.pos_abs(),
                                              string_format( "-%d", dealt_dmg ),
                                              245, 245, 245 );
+            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                              string_format( _( "Hit %s for %d!" ), tname, dealt_dmg ),
+                                              proc_anim::bubble_tone::good_hit, 2400 );
         }
     }
 }
@@ -637,6 +670,10 @@ bool handle_guard_and_block( Creature &defender, Creature *attacker, damage_inst
             proc_anim::trigger_combat_popup( defender.pos_abs(),
                                              was_blocked ? _( "PARRY!" ) : _( "GUARD" ),
                                              95, 225, 255 );
+            proc_anim::trigger_combat_bubble( &defender, defender.pos_abs(),
+                                              was_blocked ? _( "Parried! Riposte ready!" )
+                                              : _( "Guarded blow! Riposte ready!" ),
+                                              proc_anim::bubble_tone::block_parry, 2500 );
             sfx::play_variant_sound( "melee_hit_metal", "bash",
                                      sfx::get_heard_volume( defender.pos_bub() ),
                                      sfx::get_heard_angle( defender.pos_bub() ), 1.05, 1.2 );
@@ -648,6 +685,9 @@ bool handle_guard_and_block( Creature &defender, Creature *attacker, damage_inst
         proc_anim::trigger_tinted_hit_reaction( &defender, proc_anim::flash_style::guard_block,
                                                 defender.is_avatar() );
         proc_anim::trigger_combat_popup( defender.pos_abs(), _( "BLOCK" ), 120, 210, 255 );
+        proc_anim::trigger_combat_bubble( &defender, defender.pos_abs(),
+                                          _( "Blocked incoming strike!" ),
+                                          proc_anim::bubble_tone::block_parry, 2200 );
     }
 
     return false;
@@ -828,6 +868,9 @@ void apply_ranged_suppression( Creature *shooter, const map &here,
 
         if( direct_tile && is_visible_to_player( *c ) && shots >= 2 ) {
             proc_anim::trigger_combat_popup( c->pos_abs(), _( "SUPPRESSED" ), 255, 190, 85 );
+            proc_anim::trigger_combat_bubble( c, c->pos_abs(),
+                                              _( "Pinned down — SUPPRESSED!" ),
+                                              proc_anim::bubble_tone::stagger_gold, 2600 );
         }
     }
     ( void )gun;
@@ -852,6 +895,9 @@ void apply_multiversal_traits_on_hit( Creature *source, const item *weap, Creatu
                 proc_anim::trigger_tinted_hit_reaction( &target, proc_anim::flash_style::scifi_emp,
                                                         target.is_avatar() );
                 proc_anim::trigger_combat_popup( target.pos_abs(), _( "EMP!" ), 90, 175, 255 );
+                proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                                  _( "EMP overload!" ),
+                                                  proc_anim::bubble_tone::status_effect, 2400 );
             }
         }
     }
@@ -862,6 +908,9 @@ void apply_multiversal_traits_on_hit( Creature *source, const item *weap, Creatu
             target.add_effect( effect_source( source ), effect_onfire, 2_turns );
             if( is_visible_to_player( target ) ) {
                 proc_anim::trigger_combat_popup( target.pos_abs(), _( "BURN!" ), 255, 130, 50 );
+                proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                                  _( "Ignited by plasma!" ),
+                                                  proc_anim::bubble_tone::status_effect, 2400 );
             }
         }
     }
