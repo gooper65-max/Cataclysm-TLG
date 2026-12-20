@@ -2940,6 +2940,11 @@ void options_manager::add_options_android()
              to_translation( "Tap visible enemies to lock target (double-tap to attack/aim), tap own tile to pick up, and tap tiles directly in Aim mode." ),
              true
            );
+
+        add( "ANDROID_HUD_FAVORITES", page_id, to_translation( "Dynamic HUD pinned favorites" ),
+             to_translation( "Comma-separated list of action keys pinned to the Favorites tab of the Dynamic HUD command drawer (edited via long-press)." ),
+             "g,e,i,r,f,B,E,m", 120
+           );
     } );
 
     add_empty_line();

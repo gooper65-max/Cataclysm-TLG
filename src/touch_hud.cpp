@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <sstream>
 #include <vector>
 
 #include "avatar.h"
@@ -16,6 +17,7 @@
 #include "item.h"
 #include "item_location.h"
 #include "map.h"
+#include "mapdata.h"
 #include "options.h"
 #include "translations.h"
 #include "vehicle.h"
@@ -27,28 +29,67 @@ namespace touch_hud
 namespace
 {
 
+enum class icon_id : int {
+    none = 0,
+    arrow_n, arrow_ne, arrow_e, arrow_se, arrow_s, arrow_sw, arrow_w, arrow_nw,
+    dot_wait,
+    sword, crosshair, shield, reload, swap, burst,
+    hand, backpack, compass,
+    walk, runner, crouch,
+    stairs_up, stairs_down, door, cleaver, wheel, grab,
+    bolt, dna, throw_arc,
+    grid_more, keyboard, eye_open, eye_closed,
+    check_ok, cancel_x, chevron_left, chevron_right, star_fav, search_glass, dpad_mini
+};
+
 enum class hud_context : int {
     explore = 0,
     melee_danger,
     ranged_danger,
     aiming,
-    driving
+    driving,
+    universal_menu
 };
 
 enum class button_kind : int {
     key_event = 0,
-    cycle_aim_tier
+    cycle_aim_tier,
+    toggle_drawer,
+    close_drawer,
+    select_drawer_tab,
+    drawer_page_prev,
+    drawer_page_next,
+    drawer_action,
+    toggle_collapse,
+    toggle_keyboard,
+    toggle_menu_dpad,
+    menu_page_prev,
+    menu_page_next
 };
 
 struct hud_button {
     SDL_Rect rect{ 0, 0, 0, 0 };
     std::string label;
     std::string sublabel;
+    std::string fav_key;
     input_event ev;
     button_kind kind = button_kind::key_event;
+    icon_id icon = icon_id::none;
+    int param = 0;
     SDL_Color accent{ 195, 205, 220, 255 };
     bool is_dpad = false;
     bool is_primary = false;
+    bool is_pinned = false;
+};
+
+struct drawer_item {
+    const char *cat;
+    const char *label;
+    const char *key_hint;
+    std::string fav_key;
+    input_event ev;
+    icon_id icon;
+    SDL_Color accent;
 };
 
 struct hud_touch_state {
@@ -58,6 +99,19 @@ struct hud_touch_state {
     uint32_t down_time = 0;
     uint32_t last_repeat_time = 0;
     bool repeated_once = false;
+    bool long_press_handled = false;
+
+    // HUD modes & toggles
+    bool hud_collapsed = false;
+    bool drawer_open = false;
+    int drawer_tab = 0; // 0=Favs, 1=Combat, 2=Interact, 3=Inv, 4=Craft, 5=Look, 6=Info, 7=Misc
+    int drawer_page = 0;
+
+    // Universal menu bar state
+    std::string last_menu_category;
+    int menu_page = 0;
+    bool menu_dpad_open = false;
+
     // Double-tap enemy detection for Smart Tap-to-Target
     const Creature *last_tapped_enemy = nullptr;
     uint32_t last_enemy_tap_time = 0;
@@ -72,10 +126,447 @@ bool point_in_rect( const float x, const float y, const SDL_Rect &r )
            y >= static_cast<float>( r.y ) && y <= static_cast<float>( r.y + r.h );
 }
 
+// =============================================================================
+// Favorites persistence (ANDROID_HUD_FAVORITES)
+// =============================================================================
+
+std::vector<std::string> load_favorites()
+{
+    std::vector<std::string> out;
+    const std::string raw = get_option<std::string>( "ANDROID_HUD_FAVORITES" );
+    std::stringstream ss( raw );
+    std::string item;
+    while( std::getline( ss, item, ',' ) ) {
+        if( !item.empty() ) {
+            out.push_back( item );
+        }
+    }
+    return out;
+}
+
+bool is_favorite( const std::string &key )
+{
+    if( key.empty() ) {
+        return false;
+    }
+    const std::vector<std::string> favs = load_favorites();
+    return std::find( favs.begin(), favs.end(), key ) != favs.end();
+}
+
+void toggle_favorite( const std::string &key )
+{
+    if( key.empty() ) {
+        return;
+    }
+    std::vector<std::string> favs = load_favorites();
+    auto it = std::find( favs.begin(), favs.end(), key );
+    if( it != favs.end() ) {
+        favs.erase( it );
+    } else {
+        favs.push_back( key );
+    }
+    std::string joined;
+    for( size_t i = 0; i < favs.size(); ++i ) {
+        if( i > 0 ) {
+            joined += ',';
+        }
+        joined += favs[i];
+    }
+    get_options().get_option( "ANDROID_HUD_FAVORITES" ).setValue( joined );
+    get_options().save();
+}
+
+// =============================================================================
+// Full Categorized Gameplay Command Catalog (for MORE ⊞ Drawer)
+// =============================================================================
+
+const std::vector<drawer_item> &get_full_drawer_catalog()
+{
+    static const std::vector<drawer_item> full = []() {
+        std::vector<drawer_item> v;
+        // Combat
+        v.push_back( { "Combat", "Attack",  "Tab", "tab",  input_event( '\t', input_event_t::keyboard_char ), icon_id::sword,     { 255, 105, 85, 255 } } );
+        v.push_back( { "Combat", "Fire",    "f",   "f",    input_event( 'f',  input_event_t::keyboard_char ), icon_id::crosshair, { 255, 160, 70, 255 } } );
+        v.push_back( { "Combat", "Stance",  "`",   "`",    input_event( '`',  input_event_t::keyboard_char ), icon_id::shield,    { 95, 225, 255, 255 } } );
+        v.push_back( { "Combat", "Reload",  "r",   "r",    input_event( 'r',  input_event_t::keyboard_char ), icon_id::reload,    { 130, 220, 255, 255 } } );
+        v.push_back( { "Combat", "Mode",    "F",   "F",    input_event( 'F',  input_event_t::keyboard_char ), icon_id::burst,     { 245, 200, 100, 255 } } );
+        v.push_back( { "Combat", "Throw",   "t",   "t",    input_event( 't',  input_event_t::keyboard_char ), icon_id::throw_arc, { 255, 180, 95, 255 } } );
+        v.push_back( { "Combat", "Style",   "_",   "_",    input_event( '_',  input_event_t::keyboard_char ), icon_id::sword,     { 235, 165, 255, 255 } } );
+        v.push_back( { "Combat", "Sprint",  "\"",  "\"",   input_event( '"',  input_event_t::keyboard_char ), icon_id::runner,    { 120, 235, 155, 255 } } );
+        v.push_back( { "Combat", "SafeMod", "!",   "!",    input_event( '!',  input_event_t::keyboard_char ), icon_id::shield,    { 255, 215, 85, 255 } } );
+        v.push_back( { "Combat", "Bionics", "p",   "p",    input_event( 'p',  input_event_t::keyboard_char ), icon_id::bolt,      { 100, 195, 255, 255 } } );
+        v.push_back( { "Combat", "Mutate",  "[",   "[",    input_event( '[',  input_event_t::keyboard_char ), icon_id::dna,       { 195, 125, 255, 255 } } );
+        v.push_back( { "Combat", "Dossier", "]",   "]",    input_event( ']',  input_event_t::keyboard_char ), icon_id::star_fav,  { 255, 195, 75, 255 } } );
+
+        // Interact
+        v.push_back( { "Interact", "Examine", "e",  "e",   input_event( 'e',  input_event_t::keyboard_char ), icon_id::hand,        { 125, 230, 155, 255 } } );
+        v.push_back( { "Interact", "Pickup",  "g",  "g",   input_event( 'g',  input_event_t::keyboard_char ), icon_id::hand,        { 140, 235, 175, 255 } } );
+        v.push_back( { "Interact", "AdvInv",  "/",  "/",   input_event( '/',  input_event_t::keyboard_char ), icon_id::backpack,    { 165, 215, 255, 255 } } );
+        v.push_back( { "Interact", "Open",    "o",  "o",   input_event( 'o',  input_event_t::keyboard_char ), icon_id::door,        { 225, 200, 130, 255 } } );
+        v.push_back( { "Interact", "Close",   "c",  "c",   input_event( 'c',  input_event_t::keyboard_char ), icon_id::door,        { 205, 180, 120, 255 } } );
+        v.push_back( { "Interact", "Smash",   "s",  "s",   input_event( 's',  input_event_t::keyboard_char ), icon_id::sword,       { 255, 125, 95, 255 } } );
+        v.push_back( { "Interact", "Grab",    "G",  "G",   input_event( 'G',  input_event_t::keyboard_char ), icon_id::grab,        { 230, 205, 120, 255 } } );
+        v.push_back( { "Interact", "Haul",    "\\", "\\",  input_event( '\\', input_event_t::keyboard_char ), icon_id::grab,        { 180, 215, 240, 255 } } );
+        v.push_back( { "Interact", "Butcher", "B",  "B",   input_event( 'B',  input_event_t::keyboard_char ), icon_id::cleaver,     { 255, 130, 115, 255 } } );
+        v.push_back( { "Interact", "Up",      "<",  "<",   input_event( '<',  input_event_t::keyboard_char ), icon_id::stairs_up,   { 160, 230, 255, 255 } } );
+        v.push_back( { "Interact", "Down",    ">",  ">",   input_event( '>',  input_event_t::keyboard_char ), icon_id::stairs_down, { 160, 230, 255, 255 } } );
+        v.push_back( { "Interact", "Vehicle", "^",  "^",   input_event( '^',  input_event_t::keyboard_char ), icon_id::wheel,       { 245, 205, 105, 255 } } );
+        v.push_back( { "Interact", "Talk",    "C",  "C",   input_event( 'C',  input_event_t::keyboard_char ), icon_id::hand,        { 175, 235, 195, 255 } } );
+
+        // Inv
+        v.push_back( { "Inv", "Inv",      "i", "i",  input_event( 'i', input_event_t::keyboard_char ), icon_id::backpack, { 195, 215, 240, 255 } } );
+        v.push_back( { "Inv", "Wield",    "w", "w",  input_event( 'w', input_event_t::keyboard_char ), icon_id::swap,     { 240, 205, 115, 255 } } );
+        v.push_back( { "Inv", "Wear",     "W", "W",  input_event( 'W', input_event_t::keyboard_char ), icon_id::shield,   { 160, 215, 245, 255 } } );
+        v.push_back( { "Inv", "TakeOff",  "T", "T",  input_event( 'T', input_event_t::keyboard_char ), icon_id::swap,     { 210, 185, 155, 255 } } );
+        v.push_back( { "Inv", "Drop",     "d", "d",  input_event( 'd', input_event_t::keyboard_char ), icon_id::arrow_s,  { 225, 170, 130, 255 } } );
+        v.push_back( { "Inv", "Eat/Drk",  "E", "E",  input_event( 'E', input_event_t::keyboard_char ), icon_id::hand,     { 130, 235, 145, 255 } } );
+        v.push_back( { "Inv", "Use/Act",  "a", "a",  input_event( 'a', input_event_t::keyboard_char ), icon_id::bolt,     { 255, 215, 95, 255 } } );
+        v.push_back( { "Inv", "Unload",   "U", "U",  input_event( 'U', input_event_t::keyboard_char ), icon_id::reload,   { 180, 205, 225, 255 } } );
+        v.push_back( { "Inv", "Read",     "R", "R",  input_event( 'R', input_event_t::keyboard_char ), icon_id::none,     { 170, 215, 255, 255 } } );
+        v.push_back( { "Inv", "Compare",  "I", "I",  input_event( 'I', input_event_t::keyboard_char ), icon_id::swap,     { 195, 205, 220, 255 } } );
+        v.push_back( { "Inv", "SortArm",  "+", "+",  input_event( '+', input_event_t::keyboard_char ), icon_id::shield,   { 195, 205, 220, 255 } } );
+
+        // Craft
+        v.push_back( { "Craft", "Craft",   "&", "&", input_event( '&', input_event_t::keyboard_char ), icon_id::wheel,   { 245, 205, 110, 255 } } );
+        v.push_back( { "Craft", "Build",   "*", "*", input_event( '*', input_event_t::keyboard_char ), icon_id::wheel,   { 225, 185, 120, 255 } } );
+        v.push_back( { "Craft", "Disasm",  "(", "(", input_event( '(', input_event_t::keyboard_char ), icon_id::cleaver, { 215, 165, 145, 255 } } );
+        v.push_back( { "Craft", "Recraft", "-", "-", input_event( '-', input_event_t::keyboard_char ), icon_id::reload,  { 170, 225, 185, 255 } } );
+        v.push_back( { "Craft", "Zones",   "Y", "Y", input_event( 'Y', input_event_t::keyboard_char ), icon_id::compass, { 155, 215, 255, 255 } } );
+        v.push_back( { "Craft", "AutoZon", "O", "O", input_event( 'O', input_event_t::keyboard_char ), icon_id::check_ok,{ 140, 230, 165, 255 } } );
+
+        // Look
+        v.push_back( { "Look", "Look",    "x", "x",  input_event( 'x', input_event_t::keyboard_char ), icon_id::search_glass, { 165, 225, 255, 255 } } );
+        v.push_back( { "Look", "Peek",    "X", "X",  input_event( 'X', input_event_t::keyboard_char ), icon_id::eye_open,     { 220, 210, 140, 255 } } );
+        v.push_back( { "Look", "Map",     "m", "m",  input_event( 'm', input_event_t::keyboard_char ), icon_id::compass,      { 140, 215, 255, 255 } } );
+        v.push_back( { "Look", "ListAll", "V", "V",  input_event( 'V', input_event_t::keyboard_char ), icon_id::search_glass, { 235, 205, 130, 255 } } );
+        v.push_back( { "Look", "Center",  ";", ";",  input_event( ';', input_event_t::keyboard_char ), icon_id::crosshair,    { 195, 205, 220, 255 } } );
+        v.push_back( { "Look", "ZoomIn",  "z", "z",  input_event( 'z', input_event_t::keyboard_char ), icon_id::none,         { 185, 220, 235, 255 } } );
+        v.push_back( { "Look", "ZoomOut", "Z", "Z",  input_event( 'Z', input_event_t::keyboard_char ), icon_id::none,         { 185, 220, 235, 255 } } );
+
+        // Info
+        v.push_back( { "Info", "Char",    "@", "@",  input_event( '@', input_event_t::keyboard_char ), icon_id::none,     { 165, 225, 255, 255 } } );
+        v.push_back( { "Info", "Body",    "{", "{",  input_event( '{', input_event_t::keyboard_char ), icon_id::shield,   { 255, 160, 130, 255 } } );
+        v.push_back( { "Info", "Morale",  "v", "v",  input_event( 'v', input_event_t::keyboard_char ), icon_id::star_fav, { 145, 230, 175, 255 } } );
+        v.push_back( { "Info", "Mission", "M", "M",  input_event( 'M', input_event_t::keyboard_char ), icon_id::compass,  { 245, 210, 105, 255 } } );
+        v.push_back( { "Info", "Faction", "#", "#",  input_event( '#', input_event_t::keyboard_char ), icon_id::none,     { 195, 205, 220, 255 } } );
+        v.push_back( { "Info", "Diary",   ")", ")",  input_event( ')', input_event_t::keyboard_char ), icon_id::none,     { 225, 210, 175, 255 } } );
+        v.push_back( { "Info", "Log",     "P", "P",  input_event( 'P', input_event_t::keyboard_char ), icon_id::none,     { 210, 200, 175, 255 } } );
+        v.push_back( { "Info", "Dossier", "]", "]",  input_event( ']', input_event_t::keyboard_char ), icon_id::star_fav, { 255, 195, 75, 255 } } );
+
+        // Misc
+        v.push_back( { "Misc", "Sleep",   "$", "$",  input_event( '$', input_event_t::keyboard_char ), icon_id::dot_wait, { 145, 185, 255, 255 } } );
+        v.push_back( { "Misc", "Wait",    "|", "|",  input_event( '|', input_event_t::keyboard_char ), icon_id::dot_wait, { 195, 205, 220, 255 } } );
+        v.push_back( { "Misc", "Wait1",   ".", ".",  input_event( '.', input_event_t::keyboard_char ), icon_id::dot_wait, { 195, 205, 220, 255 } } );
+        v.push_back( { "Misc", "Actions", "Enter", "act", input_event( '\n', input_event_t::keyboard_char ), icon_id::grid_more, { 215, 220, 235, 255 } } );
+        v.push_back( { "Misc", "Help",    "?", "?",  input_event( '?', input_event_t::keyboard_char ), icon_id::none,     { 185, 220, 235, 255 } } );
+        v.push_back( { "Misc", "Menu",    "Esc", "esc", input_event( KEY_ESCAPE, input_event_t::keyboard_char ), icon_id::cancel_x, { 235, 155, 155, 255 } } );
+        return v;
+    }();
+    return full;
+}
+
+// =============================================================================
+// Procedural SDL3 Vector Icon Renderer (crisp at any DPI)
+// =============================================================================
+
+void draw_thick_line( const SDL_Renderer_Ptr &renderer, float x1, float y1, float x2, float y2 )
+{
+    SDL_RenderLine( renderer.get(), x1, y1, x2, y2 );
+    SDL_RenderLine( renderer.get(), x1 + 1.0f, y1, x2 + 1.0f, y2 );
+    SDL_RenderLine( renderer.get(), x1, y1 + 1.0f, x2, y2 + 1.0f );
+}
+
+void draw_icon( const SDL_Renderer_Ptr &renderer, const icon_id ic,
+                const int cx, const int cy, const int r, const SDL_Color &col, const uint8_t alpha )
+{
+    if( ic == icon_id::none || r < 4 ) {
+        return;
+    }
+    SetRenderDrawColor( renderer, col.r, col.g, col.b, alpha );
+    const float fx = static_cast<float>( cx );
+    const float fy = static_cast<float>( cy );
+    const float fr = static_cast<float>( r );
+
+    switch( ic ) {
+        case icon_id::arrow_n:
+            draw_thick_line( renderer, fx, fy - fr * 0.75f, fx, fy + fr * 0.70f );
+            draw_thick_line( renderer, fx, fy - fr * 0.75f, fx - fr * 0.55f, fy - fr * 0.15f );
+            draw_thick_line( renderer, fx, fy - fr * 0.75f, fx + fr * 0.55f, fy - fr * 0.15f );
+            break;
+        case icon_id::arrow_s:
+            draw_thick_line( renderer, fx, fy + fr * 0.75f, fx, fy - fr * 0.70f );
+            draw_thick_line( renderer, fx, fy + fr * 0.75f, fx - fr * 0.55f, fy + fr * 0.15f );
+            draw_thick_line( renderer, fx, fy + fr * 0.75f, fx + fr * 0.55f, fy + fr * 0.15f );
+            break;
+        case icon_id::arrow_w:
+            draw_thick_line( renderer, fx - fr * 0.75f, fy, fx + fr * 0.70f, fy );
+            draw_thick_line( renderer, fx - fr * 0.75f, fy, fx - fr * 0.15f, fy - fr * 0.55f );
+            draw_thick_line( renderer, fx - fr * 0.75f, fy, fx - fr * 0.15f, fy + fr * 0.55f );
+            break;
+        case icon_id::arrow_e:
+            draw_thick_line( renderer, fx + fr * 0.75f, fy, fx - fr * 0.70f, fy );
+            draw_thick_line( renderer, fx + fr * 0.75f, fy, fx + fr * 0.15f, fy - fr * 0.55f );
+            draw_thick_line( renderer, fx + fr * 0.75f, fy, fx + fr * 0.15f, fy + fr * 0.55f );
+            break;
+        case icon_id::arrow_nw:
+            draw_thick_line( renderer, fx - fr * 0.65f, fy - fr * 0.65f, fx + fr * 0.55f, fy + fr * 0.55f );
+            draw_thick_line( renderer, fx - fr * 0.65f, fy - fr * 0.65f, fx + fr * 0.05f, fy - fr * 0.65f );
+            draw_thick_line( renderer, fx - fr * 0.65f, fy - fr * 0.65f, fx - fr * 0.65f, fy + fr * 0.05f );
+            break;
+        case icon_id::arrow_ne:
+            draw_thick_line( renderer, fx + fr * 0.65f, fy - fr * 0.65f, fx - fr * 0.55f, fy + fr * 0.55f );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy - fr * 0.65f, fx - fr * 0.05f, fy - fr * 0.65f );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy - fr * 0.65f, fx + fr * 0.65f, fy + fr * 0.05f );
+            break;
+        case icon_id::arrow_sw:
+            draw_thick_line( renderer, fx - fr * 0.65f, fy + fr * 0.65f, fx + fr * 0.55f, fy - fr * 0.55f );
+            draw_thick_line( renderer, fx - fr * 0.65f, fy + fr * 0.65f, fx + fr * 0.05f, fy + fr * 0.65f );
+            draw_thick_line( renderer, fx - fr * 0.65f, fy + fr * 0.65f, fx - fr * 0.65f, fy - fr * 0.05f );
+            break;
+        case icon_id::arrow_se:
+            draw_thick_line( renderer, fx + fr * 0.65f, fy + fr * 0.65f, fx - fr * 0.55f, fy - fr * 0.55f );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy + fr * 0.65f, fx - fr * 0.05f, fy + fr * 0.65f );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy + fr * 0.65f, fx + fr * 0.65f, fy - fr * 0.05f );
+            break;
+        case icon_id::dot_wait: {
+            const int d = std::max( 4, r / 2 );
+            SDL_Rect box{ cx - d / 2, cy - d / 2, d, d };
+            RenderFillRect( renderer, &box );
+            break;
+        }
+        case icon_id::sword:
+            // Diagonal blade + crossguard + pommel
+            draw_thick_line( renderer, fx - fr * 0.65f, fy + fr * 0.65f, fx + fr * 0.72f, fy - fr * 0.72f );
+            draw_thick_line( renderer, fx - fr * 0.45f, fy + fr * 0.05f, fx - fr * 0.05f, fy + fr * 0.45f );
+            break;
+        case icon_id::crosshair: {
+            SDL_Rect ring{ cx - r * 2 / 3, cy - r * 2 / 3, r * 4 / 3, r * 4 / 3 };
+            RenderDrawRect( renderer, &ring );
+            draw_thick_line( renderer, fx - fr * 0.95f, fy, fx - fr * 0.35f, fy );
+            draw_thick_line( renderer, fx + fr * 0.35f, fy, fx + fr * 0.95f, fy );
+            draw_thick_line( renderer, fx, fy - fr * 0.95f, fx, fy - fr * 0.35f );
+            draw_thick_line( renderer, fx, fy + fr * 0.35f, fx, fy + fr * 0.95f );
+            break;
+        }
+        case icon_id::shield:
+            draw_thick_line( renderer, fx - fr * 0.65f, fy - fr * 0.65f, fx + fr * 0.65f, fy - fr * 0.65f );
+            draw_thick_line( renderer, fx - fr * 0.65f, fy - fr * 0.65f, fx - fr * 0.55f, fy + fr * 0.15f );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy - fr * 0.65f, fx + fr * 0.55f, fy + fr * 0.15f );
+            draw_thick_line( renderer, fx - fr * 0.55f, fy + fr * 0.15f, fx, fy + fr * 0.78f );
+            draw_thick_line( renderer, fx + fr * 0.55f, fy + fr * 0.15f, fx, fy + fr * 0.78f );
+            break;
+        case icon_id::reload: {
+            SDL_Rect box{ cx - r * 2 / 3, cy - r / 2, r * 4 / 3, r };
+            RenderDrawRect( renderer, &box );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy - fr * 0.50f, fx + fr * 0.95f, fy - fr * 0.20f );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy - fr * 0.50f, fx + fr * 0.35f, fy - fr * 0.20f );
+            break;
+        }
+        case icon_id::swap:
+            draw_thick_line( renderer, fx - fr * 0.70f, fy - fr * 0.30f, fx + fr * 0.70f, fy - fr * 0.30f );
+            draw_thick_line( renderer, fx + fr * 0.35f, fy - fr * 0.60f, fx + fr * 0.70f, fy - fr * 0.30f );
+            draw_thick_line( renderer, fx + fr * 0.70f, fy + fr * 0.30f, fx - fr * 0.70f, fy + fr * 0.30f );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy + fr * 0.60f, fx - fr * 0.70f, fy + fr * 0.30f );
+            break;
+        case icon_id::burst:
+            draw_thick_line( renderer, fx - fr * 0.65f, fy - fr * 0.45f, fx + fr * 0.65f, fy - fr * 0.45f );
+            draw_thick_line( renderer, fx - fr * 0.45f, fy,             fx + fr * 0.75f, fy );
+            draw_thick_line( renderer, fx - fr * 0.65f, fy + fr * 0.45f, fx + fr * 0.65f, fy + fr * 0.45f );
+            break;
+        case icon_id::hand: {
+            SDL_Rect palm{ cx - r / 2, cy - r / 6, r, r * 2 / 3 };
+            RenderDrawRect( renderer, &palm );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy - fr * 0.70f, fx - fr * 0.35f, fy - fr * 0.15f );
+            draw_thick_line( renderer, fx,              fy - fr * 0.80f, fx,              fy - fr * 0.15f );
+            draw_thick_line( renderer, fx + fr * 0.35f, fy - fr * 0.65f, fx + fr * 0.35f, fy - fr * 0.15f );
+            break;
+        }
+        case icon_id::backpack: {
+            SDL_Rect body{ cx - r * 3 / 5, cy - r * 2 / 5, r * 6 / 5, r * 6 / 5 };
+            RenderDrawRect( renderer, &body );
+            SDL_Rect top{ cx - r / 3, cy - r * 4 / 5, r * 2 / 3, r * 2 / 5 };
+            RenderDrawRect( renderer, &top );
+            draw_thick_line( renderer, fx - fr * 0.45f, fy + fr * 0.10f, fx + fr * 0.45f, fy + fr * 0.10f );
+            break;
+        }
+        case icon_id::compass:
+            draw_thick_line( renderer, fx, fy - fr * 0.80f, fx + fr * 0.45f, fy );
+            draw_thick_line( renderer, fx + fr * 0.45f, fy, fx, fy + fr * 0.80f );
+            draw_thick_line( renderer, fx, fy + fr * 0.80f, fx - fr * 0.45f, fy );
+            draw_thick_line( renderer, fx - fr * 0.45f, fy, fx, fy - fr * 0.80f );
+            break;
+        case icon_id::walk: {
+            SDL_Rect head{ cx - r / 5, cy - r * 4 / 5, r * 2 / 5, r * 2 / 5 };
+            RenderFillRect( renderer, &head );
+            draw_thick_line( renderer, fx, fy - fr * 0.35f, fx, fy + fr * 0.25f );
+            draw_thick_line( renderer, fx, fy + fr * 0.25f, fx - fr * 0.35f, fy + fr * 0.80f );
+            draw_thick_line( renderer, fx, fy + fr * 0.25f, fx + fr * 0.35f, fy + fr * 0.80f );
+            break;
+        }
+        case icon_id::runner: {
+            SDL_Rect head{ cx + r / 6, cy - r * 4 / 5, r * 2 / 5, r * 2 / 5 };
+            RenderFillRect( renderer, &head );
+            draw_thick_line( renderer, fx + fr * 0.25f, fy - fr * 0.30f, fx - fr * 0.10f, fy + fr * 0.20f );
+            draw_thick_line( renderer, fx - fr * 0.10f, fy + fr * 0.20f, fx + fr * 0.55f, fy + fr * 0.70f );
+            draw_thick_line( renderer, fx - fr * 0.10f, fy + fr * 0.20f, fx - fr * 0.60f, fy + fr * 0.65f );
+            draw_thick_line( renderer, fx + fr * 0.10f, fy - fr * 0.10f, fx - fr * 0.50f, fy - fr * 0.25f );
+            break;
+        }
+        case icon_id::crouch: {
+            SDL_Rect head{ cx + r / 6, cy - r / 3, r * 2 / 5, r * 2 / 5 };
+            RenderFillRect( renderer, &head );
+            draw_thick_line( renderer, fx + fr * 0.15f, fy + fr * 0.10f, fx - fr * 0.35f, fy + fr * 0.30f );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy + fr * 0.30f, fx + fr * 0.40f, fy + fr * 0.70f );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy + fr * 0.30f, fx - fr * 0.55f, fy + fr * 0.75f );
+            break;
+        }
+        case icon_id::stairs_up:
+            draw_thick_line( renderer, fx - fr * 0.70f, fy + fr * 0.60f, fx - fr * 0.20f, fy + fr * 0.60f );
+            draw_thick_line( renderer, fx - fr * 0.20f, fy + fr * 0.60f, fx - fr * 0.20f, fy + fr * 0.10f );
+            draw_thick_line( renderer, fx - fr * 0.20f, fy + fr * 0.10f, fx + fr * 0.30f, fy + fr * 0.10f );
+            draw_thick_line( renderer, fx + fr * 0.30f, fy + fr * 0.10f, fx + fr * 0.30f, fy - fr * 0.45f );
+            draw_thick_line( renderer, fx + fr * 0.30f, fy - fr * 0.45f, fx + fr * 0.75f, fy - fr * 0.45f );
+            break;
+        case icon_id::stairs_down:
+            draw_thick_line( renderer, fx - fr * 0.75f, fy - fr * 0.45f, fx - fr * 0.30f, fy - fr * 0.45f );
+            draw_thick_line( renderer, fx - fr * 0.30f, fy - fr * 0.45f, fx - fr * 0.30f, fy + fr * 0.10f );
+            draw_thick_line( renderer, fx - fr * 0.30f, fy + fr * 0.10f, fx + fr * 0.20f, fy + fr * 0.10f );
+            draw_thick_line( renderer, fx + fr * 0.20f, fy + fr * 0.10f, fx + fr * 0.20f, fy + fr * 0.60f );
+            draw_thick_line( renderer, fx + fr * 0.20f, fy + fr * 0.60f, fx + fr * 0.70f, fy + fr * 0.60f );
+            break;
+        case icon_id::door: {
+            SDL_Rect frame{ cx - r / 2, cy - r * 3 / 4, r, r * 3 / 2 };
+            RenderDrawRect( renderer, &frame );
+            SDL_Rect knob{ cx + r / 6, cy, std::max( 3, r / 5 ), std::max( 3, r / 5 ) };
+            RenderFillRect( renderer, &knob );
+            break;
+        }
+        case icon_id::cleaver: {
+            SDL_Rect blade{ cx - r / 2, cy - r * 2 / 3, r, r * 3 / 4 };
+            RenderFillRect( renderer, &blade );
+            draw_thick_line( renderer, fx - fr * 0.45f, fy + fr * 0.10f, fx - fr * 0.45f, fy + fr * 0.80f );
+            break;
+        }
+        case icon_id::wheel: {
+            SDL_Rect rim{ cx - r * 3 / 4, cy - r * 3 / 4, r * 3 / 2, r * 3 / 2 };
+            RenderDrawRect( renderer, &rim );
+            draw_thick_line( renderer, fx - fr * 0.75f, fy, fx + fr * 0.75f, fy );
+            draw_thick_line( renderer, fx, fy, fx, fy + fr * 0.75f );
+            break;
+        }
+        case icon_id::grab:
+            draw_thick_line( renderer, fx - fr * 0.65f, fy - fr * 0.45f, fx - fr * 0.20f, fy );
+            draw_thick_line( renderer, fx - fr * 0.20f, fy, fx - fr * 0.65f, fy + fr * 0.45f );
+            draw_thick_line( renderer, fx + fr * 0.65f, fy - fr * 0.45f, fx + fr * 0.20f, fy );
+            draw_thick_line( renderer, fx + fr * 0.20f, fy, fx + fr * 0.65f, fy + fr * 0.45f );
+            break;
+        case icon_id::bolt:
+            draw_thick_line( renderer, fx + fr * 0.20f, fy - fr * 0.80f, fx - fr * 0.35f, fy + fr * 0.05f );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy + fr * 0.05f, fx + fr * 0.25f, fy + fr * 0.05f );
+            draw_thick_line( renderer, fx + fr * 0.25f, fy + fr * 0.05f, fx - fr * 0.25f, fy + fr * 0.80f );
+            break;
+        case icon_id::dna:
+            draw_thick_line( renderer, fx - fr * 0.45f, fy - fr * 0.75f, fx + fr * 0.45f, fy + fr * 0.75f );
+            draw_thick_line( renderer, fx + fr * 0.45f, fy - fr * 0.75f, fx - fr * 0.45f, fy + fr * 0.75f );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy - fr * 0.35f, fx + fr * 0.35f, fy - fr * 0.35f );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy + fr * 0.35f, fx + fr * 0.35f, fy + fr * 0.35f );
+            break;
+        case icon_id::throw_arc:
+            draw_thick_line( renderer, fx - fr * 0.70f, fy + fr * 0.55f, fx, fy - fr * 0.45f );
+            draw_thick_line( renderer, fx, fy - fr * 0.45f, fx + fr * 0.70f, fy + fr * 0.15f );
+            draw_thick_line( renderer, fx + fr * 0.70f, fy + fr * 0.15f, fx + fr * 0.35f, fy + fr * 0.20f );
+            break;
+        case icon_id::grid_more: {
+            const int d = std::max( 3, r / 3 );
+            const int step = std::max( d + 2, r * 2 / 3 );
+            for( int gy = -1; gy <= 1; ++gy ) {
+                for( int gx = -1; gx <= 1; ++gx ) {
+                    SDL_Rect dot{ cx + gx * step - d / 2, cy + gy * step - d / 2, d, d };
+                    RenderFillRect( renderer, &dot );
+                }
+            }
+            break;
+        }
+        case icon_id::keyboard: {
+            SDL_Rect kb{ cx - r * 4 / 5, cy - r / 2, r * 8 / 5, r };
+            RenderDrawRect( renderer, &kb );
+            draw_thick_line( renderer, fx - fr * 0.55f, fy - fr * 0.15f, fx + fr * 0.55f, fy - fr * 0.15f );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy + fr * 0.22f, fx + fr * 0.35f, fy + fr * 0.22f );
+            break;
+        }
+        case icon_id::eye_open: {
+            draw_thick_line( renderer, fx - fr * 0.75f, fy, fx, fy - fr * 0.50f );
+            draw_thick_line( renderer, fx, fy - fr * 0.50f, fx + fr * 0.75f, fy );
+            draw_thick_line( renderer, fx + fr * 0.75f, fy, fx, fy + fr * 0.50f );
+            draw_thick_line( renderer, fx, fy + fr * 0.50f, fx - fr * 0.75f, fy );
+            const int p = std::max( 4, r / 2 );
+            SDL_Rect pupil{ cx - p / 2, cy - p / 2, p, p };
+            RenderFillRect( renderer, &pupil );
+            break;
+        }
+        case icon_id::eye_closed:
+            draw_thick_line( renderer, fx - fr * 0.70f, fy, fx + fr * 0.70f, fy );
+            draw_thick_line( renderer, fx - fr * 0.60f, fy + fr * 0.55f, fx + fr * 0.60f, fy - fr * 0.55f );
+            break;
+        case icon_id::check_ok:
+            draw_thick_line( renderer, fx - fr * 0.60f, fy + fr * 0.05f, fx - fr * 0.15f, fy + fr * 0.55f );
+            draw_thick_line( renderer, fx - fr * 0.15f, fy + fr * 0.55f, fx + fr * 0.68f, fy - fr * 0.55f );
+            break;
+        case icon_id::cancel_x:
+            draw_thick_line( renderer, fx - fr * 0.58f, fy - fr * 0.58f, fx + fr * 0.58f, fy + fr * 0.58f );
+            draw_thick_line( renderer, fx + fr * 0.58f, fy - fr * 0.58f, fx - fr * 0.58f, fy + fr * 0.58f );
+            break;
+        case icon_id::chevron_left:
+            draw_thick_line( renderer, fx + fr * 0.30f, fy - fr * 0.65f, fx - fr * 0.35f, fy );
+            draw_thick_line( renderer, fx - fr * 0.35f, fy, fx + fr * 0.30f, fy + fr * 0.65f );
+            break;
+        case icon_id::chevron_right:
+            draw_thick_line( renderer, fx - fr * 0.30f, fy - fr * 0.65f, fx + fr * 0.35f, fy );
+            draw_thick_line( renderer, fx + fr * 0.35f, fy, fx - fr * 0.30f, fy + fr * 0.65f );
+            break;
+        case icon_id::star_fav:
+            draw_thick_line( renderer, fx, fy - fr * 0.75f, fx, fy + fr * 0.75f );
+            draw_thick_line( renderer, fx - fr * 0.70f, fy, fx + fr * 0.70f, fy );
+            draw_thick_line( renderer, fx - fr * 0.50f, fy - fr * 0.50f, fx + fr * 0.50f, fy + fr * 0.50f );
+            draw_thick_line( renderer, fx + fr * 0.50f, fy - fr * 0.50f, fx - fr * 0.50f, fy + fr * 0.50f );
+            break;
+        case icon_id::search_glass: {
+            SDL_Rect lens{ cx - r * 3 / 5, cy - r * 3 / 5, r, r };
+            RenderDrawRect( renderer, &lens );
+            draw_thick_line( renderer, fx + fr * 0.30f, fy + fr * 0.30f, fx + fr * 0.80f, fy + fr * 0.80f );
+            break;
+        }
+        case icon_id::dpad_mini: {
+            const int arm = std::max( 4, r / 2 );
+            SDL_Rect hbar{ cx - r * 3 / 4, cy - arm / 2, r * 3 / 2, arm };
+            SDL_Rect vbar{ cx - arm / 2, cy - r * 3 / 4, arm, r * 3 / 2 };
+            RenderFillRect( renderer, &hbar );
+            RenderFillRect( renderer, &vbar );
+            break;
+        }
+        case icon_id::none:
+        default:
+            break;
+    }
+}
+
+// =============================================================================
+// Context & Layout Builders
+// =============================================================================
+
+bool is_map_cursor_category( const std::string &cat )
+{
+    return cat == "OVERMAP" || cat == "LOOKAT" || cat == "ZONE_MANAGER" ||
+           cat == "TARGET" || cat == "VEH_INTERACT";
+}
+
 hud_context resolve_context( const hud_env &env )
 {
     if( env.input_category == "TARGET" ) {
         return hud_context::aiming;
+    }
+    if( env.input_category != "DEFAULTMODE" ) {
+        return hud_context::universal_menu;
     }
     if( !g ) {
         return hud_context::explore;
@@ -84,7 +575,6 @@ hud_context resolve_context( const hud_env &env )
     const Character &you = get_player_character();
     const map &here = get_map();
 
-    // Check if controlling a vehicle
     if( you.in_vehicle ) {
         if( const optional_vpart_position vp = here.veh_at( you.pos_bub( here ) ) ) {
             if( vp->vehicle().player_in_control( here, you ) ) {
@@ -118,6 +608,320 @@ hud_context resolve_context( const hud_env &env )
     return hud_context::explore;
 }
 
+void add_dpad_grid( const int left, const int top, const int cell, const int gap,
+                    const bool include_diagonals, const input_event &center_ev,
+                    const icon_id center_icon )
+{
+    struct dpad_def {
+        int gx;
+        int gy;
+        icon_id icon;
+        input_event ev;
+        bool diag;
+    };
+
+    const dpad_def defs[9] = {
+        { 0, 0, icon_id::arrow_nw, input_event( JOY_LS_UP_LEFT, input_event_t::gamepad ),    true },
+        { 1, 0, icon_id::arrow_n,  input_event( KEY_UP, input_event_t::keyboard_char ),      false },
+        { 2, 0, icon_id::arrow_ne, input_event( JOY_LS_UP_RIGHT, input_event_t::gamepad ),   true },
+        { 0, 1, icon_id::arrow_w,  input_event( KEY_LEFT, input_event_t::keyboard_char ),    false },
+        { 1, 1, center_icon,       center_ev,                                                false },
+        { 2, 1, icon_id::arrow_e,  input_event( KEY_RIGHT, input_event_t::keyboard_char ),   false },
+        { 0, 2, icon_id::arrow_sw, input_event( JOY_LS_DOWN_LEFT, input_event_t::gamepad ),  true },
+        { 1, 2, icon_id::arrow_s,  input_event( KEY_DOWN, input_event_t::keyboard_char ),    false },
+        { 2, 2, icon_id::arrow_se, input_event( JOY_LS_DOWN_RIGHT, input_event_t::gamepad ), true }
+    };
+
+    for( const dpad_def &def : defs ) {
+        if( def.diag && !include_diagonals ) {
+            continue;
+        }
+        hud_button b;
+        b.rect = SDL_Rect{
+            left + def.gx * ( cell + gap ),
+            top + def.gy * ( cell + gap ),
+            cell,
+            cell
+        };
+        b.icon = def.icon;
+        b.ev = def.ev;
+        b.is_dpad = true;
+        b.accent = ( def.gx == 1 && def.gy == 1 )
+                   ? SDL_Color{ 155, 215, 255, 255 }
+                   : SDL_Color{ 205, 215, 230, 255 };
+        g_buttons.push_back( std::move( b ) );
+    }
+}
+
+void build_command_drawer_layout( const hud_env &env, const int cell, const int gap )
+{
+    const int margin_x = std::max( 18, static_cast<int>( env.window_w * 0.04f ) );
+    const int margin_y = std::max( 16, static_cast<int>( env.window_h * 0.05f ) );
+    const int panel_w = env.window_w - margin_x * 2;
+    const int panel_h = env.window_h - margin_y * 2;
+
+    // 8 Category Tabs along top of drawer
+    static const char *tab_names[8] = {
+        "Favs", "Combat", "Act", "Inv", "Craft", "Look", "Info", "Misc"
+    };
+    static const char *tab_cats[8] = {
+        "Favs", "Combat", "Interact", "Inv", "Craft", "Look", "Info", "Misc"
+    };
+
+    const int close_w = std::max( 48, static_cast<int>( cell * 0.85f ) );
+    const int tab_h = std::max( 42, static_cast<int>( cell * 0.68f ) );
+    const int tabs_area_w = panel_w - close_w - gap * 2;
+    const int tab_w = std::max( 52, ( tabs_area_w - gap * 7 ) / 8 );
+
+    for( int t = 0; t < 8; ++t ) {
+        hud_button tb;
+        tb.rect = SDL_Rect{ margin_x + t * ( tab_w + gap ), margin_y, tab_w, tab_h };
+        tb.label = tab_names[t];
+        tb.kind = button_kind::select_drawer_tab;
+        tb.param = t;
+        tb.accent = ( g_state.drawer_tab == t )
+                    ? SDL_Color{ 255, 215, 75, 255 }
+                    : SDL_Color{ 165, 180, 200, 255 };
+        g_buttons.push_back( std::move( tb ) );
+    }
+
+    // Close drawer button (X)
+    {
+        hud_button cb;
+        cb.rect = SDL_Rect{ margin_x + panel_w - close_w, margin_y, close_w, tab_h };
+        cb.icon = icon_id::cancel_x;
+        cb.kind = button_kind::close_drawer;
+        cb.accent = SDL_Color{ 255, 115, 100, 255 };
+        g_buttons.push_back( std::move( cb ) );
+    }
+
+    // Gather matching items for current tab
+    const std::vector<drawer_item> &all = get_full_drawer_catalog();
+    std::vector<const drawer_item *> items;
+    if( g_state.drawer_tab == 0 ) {
+        const std::vector<std::string> favs = load_favorites();
+        for( const std::string &fk : favs ) {
+            for( const drawer_item &di : all ) {
+                if( di.fav_key == fk ) {
+                    items.push_back( &di );
+                    break;
+                }
+            }
+        }
+    } else {
+        const std::string want = tab_cats[std::clamp( g_state.drawer_tab, 1, 7 )];
+        for( const drawer_item &di : all ) {
+            if( want == di.cat ) {
+                items.push_back( &di );
+            }
+        }
+    }
+
+    // Grid layout
+    const int grid_top = margin_y + tab_h + gap * 2;
+    const int footer_h = std::max( 40, static_cast<int>( cell * 0.62f ) );
+    const int grid_h = std::max( 60, panel_h - tab_h - footer_h - gap * 4 );
+    const int cols = std::clamp( panel_w / std::max( 88, static_cast<int>( cell * 1.35f ) ), 4, 7 );
+    const int tile_w = ( panel_w - gap * ( cols - 1 ) ) / cols;
+    const int tile_h = std::clamp( static_cast<int>( cell * 1.05f ), 56, 104 );
+    const int rows = std::max( 1, ( grid_h + gap ) / ( tile_h + gap ) );
+    const int per_page = std::max( 1, cols * rows );
+    const int total_pages = std::max( 1, ( static_cast<int>( items.size() ) + per_page - 1 ) / per_page );
+    g_state.drawer_page = std::clamp( g_state.drawer_page, 0, total_pages - 1 );
+
+    const int start_idx = g_state.drawer_page * per_page;
+    const int end_idx = std::min( static_cast<int>( items.size() ), start_idx + per_page );
+
+    for( int i = start_idx; i < end_idx; ++i ) {
+        const int local = i - start_idx;
+        const int col = local % cols;
+        const int row = local / cols;
+        const drawer_item &di = *items[i];
+
+        hud_button b;
+        b.rect = SDL_Rect{
+            margin_x + col * ( tile_w + gap ),
+            grid_top + row * ( tile_h + gap ),
+            tile_w,
+            tile_h
+        };
+        b.label = di.label;
+        b.sublabel = di.key_hint;
+        b.fav_key = di.fav_key;
+        b.ev = di.ev;
+        b.icon = di.icon;
+        b.accent = di.accent;
+        b.kind = button_kind::drawer_action;
+        b.is_pinned = is_favorite( di.fav_key );
+        g_buttons.push_back( std::move( b ) );
+    }
+
+    // Footer: Page Prev/Next + Keyboard shortcut
+    const int footer_y = margin_y + panel_h - footer_h;
+    const int nav_w = std::max( 64, static_cast<int>( cell * 1.1f ) );
+    if( total_pages > 1 ) {
+        hud_button prev;
+        prev.rect = SDL_Rect{ margin_x, footer_y, nav_w, footer_h };
+        prev.icon = icon_id::chevron_left;
+        prev.kind = button_kind::drawer_page_prev;
+        prev.accent = SDL_Color{ 185, 215, 240, 255 };
+        g_buttons.push_back( std::move( prev ) );
+
+        hud_button next;
+        next.rect = SDL_Rect{ margin_x + nav_w + gap, footer_y, nav_w, footer_h };
+        next.icon = icon_id::chevron_right;
+        next.kind = button_kind::drawer_page_next;
+        next.accent = SDL_Color{ 185, 215, 240, 255 };
+        g_buttons.push_back( std::move( next ) );
+    }
+
+    hud_button kb;
+    kb.rect = SDL_Rect{ margin_x + panel_w - nav_w, footer_y, nav_w, footer_h };
+    kb.icon = icon_id::keyboard;
+    kb.sublabel = "KB";
+    kb.kind = button_kind::toggle_keyboard;
+    kb.accent = SDL_Color{ 170, 220, 255, 255 };
+    g_buttons.push_back( std::move( kb ) );
+}
+
+void build_universal_menu_layout( const hud_env &env, const int cell, const int gap )
+{
+    if( g_state.last_menu_category != env.input_category ) {
+        g_state.last_menu_category = env.input_category;
+        g_state.menu_page = 0;
+        g_state.menu_dpad_open = is_map_cursor_category( env.input_category );
+    }
+
+    const int margin_x = std::max( 10, static_cast<int>( env.window_w * 0.015f ) );
+    const int margin_y = std::max( 8, static_cast<int>( env.window_h * 0.015f ) );
+    const int bar_h = std::clamp( static_cast<int>( cell * 0.72f ), 42, 68 );
+    const int bar_y = env.window_h - margin_y - bar_h;
+
+    // Optional toggleable Mini-D-Pad above bottom strip
+    if( env.has_directions && g_state.menu_dpad_open ) {
+        const int mini_cell = std::clamp( static_cast<int>( cell * 0.80f ), 40, 84 );
+        const int dpad_h = mini_cell * 3 + gap * 2;
+        add_dpad_grid( margin_x, bar_y - gap * 2 - dpad_h, mini_cell, gap, env.has_diagonals,
+                       input_event( '\n', input_event_t::keyboard_char ), icon_id::check_ok );
+    }
+
+    // Build ordered list of screen actions (Confirm, Back, Tab, PgUp/PgDn, Search, then screen-specific)
+    std::vector<screen_action> ordered;
+    auto push_unique = [&ordered]( const screen_action &sa ) {
+        for( const screen_action &ex : ordered ) {
+            if( ex.ev == sa.ev ) {
+                return;
+            }
+        }
+        ordered.push_back( sa );
+    };
+
+    // High-priority universal navigation buttons
+    push_unique( { "CONFIRM", _( "OK" ), input_event( '\n', input_event_t::keyboard_char ) } );
+    push_unique( { "QUIT", _( "Back" ), input_event( KEY_ESCAPE, input_event_t::keyboard_char ) } );
+
+    for( const screen_action &sa : env.screen_actions ) {
+        if( sa.action_id == "CONFIRM" || sa.action_id == "QUIT" ||
+            sa.action_id == "UP" || sa.action_id == "DOWN" ||
+            sa.action_id == "LEFT" || sa.action_id == "RIGHT" ||
+            sa.action_id == "LEFTUP" || sa.action_id == "LEFTDOWN" ||
+            sa.action_id == "RIGHTUP" || sa.action_id == "RIGHTDOWN" ||
+            sa.action_id == "ANY_INPUT" ) {
+            continue;
+        }
+        push_unique( sa );
+    }
+
+    // Right-side fixed utility controls on the bottom strip: [D-Pad?] [KB] [>] [<]
+    const int util_w = std::clamp( static_cast<int>( cell * 0.85f ), 46, 78 );
+    int right_edge = env.window_w - margin_x;
+
+    // KB button
+    {
+        right_edge -= util_w;
+        hud_button kb;
+        kb.rect = SDL_Rect{ right_edge, bar_y, util_w, bar_h };
+        kb.icon = icon_id::keyboard;
+        kb.kind = button_kind::toggle_keyboard;
+        kb.accent = SDL_Color{ 165, 220, 255, 255 };
+        g_buttons.push_back( std::move( kb ) );
+        right_edge -= gap;
+    }
+
+    // Mini D-Pad toggle button (when directions are registered)
+    if( env.has_directions ) {
+        right_edge -= util_w;
+        hud_button dp;
+        dp.rect = SDL_Rect{ right_edge, bar_y, util_w, bar_h };
+        dp.icon = icon_id::dpad_mini;
+        dp.kind = button_kind::toggle_menu_dpad;
+        dp.accent = g_state.menu_dpad_open
+                    ? SDL_Color{ 255, 215, 75, 255 }
+                    : SDL_Color{ 185, 200, 220, 255 };
+        g_buttons.push_back( std::move( dp ) );
+        right_edge -= gap;
+    }
+
+    // Calculate pagination for action buttons
+    const int btn_w = std::clamp( static_cast<int>( cell * 1.18f ), 68, 120 );
+    int avail_w = std::max( btn_w, right_edge - margin_x );
+    const int max_no_pager = std::max( 1, ( avail_w + gap ) / ( btn_w + gap ) );
+    const bool needs_pager = static_cast<int>( ordered.size() ) > max_no_pager;
+
+    if( needs_pager ) {
+        const int pg_w = std::clamp( static_cast<int>( cell * 0.70f ), 40, 64 );
+        right_edge -= pg_w;
+        hud_button next;
+        next.rect = SDL_Rect{ right_edge, bar_y, pg_w, bar_h };
+        next.icon = icon_id::chevron_right;
+        next.kind = button_kind::menu_page_next;
+        next.accent = SDL_Color{ 200, 220, 245, 255 };
+        g_buttons.push_back( std::move( next ) );
+        right_edge -= gap;
+
+        right_edge -= pg_w;
+        hud_button prev;
+        prev.rect = SDL_Rect{ right_edge, bar_y, pg_w, bar_h };
+        prev.icon = icon_id::chevron_left;
+        prev.kind = button_kind::menu_page_prev;
+        prev.accent = SDL_Color{ 200, 220, 245, 255 };
+        g_buttons.push_back( std::move( prev ) );
+        right_edge -= gap;
+
+        avail_w = std::max( btn_w, right_edge - margin_x );
+    }
+
+    const int per_page = std::max( 1, ( avail_w + gap ) / ( btn_w + gap ) );
+    const int total_pages = std::max( 1, ( static_cast<int>( ordered.size() ) + per_page - 1 ) / per_page );
+    g_state.menu_page = std::clamp( g_state.menu_page, 0, total_pages - 1 );
+
+    const int start = g_state.menu_page * per_page;
+    const int end = std::min( static_cast<int>( ordered.size() ), start + per_page );
+    int x = margin_x;
+
+    for( int i = start; i < end; ++i ) {
+        const screen_action &sa = ordered[i];
+        hud_button b;
+        b.rect = SDL_Rect{ x, bar_y, btn_w, bar_h };
+        b.ev = sa.ev;
+        b.label = sa.label;
+        if( sa.action_id == "CONFIRM" ) {
+            b.icon = icon_id::check_ok;
+            b.accent = SDL_Color{ 125, 235, 155, 255 };
+        } else if( sa.action_id == "QUIT" ) {
+            b.icon = icon_id::cancel_x;
+            b.accent = SDL_Color{ 255, 125, 110, 255 };
+        } else if( sa.action_id == "FILTER" || sa.action_id == "SEARCH" || sa.ev.get_first_input() == '/' ) {
+            b.icon = icon_id::search_glass;
+            b.accent = SDL_Color{ 155, 220, 255, 255 };
+        } else {
+            b.accent = SDL_Color{ 195, 210, 230, 255 };
+        }
+        g_buttons.push_back( std::move( b ) );
+        x += btn_w + gap;
+    }
+}
+
 void rebuild_layout( const hud_env &env )
 {
     g_buttons.clear();
@@ -135,55 +939,211 @@ void rebuild_layout( const hud_env &env )
 
     const hud_context ctx = resolve_context( env );
 
+    // Universal Menu Controls for all non-DEFAULTMODE / non-TARGET screens
+    if( ctx == hud_context::universal_menu ) {
+        g_state.drawer_open = false;
+        build_universal_menu_layout( env, cell, gap );
+        return;
+    }
+
+    // If HUD is collapsed, show only a small translucent Eye restore pill in top-right
+    if( g_state.hud_collapsed ) {
+        const int eye_sz = std::clamp( static_cast<int>( cell * 0.72f ), 40, 68 );
+        hud_button eye;
+        eye.rect = SDL_Rect{ env.window_w - margin_x - eye_sz, std::max( 10, margin_y / 2 ), eye_sz, eye_sz };
+        eye.icon = icon_id::eye_open;
+        eye.kind = button_kind::toggle_collapse;
+        eye.accent = SDL_Color{ 170, 210, 240, 255 };
+        g_buttons.push_back( std::move( eye ) );
+        return;
+    }
+
+    // If Command Drawer is open, build full categorized drawer overlay
+    if( g_state.drawer_open ) {
+        build_command_drawer_layout( env, cell, gap );
+        return;
+    }
+
     // =========================================================================
     // 1. Left Thumb: Fixed 8-Way D-Pad (3x3 grid)
     // =========================================================================
     const int dpad_left = margin_x;
     const int dpad_top = env.window_h - margin_y - ( cell * 3 + gap * 2 );
-
-    struct dpad_def {
-        int gx;
-        int gy;
-        const char *label;
-        input_event ev;
-    };
-
     const input_event center_ev = ( ctx == hud_context::aiming )
                                   ? input_event( 'f', input_event_t::keyboard_char )
                                   : input_event( '.', input_event_t::keyboard_char );
-    const char *center_lbl = ( ctx == hud_context::aiming ) ? "OK" : ".";
+    const icon_id center_ic = ( ctx == hud_context::aiming ) ? icon_id::crosshair : icon_id::dot_wait;
+    add_dpad_grid( dpad_left, dpad_top, cell, gap, true, center_ev, center_ic );
 
-    const dpad_def dpad_cells[9] = {
-        { 0, 0, "NW", input_event( JOY_LS_UP_LEFT, input_event_t::gamepad ) },
-        { 1, 0, "^",  input_event( KEY_UP, input_event_t::keyboard_char ) },
-        { 2, 0, "NE", input_event( JOY_LS_UP_RIGHT, input_event_t::gamepad ) },
-        { 0, 1, "<",  input_event( KEY_LEFT, input_event_t::keyboard_char ) },
-        { 1, 1, center_lbl, center_ev },
-        { 2, 1, ">",  input_event( KEY_RIGHT, input_event_t::keyboard_char ) },
-        { 0, 2, "SW", input_event( JOY_LS_DOWN_LEFT, input_event_t::gamepad ) },
-        { 1, 2, "v",  input_event( KEY_DOWN, input_event_t::keyboard_char ) },
-        { 2, 2, "SE", input_event( JOY_LS_DOWN_RIGHT, input_event_t::gamepad ) }
-    };
+    // =========================================================================
+    // 2. Top-Left: Stance/Posture Pill (tappable!) + Sprint/Sneak Toggle
+    // =========================================================================
+    if( g ) {
+        const Character &you = get_player_character();
+        const int top_y = std::max( 10, static_cast<int>( env.window_h * 0.015f ) );
+        const int pill_w = std::clamp( env.window_w / 8, 118, 210 );
+        const int pill_h = std::clamp( env.window_h / 16, 40, 64 );
 
-    for( const dpad_def &def : dpad_cells ) {
-        hud_button b;
-        b.rect = SDL_Rect{
-            dpad_left + def.gx * ( cell + gap ),
-            dpad_top + def.gy * ( cell + gap ),
-            cell,
-            cell
-        };
-        b.label = def.label;
-        b.ev = def.ev;
-        b.is_dpad = true;
-        b.accent = ( def.gx == 1 && def.gy == 1 )
-                   ? SDL_Color{ 180, 210, 255, 255 }
-                   : SDL_Color{ 205, 215, 230, 255 };
-        g_buttons.push_back( std::move( b ) );
+        // Movement Mode (Sprint / Sneak / Walk) button directly right of Stance pill
+        const int move_w = std::clamp( static_cast<int>( cell * 0.96f ), 52, 86 );
+        hud_button mv;
+        mv.rect = SDL_Rect{ margin_x + pill_w + gap, top_y, move_w, pill_h };
+        mv.ev = input_event( '"', input_event_t::keyboard_char );
+        if( you.is_running() ) {
+            mv.icon = icon_id::runner;
+            mv.sublabel = _( "RUN" );
+            mv.accent = SDL_Color{ 255, 195, 75, 255 };
+        } else if( you.is_crouching() || you.is_prone() ) {
+            mv.icon = icon_id::crouch;
+            mv.sublabel = you.is_prone() ? _( "PRN" ) : _( "SNK" );
+            mv.accent = SDL_Color{ 115, 225, 255, 255 };
+        } else {
+            mv.icon = icon_id::walk;
+            mv.sublabel = _( "WLK" );
+            mv.accent = SDL_Color{ 195, 210, 225, 255 };
+        }
+        g_buttons.push_back( std::move( mv ) );
     }
 
     // =========================================================================
-    // 2. Right Thumb: Context-Sensitive Action Cluster
+    // 3. Top-Right Utility Pills: [KB] [MORE ⊞] [👁]
+    // =========================================================================
+    const int util_sz = std::clamp( static_cast<int>( cell * 0.76f ), 44, 72 );
+    const int util_y = std::max( 10, static_cast<int>( env.window_h * 0.015f ) );
+
+    {
+        hud_button eye;
+        eye.rect = SDL_Rect{ env.window_w - margin_x - util_sz, util_y, util_sz, util_sz };
+        eye.icon = icon_id::eye_closed;
+        eye.kind = button_kind::toggle_collapse;
+        eye.accent = SDL_Color{ 180, 195, 215, 255 };
+        g_buttons.push_back( std::move( eye ) );
+
+        hud_button more;
+        more.rect = SDL_Rect{ env.window_w - margin_x - util_sz * 2 - gap, util_y, util_sz, util_sz };
+        more.icon = icon_id::grid_more;
+        more.sublabel = _( "ALL" );
+        more.kind = button_kind::toggle_drawer;
+        more.accent = SDL_Color{ 255, 215, 85, 255 };
+        g_buttons.push_back( std::move( more ) );
+
+        hud_button kb;
+        kb.rect = SDL_Rect{ env.window_w - margin_x - util_sz * 3 - gap * 2, util_y, util_sz, util_sz };
+        kb.icon = icon_id::keyboard;
+        kb.kind = button_kind::toggle_keyboard;
+        kb.accent = SDL_Color{ 165, 220, 255, 255 };
+        g_buttons.push_back( std::move( kb ) );
+    }
+
+    // =========================================================================
+    // 4. Live Dynamic World & Combat Context Pills (up to 4 auto-appearing pills)
+    // =========================================================================
+    if( g && ctx != hud_context::aiming ) {
+        const avatar &you = get_avatar();
+        const map &here = get_map();
+        const tripoint_bub_ms pos = you.pos_bub( here );
+
+        struct ctx_pill {
+            icon_id icon;
+            std::string sub;
+            input_event ev;
+            SDL_Color col;
+        };
+        std::vector<ctx_pill> pills;
+        auto push_pill = [&pills]( icon_id ic, const std::string &sub, int key, SDL_Color col ) {
+            if( pills.size() >= 4 ) {
+                return;
+            }
+            for( const ctx_pill &p : pills ) {
+                if( p.ev.get_first_input() == key ) {
+                    return;
+                }
+            }
+            pills.push_back( { ic, sub, input_event( key, input_event_t::keyboard_char ), col } );
+        };
+
+        // World/Tile triggers
+        if( here.has_flag( ter_furn_flag::TFLAG_GOES_UP, pos ) ) {
+            push_pill( icon_id::stairs_up, _( "UP" ), '<', { 140, 230, 255, 255 } );
+        }
+        if( here.has_flag( ter_furn_flag::TFLAG_GOES_DOWN, pos ) ) {
+            push_pill( icon_id::stairs_down, _( "DN" ), '>', { 140, 230, 255, 255 } );
+        }
+
+        bool adj_door = false;
+        bool near_corpse = false;
+        bool adj_veh = false;
+        for( const tripoint_bub_ms &p : here.points_in_radius( pos, 1 ) ) {
+            if( here.has_flag( ter_furn_flag::TFLAG_DOOR, p ) ) {
+                adj_door = true;
+            }
+            if( here.veh_at( p ) ) {
+                adj_veh = true;
+            }
+            if( !near_corpse && here.has_items( p ) ) {
+                for( const item &it : here.i_at( p ) ) {
+                    if( it.is_corpse() ) {
+                        near_corpse = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if( you.get_grab_type() != object_type::NONE ) {
+            push_pill( icon_id::grab, _( "REL" ), 'G', { 255, 200, 95, 255 } );
+        } else if( you.is_hauling() ) {
+            push_pill( icon_id::grab, _( "HAUL" ), '\\', { 175, 220, 245, 255 } );
+        }
+        if( near_corpse && ctx == hud_context::explore ) {
+            push_pill( icon_id::cleaver, _( "BUTCH" ), 'B', { 255, 130, 110, 255 } );
+        }
+        if( adj_door && ctx == hud_context::explore ) {
+            push_pill( icon_id::door, _( "DOOR" ), 'o', { 230, 205, 125, 255 } );
+        }
+        if( adj_veh && ctx != hud_context::driving ) {
+            push_pill( icon_id::wheel, _( "VEH" ), '^', { 245, 205, 100, 255 } );
+        }
+        if( here.has_items( pos ) && ctx == hud_context::explore ) {
+            push_pill( icon_id::backpack, _( "LOOT" ), '/', { 150, 230, 175, 255 } );
+        }
+
+        // Combat & Abilities triggers
+        const item_location wielded = you.get_wielded_item();
+        if( wielded && wielded->is_gun() && wielded->ammo_remaining() <= 0 ) {
+            push_pill( icon_id::reload, _( "RLD" ), 'r', { 255, 140, 85, 255 } );
+        }
+        if( ctx == hud_context::melee_danger || ctx == hud_context::ranged_danger ) {
+            if( !you.get_bionics().empty() ) {
+                push_pill( icon_id::bolt, _( "CBM" ), 'p', { 100, 195, 255, 255 } );
+            }
+            if( !you.get_mutations().empty() ) {
+                push_pill( icon_id::dna, _( "MUT" ), '[', { 195, 125, 255, 255 } );
+            }
+            push_pill( icon_id::throw_arc, _( "THR" ), 't', { 255, 185, 95, 255 } );
+        }
+
+        if( !pills.empty() ) {
+            const int pill_sz = std::clamp( static_cast<int>( cell * 0.78f ), 44, 72 );
+            const int total_w = static_cast<int>( pills.size() ) * pill_sz +
+                                ( static_cast<int>( pills.size() ) - 1 ) * gap;
+            int px = ( env.window_w - total_w ) / 2;
+            const int py = env.window_h - margin_y - pill_sz;
+            for( const ctx_pill &cp : pills ) {
+                hud_button b;
+                b.rect = SDL_Rect{ px, py, pill_sz, pill_sz };
+                b.icon = cp.icon;
+                b.sublabel = cp.sub;
+                b.ev = cp.ev;
+                b.accent = cp.col;
+                g_buttons.push_back( std::move( b ) );
+                px += pill_sz + gap;
+            }
+        }
+    }
+
+    // =========================================================================
+    // 5. Right Thumb: Context-Sensitive 4-Button Action Cluster (with Icons)
     // =========================================================================
     const int pri_size = static_cast<int>( std::round( cell * 1.38f ) );
     const int sec_size = static_cast<int>( std::round( cell * 0.96f ) );
@@ -195,7 +1155,6 @@ void rebuild_layout( const hud_env &env )
     const SDL_Rect rect_sec_top{ pri_x + ( pri_size - sec_size ), pri_y - gap - sec_size, sec_size, sec_size };
     const SDL_Rect rect_sec_diag{ pri_x - gap - sec_size, pri_y - gap - sec_size, sec_size, sec_size };
 
-    // Stance accent color for quick visual recognition
     combat_overhaul::combat_stance st = combat_overhaul::combat_stance::balanced;
     if( g ) {
         st = static_cast<combat_overhaul::combat_stance>( get_player_character().combat_stance_val );
@@ -206,12 +1165,12 @@ void rebuild_layout( const hud_env &env )
         SDL_Color{ 215, 220, 230, 255 };
     const std::string stance_lbl = combat_overhaul::stance_short_label( st );
 
-    auto add_btn = []( const SDL_Rect &r, const std::string &lbl, const std::string &sub,
+    auto add_btn = []( const SDL_Rect &r, const icon_id ic, const std::string &sub,
                        const input_event &ev, const SDL_Color &acc, bool primary = false,
                        button_kind kind = button_kind::key_event ) {
         hud_button b;
         b.rect = r;
-        b.label = lbl;
+        b.icon = ic;
         b.sublabel = sub;
         b.ev = ev;
         b.accent = acc;
@@ -227,46 +1186,46 @@ void rebuild_layout( const hud_env &env )
                 const map &here = get_map();
                 items_here = here.has_items( get_player_character().pos_bub( here ) );
             }
-            add_btn( rect_primary, items_here ? _( "GET" ) : _( "ACT" ), "",
+            add_btn( rect_primary, icon_id::hand, items_here ? _( "GET" ) : _( "ACT" ),
                      input_event( items_here ? 'g' : 'e', input_event_t::keyboard_char ),
                      SDL_Color{ 120, 230, 155, 255 }, true );
-            add_btn( rect_sec_left, _( "INV" ), "",
+            add_btn( rect_sec_left, icon_id::backpack, _( "INV" ),
                      input_event( 'i', input_event_t::keyboard_char ),
                      SDL_Color{ 210, 215, 230, 255 } );
-            add_btn( rect_sec_top, _( "MAP" ), "",
+            add_btn( rect_sec_top, icon_id::compass, _( "MAP" ),
                      input_event( 'm', input_event_t::keyboard_char ),
                      SDL_Color{ 155, 210, 255, 255 } );
-            add_btn( rect_sec_diag, _( "WAIT" ), "",
-                     input_event( '.', input_event_t::keyboard_char ),
-                     SDL_Color{ 200, 200, 210, 255 } );
+            add_btn( rect_sec_diag, icon_id::search_glass, _( "LOOK" ),
+                     input_event( 'x', input_event_t::keyboard_char ),
+                     SDL_Color{ 200, 215, 230, 255 } );
             break;
         }
         case hud_context::melee_danger: {
-            add_btn( rect_primary, _( "ATK" ), "",
+            add_btn( rect_primary, icon_id::sword, _( "ATK" ),
                      input_event( '\t', input_event_t::keyboard_char ),
                      SDL_Color{ 255, 105, 85, 255 }, true );
-            add_btn( rect_sec_left, stance_lbl, _( "STN" ),
+            add_btn( rect_sec_left, icon_id::shield, stance_lbl,
                      input_event( '`', input_event_t::keyboard_char ),
                      stance_col );
-            add_btn( rect_sec_top, _( "SWAP" ), "",
+            add_btn( rect_sec_top, icon_id::swap, _( "SWAP" ),
                      input_event( 'w', input_event_t::keyboard_char ),
                      SDL_Color{ 235, 200, 110, 255 } );
-            add_btn( rect_sec_diag, _( "WAIT" ), "",
-                     input_event( '.', input_event_t::keyboard_char ),
+            add_btn( rect_sec_diag, icon_id::backpack, _( "INV" ),
+                     input_event( 'i', input_event_t::keyboard_char ),
                      SDL_Color{ 180, 210, 240, 255 } );
             break;
         }
         case hud_context::ranged_danger: {
-            add_btn( rect_primary, _( "AIM" ), "",
+            add_btn( rect_primary, icon_id::crosshair, _( "AIM" ),
                      input_event( 'f', input_event_t::keyboard_char ),
                      SDL_Color{ 255, 165, 70, 255 }, true );
-            add_btn( rect_sec_left, _( "RLD" ), "",
+            add_btn( rect_sec_left, icon_id::reload, _( "RLD" ),
                      input_event( 'r', input_event_t::keyboard_char ),
                      SDL_Color{ 140, 225, 255, 255 } );
-            add_btn( rect_sec_top, _( "MODE" ), "",
+            add_btn( rect_sec_top, icon_id::burst, _( "MODE" ),
                      input_event( 'F', input_event_t::keyboard_char ),
                      SDL_Color{ 240, 205, 110, 255 } );
-            add_btn( rect_sec_diag, stance_lbl, _( "STN" ),
+            add_btn( rect_sec_diag, icon_id::shield, stance_lbl,
                      input_event( '`', input_event_t::keyboard_char ),
                      stance_col );
             break;
@@ -275,57 +1234,37 @@ void rebuild_layout( const hud_env &env )
             const combat_overhaul::aim_tier tier = combat_overhaul::get_player_aim_tier();
             const int fire_key = ( tier == combat_overhaul::aim_tier::quick ) ? 'f' :
                                  ( tier == combat_overhaul::aim_tier::precise ? 'p' : 'c' );
-            add_btn( rect_primary, _( "FIRE" ), combat_overhaul::aim_tier_label( tier ),
+            add_btn( rect_primary, icon_id::crosshair, combat_overhaul::aim_tier_label( tier ),
                      input_event( fire_key, input_event_t::keyboard_char ),
                      SDL_Color{ 255, 85, 75, 255 }, true );
-            add_btn( rect_sec_left, combat_overhaul::aim_tier_label( tier ), _( "TIER" ),
+            add_btn( rect_sec_left, icon_id::burst, combat_overhaul::aim_tier_label( tier ),
                      input_event(),
                      SDL_Color{ 255, 215, 85, 255 }, false, button_kind::cycle_aim_tier );
-            add_btn( rect_sec_top, _( "NEXT" ), "",
+            add_btn( rect_sec_top, icon_id::chevron_right, _( "NEXT" ),
                      input_event( '+', input_event_t::keyboard_char ),
                      SDL_Color{ 130, 225, 255, 255 } );
-            add_btn( rect_sec_diag, _( "ESC" ), "",
+            add_btn( rect_sec_diag, icon_id::cancel_x, _( "ESC" ),
                      input_event( KEY_ESCAPE, input_event_t::keyboard_char ),
-                     SDL_Color{ 210, 160, 160, 255 } );
+                     SDL_Color{ 230, 145, 145, 255 } );
             break;
         }
         case hud_context::driving: {
-            add_btn( rect_primary, _( "GAS" ), "",
+            add_btn( rect_primary, icon_id::arrow_n, _( "GAS" ),
                      input_event( KEY_UP, input_event_t::keyboard_char ),
                      SDL_Color{ 120, 235, 150, 255 }, true );
-            add_btn( rect_sec_left, _( "BRK" ), "",
+            add_btn( rect_sec_left, icon_id::arrow_s, _( "BRK" ),
                      input_event( KEY_DOWN, input_event_t::keyboard_char ),
                      SDL_Color{ 255, 120, 95, 255 } );
-            add_btn( rect_sec_top, _( "CTRL" ), "",
+            add_btn( rect_sec_top, icon_id::wheel, _( "CTRL" ),
                      input_event( '^', input_event_t::keyboard_char ),
                      SDL_Color{ 235, 205, 120, 255 } );
-            add_btn( rect_sec_diag, _( "WAIT" ), "",
+            add_btn( rect_sec_diag, icon_id::dot_wait, _( "WAIT" ),
                      input_event( '.', input_event_t::keyboard_char ),
                      SDL_Color{ 195, 205, 220, 255 } );
             break;
         }
-    }
-
-    // =========================================================================
-    // 3. Compact Top-Right Utility Pills (Inv / Menu / Escape)
-    // =========================================================================
-    const int util_w = static_cast<int>( std::round( cell * 0.92f ) );
-    const int util_h = static_cast<int>( std::round( cell * 0.56f ) );
-    const int util_y = std::max( 10, margin_y / 2 );
-
-    if( ctx != hud_context::aiming ) {
-        add_btn( SDL_Rect{ env.window_w - margin_x - util_w, util_y, util_w, util_h },
-                 _( "MENU" ), "",
-                 input_event( KEY_ESCAPE, input_event_t::keyboard_char ),
-                 SDL_Color{ 195, 205, 220, 255 } );
-        add_btn( SDL_Rect{ env.window_w - margin_x - util_w * 2 - gap, util_y, util_w, util_h },
-                 _( "INV" ), "",
-                 input_event( 'i', input_event_t::keyboard_char ),
-                 SDL_Color{ 185, 215, 235, 255 } );
-        add_btn( SDL_Rect{ env.window_w - margin_x - util_w * 3 - gap * 2, util_y, util_w, util_h },
-                 _( "LOG" ), "",
-                 input_event( 'P', input_event_t::keyboard_char ),
-                 SDL_Color{ 210, 200, 175, 255 } );
+        case hud_context::universal_menu:
+            break;
     }
 }
 
@@ -375,7 +1314,11 @@ bool is_active_for_category( const std::string &category )
     if( get_option<std::string>( "ANDROID_HUD_MODE" ) != "dynamic" ) {
         return false;
     }
-    return category == "DEFAULTMODE" || category == "TARGET";
+    if( category == "STRING_INPUT" || category == "STRING_EDITOR" ||
+        category == "HELP_KEYBINDINGS" ) {
+        return false;
+    }
+    return true;
 }
 
 bool is_hud_touch_active()
@@ -383,9 +1326,15 @@ bool is_hud_touch_active()
     return g_state.active;
 }
 
+bool is_drawer_open()
+{
+    return g_state.drawer_open;
+}
+
 bool handle_finger_down( const hud_env &env, const float x, const float y, const uint32_t ticks )
 {
-    if( !env.hud_visible || env.ime_visible || !is_active_for_category( env.input_category ) ) {
+    if( !env.hud_visible || env.ime_visible || env.wants_text_input ||
+        !is_active_for_category( env.input_category ) ) {
         g_state.active = false;
         g_state.active_btn_idx = -1;
         return false;
@@ -394,6 +1343,13 @@ bool handle_finger_down( const hud_env &env, const float x, const float y, const
     rebuild_layout( env );
     const int idx = hit_test_button( x, y );
     if( idx < 0 ) {
+        if( g_state.drawer_open ) {
+            // Tapping outside buttons while drawer is open closes the drawer and consumes the tap
+            g_state.drawer_open = false;
+            g_state.active = false;
+            g_state.active_btn_idx = -1;
+            return true;
+        }
         g_state.active = false;
         g_state.active_btn_idx = -1;
         return false;
@@ -405,6 +1361,7 @@ bool handle_finger_down( const hud_env &env, const float x, const float y, const
     g_state.down_time = ticks;
     g_state.last_repeat_time = 0;
     g_state.repeated_once = false;
+    g_state.long_press_handled = false;
     return true;
 }
 
@@ -416,7 +1373,6 @@ bool handle_finger_motion( const hud_env &env, const float x, const float y, con
     rebuild_layout( env );
     const int idx = hit_test_button( x, y );
     if( g_state.is_dpad ) {
-        // Allow smoothly sliding thumb across D-Pad cells
         if( idx >= 0 && g_buttons[idx].is_dpad ) {
             g_state.active_btn_idx = idx;
         }
@@ -426,50 +1382,121 @@ bool handle_finger_motion( const hud_env &env, const float x, const float y, con
     return true;
 }
 
-std::optional<input_event> handle_finger_up( const hud_env &env, const float x, const float y,
-        const uint32_t, bool &consumed )
+touch_result handle_finger_up( const hud_env &env, const float x, const float y, const uint32_t )
 {
+    touch_result res;
     if( !g_state.active ) {
-        consumed = false;
-        return std::nullopt;
+        return res;
     }
-    consumed = true;
+    res.consumed = true;
     rebuild_layout( env );
 
     const int idx = hit_test_button( x, y );
     const bool already_repeated = g_state.repeated_once;
     const bool was_dpad = g_state.is_dpad;
+    const bool was_long_press = g_state.long_press_handled;
     const int prev_idx = g_state.active_btn_idx;
 
     g_state.active = false;
     g_state.is_dpad = false;
     g_state.active_btn_idx = -1;
     g_state.repeated_once = false;
+    g_state.long_press_handled = false;
+
+    if( was_long_press ) {
+        return res;
+    }
 
     const int target_idx = ( idx >= 0 ) ? idx : ( was_dpad ? prev_idx : -1 );
     if( target_idx < 0 || target_idx >= static_cast<int>( g_buttons.size() ) ) {
-        return std::nullopt;
+        return res;
     }
-
-    // Avoid firing an extra step when a held D-pad already repeated
     if( was_dpad && already_repeated ) {
-        return std::nullopt;
+        return res;
     }
 
     const hud_button &btn = g_buttons[target_idx];
-    if( btn.kind == button_kind::cycle_aim_tier ) {
-        combat_overhaul::cycle_player_aim_tier();
-        return std::nullopt;
+    switch( btn.kind ) {
+        case button_kind::cycle_aim_tier:
+            combat_overhaul::cycle_player_aim_tier();
+            break;
+        case button_kind::toggle_drawer:
+            g_state.drawer_open = !g_state.drawer_open;
+            g_state.drawer_page = 0;
+            break;
+        case button_kind::close_drawer:
+            g_state.drawer_open = false;
+            break;
+        case button_kind::select_drawer_tab:
+            g_state.drawer_tab = btn.param;
+            g_state.drawer_page = 0;
+            break;
+        case button_kind::drawer_page_prev:
+            if( g_state.drawer_page > 0 ) {
+                --g_state.drawer_page;
+            }
+            break;
+        case button_kind::drawer_page_next:
+            ++g_state.drawer_page;
+            break;
+        case button_kind::drawer_action:
+            g_state.drawer_open = false;
+            res.event = btn.ev;
+            break;
+        case button_kind::toggle_collapse:
+            g_state.hud_collapsed = !g_state.hud_collapsed;
+            g_state.drawer_open = false;
+            break;
+        case button_kind::toggle_keyboard:
+            g_state.drawer_open = false;
+            res.request_toggle_keyboard = true;
+            break;
+        case button_kind::toggle_menu_dpad:
+            g_state.menu_dpad_open = !g_state.menu_dpad_open;
+            break;
+        case button_kind::menu_page_prev:
+            if( g_state.menu_page > 0 ) {
+                --g_state.menu_page;
+            }
+            break;
+        case button_kind::menu_page_next:
+            ++g_state.menu_page;
+            break;
+        case button_kind::key_event:
+        default:
+            res.event = btn.ev;
+            break;
     }
-    return btn.ev;
+    return res;
 }
 
-std::optional<input_event> poll_dpad_repeat( const hud_env &env, const uint32_t ticks )
+std::optional<input_event> poll_hold( const hud_env &env, const uint32_t ticks, bool &needs_redraw )
 {
-    if( !g_state.active || !g_state.is_dpad || g_state.active_btn_idx < 0 ) {
+    needs_redraw = false;
+    if( !g_state.active || g_state.active_btn_idx < 0 ||
+        !is_active_for_category( env.input_category ) ) {
         return std::nullopt;
     }
-    if( !is_active_for_category( env.input_category ) ) {
+
+    rebuild_layout( env );
+    if( g_state.active_btn_idx >= static_cast<int>( g_buttons.size() ) ) {
+        return std::nullopt;
+    }
+
+    const hud_button &btn = g_buttons[g_state.active_btn_idx];
+
+    // Long-press inside Command Drawer pins/unpins Favorites!
+    if( btn.kind == button_kind::drawer_action && !g_state.long_press_handled ) {
+        if( ticks - g_state.down_time >= 450 ) {
+            toggle_favorite( btn.fav_key );
+            g_state.long_press_handled = true;
+            needs_redraw = true;
+        }
+        return std::nullopt;
+    }
+
+    // D-Pad hold-to-repeat
+    if( !g_state.is_dpad || !btn.is_dpad ) {
         return std::nullopt;
     }
     const uint32_t initial_delay = static_cast<uint32_t>(
@@ -484,21 +1511,16 @@ std::optional<input_event> poll_dpad_repeat( const hud_env &env, const uint32_t 
         return std::nullopt;
     }
 
-    rebuild_layout( env );
-    if( g_state.active_btn_idx >= static_cast<int>( g_buttons.size() ) ||
-        !g_buttons[g_state.active_btn_idx].is_dpad ) {
-        return std::nullopt;
-    }
-
     g_state.last_repeat_time = ticks;
     g_state.repeated_once = true;
-    return g_buttons[g_state.active_btn_idx].ev;
+    needs_redraw = true;
+    return btn.ev;
 }
 
 std::optional<input_event> handle_map_tap( const hud_env &env,
         const std::optional<tripoint_bub_ms> &map_tile, const uint32_t ticks )
 {
-    if( !get_option<bool>( "ANDROID_TAP_TO_TARGET" ) || !map_tile || !g ) {
+    if( g_state.drawer_open || !get_option<bool>( "ANDROID_TAP_TO_TARGET" ) || !map_tile || !g ) {
         return std::nullopt;
     }
 
@@ -506,25 +1528,21 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
     const map &here = get_map();
     const tripoint_bub_ms p = *map_tile;
 
-    // In TARGET (Aim) mode: tap moves reticle / selects directly via mouse event
     if( env.input_category == "TARGET" ) {
         return input_event( MouseInput::LeftButtonReleased, input_event_t::mouse );
     }
-
     if( env.input_category != "DEFAULTMODE" ) {
         return std::nullopt;
     }
 
     const tripoint_bub_ms you_pos = you.pos_bub( here );
     if( p == you_pos ) {
-        // Tapping self picks up items if standing on loot, otherwise waits 1 turn
         if( here.has_items( you_pos ) ) {
             return input_event( 'g', input_event_t::keyboard_char );
         }
         return input_event( '.', input_event_t::keyboard_char );
     }
 
-    // Check for a visible hostile creature on the tapped tile
     const Creature *crit = get_creature_tracker().creature_at( p );
     if( crit && !crit->is_dead_state() && you.sees( here, *crit ) &&
         you.attitude_to( *crit ) == Creature::Attitude::HOSTILE ) {
@@ -547,7 +1565,6 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
         return std::nullopt;
     }
 
-    // Tapping an adjacent non-hostile tile: examine/interact if furniture/door/items present
     if( square_dist( you_pos, p ) <= 1 ) {
         if( here.has_furn( p ) || here.has_items( p ) ) {
             return input_event( 'e', input_event_t::keyboard_char );
@@ -559,22 +1576,32 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
 
 void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text )
 {
-    if( !env.hud_visible || env.ime_visible || !is_active_for_category( env.input_category ) ) {
+    if( !env.hud_visible || env.ime_visible || env.wants_text_input ||
+        !is_active_for_category( env.input_category ) ) {
         return;
     }
 
     rebuild_layout( env );
     const float opacity = std::clamp( get_option<int>( "ANDROID_HUD_OPACITY" ) * 0.01f, 0.15f, 1.0f );
+    const hud_context ctx = resolve_context( env );
 
     SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_BLEND );
 
-    // Draw buttons (D-Pad + Context Action Cluster + Utility Pills)
+    // Translucent backdrop when Command Drawer is open
+    if( g_state.drawer_open ) {
+        SDL_Rect full{ 0, 0, env.window_w, env.window_h };
+        SetRenderDrawColor( renderer, 8, 10, 16, static_cast<uint8_t>( 210.0f * std::min( 1.0f, opacity + 0.15f ) ) );
+        RenderFillRect( renderer, &full );
+    }
+
+    // Draw all active HUD buttons (icons + compact sublabels)
     for( size_t i = 0; i < g_buttons.size(); ++i ) {
         const hud_button &b = g_buttons[i];
         const bool pressed = g_state.active && g_state.active_btn_idx == static_cast<int>( i );
 
-        const uint8_t bg_a = static_cast<uint8_t>( ( pressed ? 215.0f : 145.0f ) * opacity );
-        const uint8_t border_a = static_cast<uint8_t>( ( pressed ? 255.0f : 210.0f ) * opacity );
+        const uint8_t bg_a = static_cast<uint8_t>( ( pressed ? 225.0f : 155.0f ) * opacity );
+        const uint8_t border_a = static_cast<uint8_t>( ( pressed ? 255.0f : 215.0f ) * opacity );
+        const uint8_t icon_a = static_cast<uint8_t>( 245.0f * opacity );
 
         if( pressed ) {
             SetRenderDrawColor( renderer, b.accent.r / 3, b.accent.g / 3, b.accent.b / 3, bg_a );
@@ -589,42 +1616,95 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
         SDL_Rect inner{ b.rect.x + 1, b.rect.y + 1, std::max( 1, b.rect.w - 2 ), std::max( 1, b.rect.h - 2 ) };
         RenderDrawRect( renderer, &inner );
 
-        // Map accent to curses color index for crisp text
-        int text_col = 15; // bright white
-        if( b.accent.r >= 220 && b.accent.g <= 130 ) {
-            text_col = 12; // light red
-        } else if( b.accent.g >= 200 && b.accent.b >= 220 ) {
-            text_col = 11; // light cyan
-        } else if( b.accent.r >= 220 && b.accent.g >= 180 ) {
-            text_col = 14; // yellow
-        } else if( b.accent.g >= 210 && b.accent.r <= 150 ) {
-            text_col = 10; // light green
+        // Gold star indicator on pinned drawer favorites
+        if( b.is_pinned ) {
+            const int sr = std::max( 4, std::min( b.rect.w, b.rect.h ) / 9 );
+            draw_icon( renderer, icon_id::star_fav, b.rect.x + b.rect.w - sr - 5,
+                       b.rect.y + sr + 5, sr, SDL_Color{ 255, 215, 65, 255 }, icon_a );
         }
 
-        if( b.sublabel.empty() ) {
-            draw_text( b.label, b.rect.x + b.rect.w / 2, b.rect.y + b.rect.h / 2,
-                       static_cast<int>( b.rect.w * 0.82f ), static_cast<int>( b.rect.h * 0.56f ),
+        int text_col = 15;
+        if( b.accent.r >= 220 && b.accent.g <= 130 ) {
+            text_col = 12;
+        } else if( b.accent.g >= 200 && b.accent.b >= 220 ) {
+            text_col = 11;
+        } else if( b.accent.r >= 220 && b.accent.g >= 180 ) {
+            text_col = 14;
+        } else if( b.accent.g >= 210 && b.accent.r <= 150 ) {
+            text_col = 10;
+        }
+
+        const bool has_icon = ( b.icon != icon_id::none );
+        const bool has_label = !b.label.empty();
+        const bool has_sub = !b.sublabel.empty();
+
+        if( has_icon && !has_label && !has_sub ) {
+            const int ir = std::max( 6, std::min( b.rect.w, b.rect.h ) * 30 / 100 );
+            draw_icon( renderer, b.icon, b.rect.x + b.rect.w / 2, b.rect.y + b.rect.h / 2,
+                       ir, b.accent, icon_a );
+        } else if( has_icon && has_sub && !has_label ) {
+            const int ir = std::max( 5, std::min( b.rect.w, b.rect.h ) * 24 / 100 );
+            draw_icon( renderer, b.icon, b.rect.x + b.rect.w / 2,
+                       b.rect.y + static_cast<int>( b.rect.h * 0.38f ), ir, b.accent, icon_a );
+            draw_text( b.sublabel, b.rect.x + b.rect.w / 2,
+                       b.rect.y + static_cast<int>( b.rect.h * 0.78f ),
+                       static_cast<int>( b.rect.w * 0.84f ), static_cast<int>( b.rect.h * 0.28f ),
                        text_col, opacity );
+        } else if( has_icon && has_label ) {
+            // Drawer / menu tile with icon on left or top + crisp label
+            if( b.rect.w > b.rect.h * 1.25f ) {
+                const int ir = std::max( 5, b.rect.h * 26 / 100 );
+                draw_icon( renderer, b.icon, b.rect.x + ir + 8, b.rect.y + b.rect.h / 2,
+                           ir, b.accent, icon_a );
+                draw_text( b.label, b.rect.x + ir * 2 + 12 + ( b.rect.w - ir * 2 - 16 ) / 2,
+                           b.rect.y + ( has_sub ? static_cast<int>( b.rect.h * 0.38f ) : b.rect.h / 2 ),
+                           std::max( 16, b.rect.w - ir * 2 - 18 ),
+                           static_cast<int>( b.rect.h * ( has_sub ? 0.42f : 0.52f ) ),
+                           text_col, opacity );
+                if( has_sub ) {
+                    draw_text( b.sublabel, b.rect.x + ir * 2 + 12 + ( b.rect.w - ir * 2 - 16 ) / 2,
+                               b.rect.y + static_cast<int>( b.rect.h * 0.76f ),
+                               std::max( 16, b.rect.w - ir * 2 - 18 ),
+                               static_cast<int>( b.rect.h * 0.26f ), 7, opacity * 0.85f );
+                }
+            } else {
+                const int ir = std::max( 5, std::min( b.rect.w, b.rect.h ) * 22 / 100 );
+                draw_icon( renderer, b.icon, b.rect.x + b.rect.w / 2,
+                           b.rect.y + static_cast<int>( b.rect.h * 0.34f ), ir, b.accent, icon_a );
+                draw_text( b.label, b.rect.x + b.rect.w / 2,
+                           b.rect.y + static_cast<int>( b.rect.h * 0.76f ),
+                           static_cast<int>( b.rect.w * 0.86f ), static_cast<int>( b.rect.h * 0.30f ),
+                           text_col, opacity );
+            }
         } else {
-            draw_text( b.label, b.rect.x + b.rect.w / 2, b.rect.y + static_cast<int>( b.rect.h * 0.38f ),
-                       static_cast<int>( b.rect.w * 0.84f ), static_cast<int>( b.rect.h * 0.40f ),
-                       text_col, opacity );
-            draw_text( b.sublabel, b.rect.x + b.rect.w / 2, b.rect.y + static_cast<int>( b.rect.h * 0.74f ),
-                       static_cast<int>( b.rect.w * 0.78f ), static_cast<int>( b.rect.h * 0.28f ),
-                       7, opacity * 0.9f );
+            // Text-only tile
+            if( has_sub ) {
+                draw_text( b.label, b.rect.x + b.rect.w / 2,
+                           b.rect.y + static_cast<int>( b.rect.h * 0.38f ),
+                           static_cast<int>( b.rect.w * 0.86f ), static_cast<int>( b.rect.h * 0.42f ),
+                           text_col, opacity );
+                draw_text( b.sublabel, b.rect.x + b.rect.w / 2,
+                           b.rect.y + static_cast<int>( b.rect.h * 0.76f ),
+                           static_cast<int>( b.rect.w * 0.78f ), static_cast<int>( b.rect.h * 0.26f ),
+                           7, opacity * 0.85f );
+            } else {
+                draw_text( b.label, b.rect.x + b.rect.w / 2, b.rect.y + b.rect.h / 2,
+                           static_cast<int>( b.rect.w * 0.86f ), static_cast<int>( b.rect.h * 0.52f ),
+                           text_col, opacity );
+            }
         }
     }
 
-    // Top-Left Compact Stance & Posture Pill
-    if( g ) {
+    // Top-Left Compact Stance & Posture Pill (gameplay & aiming only, when not collapsed/drawer)
+    if( g && !g_state.hud_collapsed && !g_state.drawer_open && ctx != hud_context::universal_menu ) {
         const Character &you = get_player_character();
         const combat_overhaul::combat_stance st =
             static_cast<combat_overhaul::combat_stance>( you.combat_stance_val );
         const float poise = combat_overhaul::get_posture_ratio( you );
         const bool staggered = combat_overhaul::is_posture_broken( you );
 
-        const int pill_w = std::clamp( env.window_w / 7, 130, 240 );
-        const int pill_h = std::clamp( env.window_h / 17, 36, 62 );
+        const int pill_w = std::clamp( env.window_w / 8, 118, 210 );
+        const int pill_h = std::clamp( env.window_h / 16, 40, 64 );
         const int pill_x = std::max( 14, static_cast<int>( env.window_w * 0.022f ) );
         const int pill_y = std::max( 10, static_cast<int>( env.window_h * 0.015f ) );
 
@@ -641,14 +1721,13 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
                             static_cast<uint8_t>( 210.0f * opacity ) );
         RenderDrawRect( renderer, &pill );
 
-        const std::string title = staggered ? _( "STAGGERED!" ) : combat_overhaul::stance_name( st );
+        const std::string title = staggered ? _( "STAGGER!" ) : combat_overhaul::stance_name( st );
         const int title_col = staggered ? 14 :
                               ( st == combat_overhaul::combat_stance::aggressive ? 12 :
                                 ( st == combat_overhaul::combat_stance::guard ? 11 : 15 ) );
-        draw_text( title, pill.x + pill.w / 2, pill.y + static_cast<int>( pill.h * 0.36f ),
-                   pill.w - 14, static_cast<int>( pill.h * 0.44f ), title_col, opacity );
+        draw_text( title, pill.x + pill.w / 2, pill.y + static_cast<int>( pill.h * 0.35f ),
+                   pill.w - 14, static_cast<int>( pill.h * 0.42f ), title_col, opacity );
 
-        // Posture bar inside pill
         const int bar_m = 8;
         const int bar_h = std::max( 5, pill.h / 6 );
         SDL_Rect bar_bg{ pill.x + bar_m, pill.y + pill.h - bar_h - 6, pill.w - bar_m * 2, bar_h };
@@ -688,18 +1767,23 @@ bool handle_finger_motion( const hud_env &, float, float, uint32_t )
     return false;
 }
 
-std::optional<input_event> handle_finger_up( const hud_env &, float, float, uint32_t, bool &consumed )
+touch_result handle_finger_up( const hud_env &, float, float, uint32_t )
 {
-    consumed = false;
-    return std::nullopt;
+    return touch_result{};
 }
 
-std::optional<input_event> poll_dpad_repeat( const hud_env &, uint32_t )
+std::optional<input_event> poll_hold( const hud_env &, uint32_t, bool &needs_redraw )
 {
+    needs_redraw = false;
     return std::nullopt;
 }
 
 bool is_hud_touch_active()
+{
+    return false;
+}
+
+bool is_drawer_open()
 {
     return false;
 }

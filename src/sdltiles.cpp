@@ -1057,7 +1057,7 @@ void refresh_display()
 #endif
 #if defined(__ANDROID__)
     draw_terminal_size_preview();
-    if( g && is_dynamic_touch_hud_active() ) {
+    if( is_dynamic_touch_hud_active() ) {
         draw_dynamic_touch_hud();
     } else {
         if( g ) {
@@ -5148,6 +5148,23 @@ void draw_virtual_joystick()
 
 }
 
+static std::string shorten_hud_action_label( const std::string &raw, const int fallback_key )
+{
+    if( raw.empty() || raw == "ERROR" ) {
+        return inp_mngr.get_keyname( fallback_key, input_event_t::keyboard_char );
+    }
+    // Trim overly long action names to keep compact buttons legible on mobile
+    if( raw.size() <= 10 ) {
+        return raw;
+    }
+    // Prefer first word if descriptive (e.g., "Examine nearby" -> "Examine")
+    const size_t sp = raw.find( ' ' );
+    if( sp != std::string::npos && sp >= 3 && sp <= 10 ) {
+        return raw.substr( 0, sp );
+    }
+    return raw.substr( 0, 9 );
+}
+
 static touch_hud::hud_env build_touch_hud_env()
 {
     touch_hud::hud_env env;
@@ -5157,6 +5174,39 @@ static touch_hud::hud_env build_touch_hud_env()
     env.input_category = touch_input_context.get_category();
     env.hud_visible = quick_shortcuts_enabled;
     env.ime_visible = android_keyboard_occludes_shortcuts();
+    env.wants_text_input = touch_input_context.allow_text_entry;
+    env.has_directions = touch_input_context.is_action_registered( "UP" ) ||
+                         touch_input_context.is_action_registered( "DOWN" ) ||
+                         touch_input_context.is_action_registered( "LEFT" ) ||
+                         touch_input_context.is_action_registered( "RIGHT" );
+    env.has_diagonals = touch_input_context.is_action_registered( "LEFTUP" );
+
+    if( env.input_category != "DEFAULTMODE" && env.input_category != "TARGET" ) {
+        // Populate live registered actions for the Universal Menu Controls bar
+        for( const std::string &act : touch_input_context.get_registered_actions() ) {
+            if( act == "UP" || act == "DOWN" || act == "LEFT" || act == "RIGHT" ||
+                act == "LEFTUP" || act == "LEFTDOWN" || act == "RIGHTUP" || act == "RIGHTDOWN" ||
+                act == "ANY_INPUT" || act == "MOUSE_MOVE" || act == "COORDINATE" ) {
+                continue;
+            }
+            const int best_key = choose_best_key_for_action( act, env.input_category );
+            if( best_key > 0 ) {
+                touch_hud::screen_action sa;
+                sa.action_id = act;
+                sa.label = shorten_hud_action_label( touch_input_context.get_action_name( act ), best_key );
+                sa.ev = input_event( best_key, input_event_t::keyboard_char );
+                env.screen_actions.push_back( std::move( sa ) );
+            }
+        }
+        // Also expose manually registered keys (e.g., Yes/No prompts, item selection hotkeys)
+        for( const input_context::manual_key &mk : touch_input_context.get_registered_manual_keys() ) {
+            touch_hud::screen_action sa;
+            sa.action_id = "MANUAL";
+            sa.label = shorten_hud_action_label( mk.text, mk.key );
+            sa.ev = input_event( mk.key, input_event_t::keyboard_char );
+            env.screen_actions.push_back( std::move( sa ) );
+        }
+    }
     return env;
 }
 
@@ -5777,12 +5827,16 @@ static void CheckMessages()
             }
         }
 
-        // Handle repeating inputs from Dynamic Touch HUD D-Pad holds
+        // Handle repeating inputs from Dynamic Touch HUD D-Pad holds & drawer long-press pinning
         if( is_dynamic_touch_hud_active() && touch_hud::is_hud_touch_active() &&
             !is_two_finger_touch && !is_three_finger_touch ) {
             const touch_hud::hud_env env = build_touch_hud_env();
-            if( std::optional<input_event> dpad_ev = touch_hud::poll_dpad_repeat( env, ticks ) ) {
+            bool hud_redraw = false;
+            if( std::optional<input_event> dpad_ev = touch_hud::poll_hold( env, ticks, hud_redraw ) ) {
                 last_input = *dpad_ev;
+                needupdate = true;
+                ui_manager::redraw_invalidated();
+            } else if( hud_redraw ) {
                 needupdate = true;
                 ui_manager::redraw_invalidated();
             }
@@ -6223,10 +6277,17 @@ static void CheckMessages()
                         finger_curr_y = GetFingerY( ev, WindowHeight );
                         bool hud_consumed = false;
                         if( is_dynamic_touch_hud_active() && touch_hud::is_hud_touch_active() ) {
-                            std::optional<input_event> hud_ev = touch_hud::handle_finger_up(
-                                                                    build_touch_hud_env(), finger_curr_x, finger_curr_y, ticks, hud_consumed );
-                            if( hud_ev ) {
-                                last_input = *hud_ev;
+                            const touch_hud::touch_result hud_res = touch_hud::handle_finger_up(
+                                                                        build_touch_hud_env(), finger_curr_x, finger_curr_y, ticks );
+                            hud_consumed = hud_res.consumed;
+                            if( hud_res.request_toggle_keyboard ) {
+                                if( IsTextInputActive( ::window.get() ) ) {
+                                    StopTextInput( ::window.get() );
+                                } else {
+                                    StartTextInput( ::window.get() );
+                                }
+                            } else if( hud_res.event ) {
+                                last_input = *hud_res.event;
                             }
                         }
                         if( hud_consumed ) {
