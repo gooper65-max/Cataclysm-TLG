@@ -30,7 +30,7 @@ constexpr float PI_F = 3.14159265358979323846f;
 struct walk_tween {
     bool active = false;
     time_pt start;
-    float duration_ms = 140.0f;
+    float duration_ms = 105.0f;
     float from_dx = 0.0f; // starting offset in tiles relative to new pos
     float from_dy = 0.0f;
     float tilt_sign = 1.0f;
@@ -240,20 +240,12 @@ void tick()
     }
 }
 
-bool has_active()
+bool has_fast_active()
 {
-    const bool anims = is_enabled();
-    const bool bubbles = are_combat_bubbles_enabled();
-    if( !anims && !bubbles ) {
+    if( !is_enabled() ) {
         return false;
     }
     tick();
-    if( bubbles && !combat_bubbles().empty() ) {
-        return true;
-    }
-    if( !anims ) {
-        return false;
-    }
     if( cam_shake().active && is_screen_shake_enabled() ) {
         return true;
     }
@@ -263,6 +255,20 @@ bool has_active()
     for( const auto &kv : entities() ) {
         const entity_state &st = kv.second;
         if( st.walk.active || st.lunge.active || st.hit.active || st.recoil.active ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool has_active()
+{
+    if( has_fast_active() ) {
+        return true;
+    }
+    if( are_combat_bubbles_enabled() ) {
+        tick();
+        if( !combat_bubbles().empty() ) {
             return true;
         }
     }
@@ -818,16 +824,20 @@ void run_combat_beat()
     if( !is_enabled() ) {
         return;
     }
-    const float beat_ms = scaled_duration( 70.0f );
+    const float beat_ms = scaled_duration( 40.0f );
     const time_pt start = clock_t::now();
     while( elapsed_ms( start, clock_t::now() ) < beat_ms ) {
         SDL_PumpEvents();
+        // Never block queued player input (finger tap or keypress cuts the beat immediately)
+        if( SDL_HasEvent( CATA_FINGERDOWN ) || SDL_HasEvent( CATA_KEYDOWN ) ) {
+            break;
+        }
         if( g ) {
             g->invalidate_main_ui_adaptor();
         }
         ui_manager::redraw_invalidated();
         refresh_display();
-        SDL_Delay( 20 );
+        SDL_Delay( 8 );
     }
 #endif
 }

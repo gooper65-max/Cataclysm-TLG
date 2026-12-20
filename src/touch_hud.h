@@ -58,7 +58,7 @@ using draw_text_left_fn = std::function<void( const std::string &text, int x, in
 bool is_active_for_category( const std::string &category );
 
 // Hit-test & touch lifecycle for finger 0.
-bool handle_finger_down( const hud_env &env, float x, float y, uint32_t ticks );
+touch_result handle_finger_down( const hud_env &env, float x, float y, uint32_t ticks );
 bool handle_finger_motion( const hud_env &env, float x, float y, uint32_t ticks );
 touch_result handle_finger_up( const hud_env &env, float x, float y, uint32_t ticks );
 

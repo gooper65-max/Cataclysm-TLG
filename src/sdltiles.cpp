@@ -31,6 +31,7 @@
 
 #include "atlas_bake_plan.h"
 #include "avatar.h"
+#include "monster.h"
 #include "cached_options.h"
 #include "cata_assert.h"
 #include "cata_scope_helpers.h"
@@ -4215,6 +4216,176 @@ void cata_cursesport::curses_drawwindow( const catacurses::window &w )
             }
         }
 
+        // Render Offscreen Enemy Awareness Directional Arrows along the map viewport edge
+        if( g && get_option<bool>( "OFFSCREEN_ENEMY_INDICATORS" ) ) {
+            const avatar &you = get_avatar();
+            const map &here = get_map();
+            const point p0( win->pos.x * fontwidth, win->pos.y * fontheight );
+            const int vp_w = TERRAIN_WINDOW_TERM_WIDTH * font->width;
+            const int vp_h = TERRAIN_WINDOW_TERM_HEIGHT * font->height;
+            const int tile_w = tilecontext->get_tile_width();
+            const int tile_h = tilecontext->get_tile_height();
+
+            if( vp_w > 64 && vp_h > 64 ) {
+                struct offscreen_enemy {
+                    float ex = 0.0f;
+                    float ey = 0.0f;
+                    int dist = 0;
+                    bool aware = false;
+                };
+                std::vector<offscreen_enemy> offscreen;
+                const tripoint_bub_ms you_pos = you.pos_bub( here );
+
+                for( const Creature &c : g->all_creatures() ) {
+                    if( c.is_avatar() || c.is_dead_state() ) {
+                        continue;
+                    }
+                    const tripoint_bub_ms cpos = c.pos_bub( here );
+                    if( cpos.z() != g->ter_view_p.z() ) {
+                        continue;
+                    }
+                    if( you.attitude_to( c ) != Creature::Attitude::HOSTILE ) {
+                        continue;
+                    }
+                    if( !you.sees( here, c ) ) {
+                        continue;
+                    }
+                    const point sp = tilecontext->player_to_screen( cpos.xy() ) + p0;
+                    const float ex = static_cast<float>( sp.x + tile_w / 2 );
+                    const float ey = static_cast<float>( sp.y + tile_h / 2 );
+
+                    // Skip creatures already inside the visible map viewport
+                    if( ex >= static_cast<float>( p0.x ) && ex <= static_cast<float>( p0.x + vp_w ) &&
+                        ey >= static_cast<float>( p0.y ) && ey <= static_cast<float>( p0.y + vp_h ) ) {
+                        continue;
+                    }
+
+                    bool aware = c.sees( here, you );
+                    if( !aware ) {
+                        if( const monster *m = c.as_monster() ) {
+                            if( m->has_dest() && square_dist( m->get_dest(), you.pos_abs() ) <= 2 ) {
+                                aware = true;
+                            }
+                        }
+                    }
+
+                    offscreen.push_back( { ex, ey, square_dist( you_pos, cpos ), aware } );
+                }
+
+                if( !offscreen.empty() ) {
+                    // Draw farther/unaware first so closer & aware enemies render cleanly on top
+                    std::sort( offscreen.begin(), offscreen.end(),
+                    []( const offscreen_enemy & a, const offscreen_enemy & b ) {
+                        if( a.aware != b.aware ) {
+                            return !a.aware && b.aware;
+                        }
+                        return a.dist > b.dist;
+                    } );
+                    if( offscreen.size() > 16 ) {
+                        offscreen.erase( offscreen.begin(), offscreen.end() - 16 );
+                    }
+
+                    SDL_BlendMode prev_blend;
+                    GetRenderDrawBlendMode( renderer, prev_blend );
+                    SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_BLEND );
+
+                    const float cx = static_cast<float>( p0.x ) + static_cast<float>( vp_w ) * 0.5f;
+                    const float cy = static_cast<float>( p0.y ) + static_cast<float>( vp_h ) * 0.5f;
+                    const float edge_pad = 22.0f;
+                    const float half_x = std::max( 10.0f, static_cast<float>( vp_w ) * 0.5f - edge_pad );
+                    const float half_y = std::max( 10.0f, static_cast<float>( vp_h ) * 0.5f - edge_pad );
+
+                    for( const offscreen_enemy &oe : offscreen ) {
+                        const float dx = oe.ex - cx;
+                        const float dy = oe.ey - cy;
+                        const float mag = std::sqrt( dx * dx + dy * dy );
+                        if( mag < 1.0f ) {
+                            continue;
+                        }
+                        const float ux = dx / mag;
+                        const float uy = dy / mag;
+                        const float px = -uy;
+                        const float py = ux;
+
+                        const float tx = ( std::abs( ux ) > 1e-4f ) ? ( half_x / std::abs( ux ) ) : 1e9f;
+                        const float ty = ( std::abs( uy ) > 1e-4f ) ? ( half_y / std::abs( uy ) ) : 1e9f;
+                        const float t = std::min( tx, ty );
+                        const float ix = cx + ux * t;
+                        const float iy = cy + uy * t;
+
+                        // Closer enemies appear brighter & slightly larger
+                        const float prox = std::clamp( 1.0f - static_cast<float>( oe.dist ) / 60.0f, 0.35f, 1.0f );
+                        const uint8_t alpha = static_cast<uint8_t>( std::round( ( 165.0f + 90.0f * prox ) ) );
+
+                        const float tip_len = ( oe.aware ? 12.5f : 10.5f ) * ( 0.85f + 0.25f * prox );
+                        const float back_len = ( oe.aware ? 8.5f : 7.0f ) * ( 0.85f + 0.25f * prox );
+                        const float wing_w = ( oe.aware ? 9.5f : 8.0f ) * ( 0.85f + 0.25f * prox );
+
+                        const float tip_x = ix + ux * tip_len;
+                        const float tip_y = iy + uy * tip_len;
+                        const float lw_x = ix - ux * back_len + px * wing_w;
+                        const float lw_y = iy - uy * back_len + py * wing_w;
+                        const float rw_x = ix - ux * back_len - px * wing_w;
+                        const float rw_y = iy - uy * back_len - py * wing_w;
+                        const float nt_x = ix - ux * ( back_len * 0.30f );
+                        const float nt_y = iy - uy * ( back_len * 0.30f );
+
+                        // Dark shadow backdrop for contrast over any terrain
+                        SetRenderDrawColor( renderer, 10, 12, 16, static_cast<uint8_t>( alpha * 0.82f ) );
+                        for( int s = 0; s <= 10; ++s ) {
+                            const float f = static_cast<float>( s ) / 10.0f;
+                            const float bx = lw_x + ( rw_x - lw_x ) * f;
+                            const float by = lw_y + ( rw_y - lw_y ) * f;
+                            SDL_RenderLine( renderer.get(), tip_x + 1.0f, tip_y + 1.0f, bx + 1.0f, by + 1.0f );
+                        }
+
+                        if( oe.aware ) {
+                            // Aware / Alerted enemy: Bold filled red arrowhead + '!' badge
+                            SetRenderDrawColor( renderer, 255, 65, 60, alpha );
+                            for( int s = 0; s <= 10; ++s ) {
+                                const float f = static_cast<float>( s ) / 10.0f;
+                                const float bx = lw_x + ( rw_x - lw_x ) * f;
+                                const float by = lw_y + ( rw_y - lw_y ) * f;
+                                SDL_RenderLine( renderer.get(), tip_x, tip_y, bx, by );
+                            }
+                            // Bright inner highlight rim
+                            SetRenderDrawColor( renderer, 255, 190, 175, alpha );
+                            SDL_RenderLine( renderer.get(), tip_x, tip_y, lw_x, lw_y );
+                            SDL_RenderLine( renderer.get(), tip_x, tip_y, rw_x, rw_y );
+                        } else {
+                            // Unaware enemy: Crisp amber-yellow chevron outline + '?' badge
+                            SetRenderDrawColor( renderer, 255, 205, 65, alpha );
+                            for( int k = 0; k < 2; ++k ) {
+                                const float off = static_cast<float>( k ) * 1.4f;
+                                const float tx2 = tip_x - ux * off;
+                                const float ty2 = tip_y - uy * off;
+                                const float lx2 = lw_x - ux * off;
+                                const float ly2 = lw_y - uy * off;
+                                const float rx2 = rw_x - ux * off;
+                                const float ry2 = rw_y - uy * off;
+                                SDL_RenderLine( renderer.get(), tx2, ty2, lx2, ly2 );
+                                SDL_RenderLine( renderer.get(), tx2, ty2, rx2, ry2 );
+                                SDL_RenderLine( renderer.get(), lx2, ly2, nt_x, nt_y );
+                                SDL_RenderLine( renderer.get(), rx2, ry2, nt_x, nt_y );
+                            }
+                        }
+
+                        // Compact awareness symbol ('!' for aware, '?' for unaware) tucked just inward
+                        if( map_font && map_font->width > 0 && map_font->height > 0 ) {
+                            const int gx = static_cast<int>( std::lround( ix - ux * ( back_len + 7.0f ) ) ) -
+                                           map_font->width / 2;
+                            const int gy = static_cast<int>( std::lround( iy - uy * ( back_len + 7.0f ) ) ) -
+                                           map_font->height / 2;
+                            map_font->OutputChar( renderer, oe.aware ? "!" : "?", point( gx, gy ),
+                                                  oe.aware ? 12 : 14, static_cast<float>( alpha ) / 255.0f );
+                        }
+                    }
+
+                    SetRenderDrawBlendMode( renderer, prev_blend );
+                }
+            }
+        }
+
         update = true;
     } else if( g && w == g->w_terrain && map_font ) {
         // When the terrain updates, predraw a black space around its edge
@@ -6050,6 +6221,7 @@ static void CheckMessages()
                 last_input = *dpad_ev;
                 needupdate = true;
                 ui_manager::redraw_invalidated();
+                return;
             } else if( hud_redraw ) {
                 needupdate = true;
                 ui_manager::redraw_invalidated();
@@ -6458,9 +6630,15 @@ static void CheckMessages()
                         finger_down_time = ticks;
                         finger_repeat_time = 0;
                         if( is_dynamic_touch_hud_active() ) {
-                            const bool hud_hit = touch_hud::handle_finger_down( build_touch_hud_env(),
-                                                 finger_down_x, finger_down_y, ticks );
-                            is_quick_shortcut_touch = hud_hit;
+                            const touch_hud::touch_result hud_res = touch_hud::handle_finger_down(
+                                    build_touch_hud_env(), finger_down_x, finger_down_y, ticks );
+                            is_quick_shortcut_touch = hud_res.consumed;
+                            if( hud_res.event ) {
+                                last_input = *hud_res.event;
+                                needupdate = true;
+                                ui_manager::redraw_invalidated();
+                                return;
+                            }
                         } else {
                             is_quick_shortcut_touch = get_quick_shortcut_under_finger() != NULL;
                         }
@@ -7073,7 +7251,11 @@ static std::optional<uint32_t> android_touch_wait_ms( const uint32_t now )
     t.multi_finger_touch = is_two_finger_touch || is_three_finger_touch;
     t.last_present = lastupdate;
     t.present_interval = interval;
-    return touch_wait_ms( t );
+    std::optional<uint32_t> wait = touch_wait_ms( t );
+    if( is_dynamic_touch_hud_active() && touch_hud::is_hud_touch_active() ) {
+        wait = wait ? std::min( *wait, 16u ) : 16u;
+    }
+    return wait;
 #else
     static_cast<void>( now );
     return std::nullopt;
@@ -7090,8 +7272,11 @@ static int input_wait_ms( const std::optional<uint32_t> &input_ms )
         // try_sdl_update presents once now - lastupdate >= interval
         s.present_ms = ms_until_elapsed_reaches( lastupdate, now, interval );
     }
-    if( proc_anim::has_active() ) {
+    if( proc_anim::has_fast_active() ) {
         const uint32_t anim_wait = ms_until_elapsed_reaches( lastupdate, now, 16u );
+        s.present_ms = s.present_ms ? std::min( *s.present_ms, anim_wait ) : anim_wait;
+    } else if( proc_anim::has_active() ) {
+        const uint32_t anim_wait = ms_until_elapsed_reaches( lastupdate, now, 50u );
         s.present_ms = s.present_ms ? std::min( *s.present_ms, anim_wait ) : anim_wait;
     }
     s.platform_ms = android_touch_wait_ms( now );
@@ -7140,13 +7325,15 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
         while( last_input.type == input_event_t::error ) {
             WaitForEvent( input_wait_ms( std::nullopt ) );
             CheckMessages();
-            if( last_input.type == input_event_t::error && proc_anim::has_active() &&
-                ( GetTicks() - lastupdate ) >= 16 ) {
-                if( g ) {
-                    g->invalidate_main_ui_adaptor();
+            if( last_input.type == input_event_t::error && proc_anim::has_active() ) {
+                const uint32_t anim_interval = proc_anim::has_fast_active() ? 16u : 50u;
+                if( ( GetTicks() - lastupdate ) >= anim_interval ) {
+                    if( g ) {
+                        g->invalidate_main_ui_adaptor();
+                    }
+                    ui_manager::redraw_invalidated();
+                    refresh_display();
                 }
-                ui_manager::redraw_invalidated();
-                refresh_display();
             }
         }
     } else if( inputdelay > 0 ) {
@@ -7161,13 +7348,15 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
             }
             WaitForEvent( input_wait_ms( left ) );
             CheckMessages();
-            if( last_input.type == input_event_t::error && proc_anim::has_active() &&
-                ( GetTicks() - lastupdate ) >= 16 ) {
-                if( g ) {
-                    g->invalidate_main_ui_adaptor();
+            if( last_input.type == input_event_t::error && proc_anim::has_active() ) {
+                const uint32_t anim_interval = proc_anim::has_fast_active() ? 16u : 50u;
+                if( ( GetTicks() - lastupdate ) >= anim_interval ) {
+                    if( g ) {
+                        g->invalidate_main_ui_adaptor();
+                    }
+                    ui_manager::redraw_invalidated();
+                    refresh_display();
                 }
-                ui_manager::redraw_invalidated();
-                refresh_display();
             }
         }
     } else {

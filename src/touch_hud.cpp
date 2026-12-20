@@ -102,6 +102,7 @@ struct hud_touch_state {
     uint32_t down_time = 0;
     uint32_t last_repeat_time = 0;
     bool repeated_once = false;
+    bool fired_on_down = false;
     bool long_press_handled = false;
 
     // HUD modes & toggles
@@ -1430,13 +1431,15 @@ bool is_drawer_open()
     return g_state.drawer_open;
 }
 
-bool handle_finger_down( const hud_env &env, const float x, const float y, const uint32_t ticks )
+touch_result handle_finger_down( const hud_env &env, const float x, const float y,
+                                 const uint32_t ticks )
 {
+    touch_result res;
     if( !env.hud_visible || env.ime_visible || env.wants_text_input ||
         !is_active_for_category( env.input_category ) ) {
         g_state.active = false;
         g_state.active_btn_idx = -1;
-        return false;
+        return res;
     }
 
     rebuild_layout( env );
@@ -1447,21 +1450,30 @@ bool handle_finger_down( const hud_env &env, const float x, const float y, const
             g_state.drawer_open = false;
             g_state.active = false;
             g_state.active_btn_idx = -1;
-            return true;
+            res.consumed = true;
+            return res;
         }
         g_state.active = false;
         g_state.active_btn_idx = -1;
-        return false;
+        return res;
     }
 
+    res.consumed = true;
     g_state.active = true;
     g_state.active_btn_idx = idx;
     g_state.is_dpad = g_buttons[idx].is_dpad;
     g_state.down_time = ticks;
     g_state.last_repeat_time = 0;
     g_state.repeated_once = false;
+    g_state.fired_on_down = false;
     g_state.long_press_handled = false;
-    return true;
+
+    // Fire D-Pad directional steps immediately on finger-down for zero lift latency!
+    if( g_buttons[idx].is_dpad && g_buttons[idx].kind == button_kind::key_event ) {
+        res.event = g_buttons[idx].ev;
+        g_state.fired_on_down = true;
+    }
+    return res;
 }
 
 bool handle_finger_motion( const hud_env &env, const float x, const float y, const uint32_t )
@@ -1492,6 +1504,7 @@ touch_result handle_finger_up( const hud_env &env, const float x, const float y,
 
     const int idx = hit_test_button( x, y );
     const bool already_repeated = g_state.repeated_once;
+    const bool already_fired_down = g_state.fired_on_down;
     const bool was_dpad = g_state.is_dpad;
     const bool was_long_press = g_state.long_press_handled;
     const int prev_idx = g_state.active_btn_idx;
@@ -1500,9 +1513,10 @@ touch_result handle_finger_up( const hud_env &env, const float x, const float y,
     g_state.is_dpad = false;
     g_state.active_btn_idx = -1;
     g_state.repeated_once = false;
+    g_state.fired_on_down = false;
     g_state.long_press_handled = false;
 
-    if( was_long_press ) {
+    if( was_long_press || already_fired_down ) {
         return res;
     }
 
@@ -1599,9 +1613,9 @@ std::optional<input_event> poll_hold( const hud_env &env, const uint32_t ticks, 
         return std::nullopt;
     }
     const uint32_t initial_delay = static_cast<uint32_t>(
-                                       std::max( 120, get_option<int>( "ANDROID_INITIAL_DELAY" ) ) );
+                                       std::clamp( get_option<int>( "ANDROID_INITIAL_DELAY" ), 110, 220 ) );
     const uint32_t repeat_delay = static_cast<uint32_t>(
-                                      std::max( 65, get_option<int>( "ANDROID_REPEAT_DELAY_MIN" ) ) );
+                                      std::max( 55, get_option<int>( "ANDROID_REPEAT_DELAY_MIN" ) ) );
 
     if( ticks - g_state.down_time < initial_delay ) {
         return std::nullopt;
@@ -1718,7 +1732,10 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
             RenderFillRect( renderer, &hdr );
 
             SetRenderDrawColor( renderer, 95, 120, 155, static_cast<uint8_t>( 145.0f * opacity ) );
-            RenderDrawLine( renderer, pr.x + 1, pr.y + header_h, pr.x + pr.w - 2, pr.y + header_h );
+            SDL_RenderLine( renderer.get(), static_cast<float>( pr.x + 1 ),
+                            static_cast<float>( pr.y + header_h ),
+                            static_cast<float>( pr.x + pr.w - 2 ),
+                            static_cast<float>( pr.y + header_h ) );
 
             const int pad = 8;
             if( draw_text_left ) {
@@ -1938,9 +1955,9 @@ bool is_active_for_category( const std::string & )
     return false;
 }
 
-bool handle_finger_down( const hud_env &, float, float, uint32_t )
+touch_result handle_finger_down( const hud_env &, float, float, uint32_t )
 {
-    return false;
+    return touch_result{};
 }
 
 bool handle_finger_motion( const hud_env &, float, float, uint32_t )

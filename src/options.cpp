@@ -2307,6 +2307,11 @@ void options_manager::add_options_graphics()
              true, COPT_CURSES_HIDE
            );
 
+        add( "OFFSCREEN_ENEMY_INDICATORS", page_id, to_translation( "Offscreen enemy direction arrows" ),
+             to_translation( "If true, shows color-coded directional arrows at the edge of the map viewport pointing toward visible offscreen hostile creatures (amber '?' for unaware, red '!' for aware/alerted)." ),
+             true, COPT_CURSES_HIDE
+           );
+
         add( "BLINK_SPEED", page_id, to_translation( "Blinking effects speed" ),
              to_translation( "The speed of every blinking effects in ms." ),
              100, 5000, 800

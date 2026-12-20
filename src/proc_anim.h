@@ -51,8 +51,11 @@ bool is_enabled();
 bool is_screen_shake_enabled();
 float speed_multiplier();
 
-// Returns true if any entity tween, death ghost, or camera shake is currently active
+// Returns true if any entity tween, death ghost, camera shake, or bubble is currently active
 bool has_active();
+
+// Returns true if a high-framerate motion/impact animation (walk, lunge, hit, shake, popup) is active
+bool has_fast_active();
 
 // Advance/prune expired animations (call once per frame at start of draw)
 void tick();
