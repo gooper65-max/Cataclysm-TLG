@@ -1040,7 +1040,7 @@ void rebuild_layout( const hud_env &env )
     // =========================================================================
     if( g && ctx != hud_context::aiming ) {
         const avatar &you = get_avatar();
-        const map &here = get_map();
+        map &here = get_map();
         const tripoint_bub_ms pos = you.pos_bub( here );
 
         struct ctx_pill {
