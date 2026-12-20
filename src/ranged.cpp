@@ -1259,22 +1259,6 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
                                                      shot.headshot ? 255 : 245,
                                                      shot.headshot ? 80 : 230,
                                                      shot.headshot ? 80 : 195 );
-                    const std::string tname = hit_entry.first->disp_name( false, false );
-                    if( hit_entry.first->is_avatar() ) {
-                        proc_anim::trigger_combat_bubble( hit_entry.first, hit_entry.first->pos_abs(),
-                                                          string_format( _( "Shot hits you for %d!" ), ranged_dmg ),
-                                                          proc_anim::bubble_tone::player_hurt, 2800 );
-                    } else if( shot.headshot ) {
-                        proc_anim::trigger_combat_bubble( hit_entry.first, hit_entry.first->pos_abs(),
-                                                          string_format( _( "HEADSHOT! %d dmg to %s!" ),
-                                                                  ranged_dmg, tname ),
-                                                          proc_anim::bubble_tone::crit_hit, 2800 );
-                    } else {
-                        proc_anim::trigger_combat_bubble( hit_entry.first, hit_entry.first->pos_abs(),
-                                                          string_format( _( "Shot hits %s for %d!" ),
-                                                                  tname, ranged_dmg ),
-                                                          proc_anim::bubble_tone::good_hit, 2500 );
-                    }
                 }
             }
         }
@@ -1352,12 +1336,6 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
     }
     if( curshot > 0 ) {
         combat_overhaul::apply_ranged_suppression( this, here, aim, gun, curshot );
-        if( hits == 0 && ( is_avatar() || get_player_character().sees( here, *this ) ) ) {
-            proc_anim::trigger_combat_bubble( this, pos_abs(),
-                                              is_avatar() ? _( "Shot missed!" )
-                                              : string_format( _( "%s's shot missed!" ), disp_name( false, true ) ),
-                                              proc_anim::bubble_tone::dodge_miss, 2000 );
-        }
     }
     // Use different amounts of time depending on the type of gun and our skill
     mod_moves( -attack_moves );

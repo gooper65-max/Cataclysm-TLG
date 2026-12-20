@@ -297,16 +297,20 @@ bool deal_posture_damage( Creature &target, Creature *source, int amount,
                                                     target.is_avatar() );
             proc_anim::trigger_camera_shake( target.is_avatar() ? 0.28f : 0.18f, 240 );
             proc_anim::trigger_combat_popup( target.pos_abs(), _( "STAGGER!" ), 255, 215, 65 );
-            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
-                                              target.is_avatar() ? _( "Your posture breaks — STAGGERED!" )
-                                              : _( "Posture shattered — STAGGER!" ),
-                                              proc_anim::bubble_tone::stagger_gold, 2800 );
             sfx::play_variant_sound( "melee_hit_flesh", "bash",
                                      sfx::get_heard_volume( target.pos_bub() ),
                                      sfx::get_heard_angle( target.pos_bub() ), 0.72, 0.85 );
             if( !target.is_avatar() ) {
-                add_msg( m_good, _( "%s's posture shatters—wide open for a critical strike!" ),
-                         target.disp_name( false, true ) );
+                const std::string pmsg = string_format(
+                                             _( "%s's posture shatters—wide open for a critical strike!" ),
+                                             target.disp_name( false, true ) );
+                add_msg( m_good, pmsg );
+                proc_anim::trigger_combat_bubble( &target, target.pos_abs(), pmsg,
+                                                  proc_anim::bubble_tone::stagger_gold, 2800 );
+            } else {
+                proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
+                                                  _( "Your posture breaks—you stagger wide open!" ),
+                                                  proc_anim::bubble_tone::player_hurt, 2800 );
             }
         }
         return true;
@@ -601,41 +605,24 @@ void on_melee_hit_resolved( Character &attacker, const item &weap, Creature &tar
     // Multiversal / Sci-Fi / Alien on-hit procs
     apply_multiversal_traits_on_hit( &attacker, weap.is_null() ? nullptr : &weap, target, false );
 
-    // Diegetic floating combat popup & RimWorld-style interaction bubble
+    // Diegetic floating combat popup (full combat log bubble is emitted by player_hit_message)
     if( is_visible_to_player( target ) && dealt_dmg > 0 ) {
-        const std::string tname = target.disp_name( false, false );
-        if( target.is_avatar() ) {
-            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
-                                              string_format( _( "%s hits you for %d!" ),
-                                                      attacker.disp_name( false, true ), dealt_dmg ),
-                                              proc_anim::bubble_tone::player_hurt, 2800 );
-        } else if( consumed_stagger ) {
+        if( consumed_stagger ) {
             proc_anim::trigger_tinted_hit_reaction( &target, proc_anim::flash_style::crit_weakpoint,
                                                     target.is_avatar() );
             proc_anim::trigger_combat_popup( target.pos_abs(),
                                              string_format( _( "CRIT! -%d" ), dealt_dmg ),
                                              255, 75, 75 );
-            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
-                                              string_format( _( "WEAKPOINT CRIT! %d dmg to %s!" ),
-                                                      dealt_dmg, tname ),
-                                              proc_anim::bubble_tone::crit_hit, 2800 );
         } else if( is_crit && !broke_posture ) {
             proc_anim::trigger_tinted_hit_reaction( &target, proc_anim::flash_style::crit_weakpoint,
                                                     target.is_avatar() );
             proc_anim::trigger_combat_popup( target.pos_abs(),
                                              string_format( _( "CRIT -%d" ), dealt_dmg ),
                                              255, 110, 80 );
-            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
-                                              string_format( _( "CRIT! %d dmg to %s!" ),
-                                                      dealt_dmg, tname ),
-                                              proc_anim::bubble_tone::crit_hit, 2600 );
         } else if( !broke_posture ) {
             proc_anim::trigger_combat_popup( target.pos_abs(),
                                              string_format( "-%d", dealt_dmg ),
                                              245, 245, 245 );
-            proc_anim::trigger_combat_bubble( &target, target.pos_abs(),
-                                              string_format( _( "Hit %s for %d!" ), tname, dealt_dmg ),
-                                              proc_anim::bubble_tone::good_hit, 2400 );
         }
     }
 }

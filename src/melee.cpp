@@ -712,9 +712,6 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         const ma_technique miss_recovery = martial_arts_data->get_miss_recovery( *this );
 
         if( is_avatar() ) { // Only display messages if this is the player.
-            proc_anim::trigger_combat_bubble( this, pos_abs(),
-                                              string_format( _( "You miss %s!" ), t.disp_name( false, false ) ),
-                                              proc_anim::bubble_tone::dodge_miss, 2000 );
             if( one_in( 3 ) ) {
                 const std::string reason_for_miss = get_miss_reason();
                 if( !reason_for_miss.empty() ) {
@@ -722,25 +719,41 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
                 }
             }
 
+            std::string miss_bubble;
             if( miss_recovery.id != tec_none ) {
-                add_msg( miss_recovery.avatar_message.translated(), t.disp_name() );
+                miss_bubble = string_format( miss_recovery.avatar_message.translated(), t.disp_name() );
+                add_msg( miss_bubble );
             } else if( stumble_pen >= 60 ) {
-                add_msg( m_bad, _( "You miss and are thrown off balance by the momentum." ) );
+                miss_bubble = _( "You miss and are thrown off balance by the momentum." );
+                add_msg( m_bad, miss_bubble );
             } else if( stumble_pen >= 10 ) {
-                add_msg( _( "You swing wildly and miss." ) );
+                miss_bubble = _( "You swing wildly and miss." );
+                add_msg( miss_bubble );
             } else {
-                add_msg( _( "You miss." ) );
+                miss_bubble = _( "You miss." );
+                add_msg( miss_bubble );
             }
+            proc_anim::trigger_combat_bubble( this, pos_abs(), miss_bubble,
+                                              proc_anim::bubble_tone::dodge_miss, 2200 );
         } else if( player_character.sees( here, *this ) ) {
+            std::string miss_bubble;
             if( miss_recovery.id != tec_none ) {
+                miss_bubble = string_format( replace_with_npc_name( miss_recovery.npc_message.translated() ),
+                                             t.disp_name() );
                 add_msg_if_npc( miss_recovery.npc_message.translated(), t.disp_name() );
             } else if( stumble_pen >= 60 ) {
-                add_msg( _( "%s misses and is thrown off balance by the momentum." ), get_name() );
+                miss_bubble = string_format( _( "%s misses and is thrown off balance by the momentum." ),
+                                             get_name() );
+                add_msg( miss_bubble );
             } else if( stumble_pen >= 10 ) {
-                add_msg( _( "%s swings wildly and misses." ), get_name() );
+                miss_bubble = string_format( _( "%s swings wildly and misses." ), get_name() );
+                add_msg( miss_bubble );
             } else {
-                add_msg( _( "%s misses." ), get_name() );
+                miss_bubble = string_format( _( "%s misses." ), get_name() );
+                add_msg( miss_bubble );
             }
+            proc_anim::trigger_combat_bubble( this, pos_abs(), miss_bubble,
+                                              proc_anim::bubble_tone::dodge_miss, 2200 );
         }
 
         // Maybe practice melee, but not weeapon skill, as we didn't hit.
@@ -2870,6 +2883,16 @@ void player_hit_message( Character *attacker, const std::string &message,
     // same message is used for player and npc,
     // just using this for the <npcname> substitution.
     attacker->add_msg_player_or_npc( msgtype, msg, msg, t.disp_name() );
+
+    // Mirror exact combat log line into a RimWorld-style bubble over the target
+    const std::string bubble_txt = string_format(
+                                       attacker->is_avatar() ? msg : attacker->replace_with_npc_name( msg ),
+                                       t.disp_name() );
+    const proc_anim::bubble_tone tone =
+        t.is_avatar() ? proc_anim::bubble_tone::player_hurt :
+        ( dam <= 0 ? proc_anim::bubble_tone::neutral :
+          ( crit ? proc_anim::bubble_tone::crit_hit : proc_anim::bubble_tone::good_hit ) );
+    proc_anim::trigger_combat_bubble( &t, t.pos_abs(), bubble_txt, tone, crit ? 3000 : 2500 );
 }
 
 int Character::attack_speed( const item &weap ) const

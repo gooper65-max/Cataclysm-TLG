@@ -409,6 +409,30 @@ void trigger_combat_bubble( const Creature *anchor, const tripoint_abs_ms &pos_a
     if( text.empty() || !are_combat_bubbles_enabled() ) {
         return;
     }
+
+    // Strip Cataclysm <color_...> / </color> markup and collapse double spaces
+    std::string clean;
+    clean.reserve( text.size() );
+    for( size_t i = 0; i < text.size(); ++i ) {
+        if( text[i] == '<' ) {
+            const size_t close = text.find( '>', i );
+            if( close != std::string::npos ) {
+                const std::string tag = text.substr( i, close - i + 1 );
+                if( tag == "</color>" || tag.rfind( "<color_", 0 ) == 0 ) {
+                    i = close;
+                    continue;
+                }
+            }
+        }
+        if( text[i] == ' ' && !clean.empty() && clean.back() == ' ' ) {
+            continue;
+        }
+        clean.push_back( text[i] );
+    }
+    if( clean.empty() ) {
+        return;
+    }
+
     auto &bubbles = combat_bubbles();
 
     // Limit to at most 2 concurrent bubbles per creature so stacks stay clean
@@ -435,7 +459,7 @@ void trigger_combat_bubble( const Creature *anchor, const tripoint_abs_ms &pos_a
     bubble_entry b;
     b.anchor = anchor;
     b.pos_abs = pos_abs;
-    b.text = text;
+    b.text = std::move( clean );
     b.tone = tone;
     b.start = clock_t::now();
     b.duration_ms = static_cast<float>( std::clamp( duration_ms, 1200, 6000 ) );

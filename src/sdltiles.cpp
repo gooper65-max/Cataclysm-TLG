@@ -4030,7 +4030,7 @@ void cata_cursesport::curses_drawwindow( const catacurses::window &w )
                 const int pad_x = std::max( 6, map_font->width );
                 const int pad_y = std::max( 4, map_font->height / 3 );
                 const int tail_h = std::max( 5, map_font->height / 3 );
-                constexpr int max_cols = 28;
+                constexpr int max_cols = 34;
 
                 auto wrap_lines = []( const std::string & text ) -> std::vector<std::string> {
                     std::vector<std::string> lines;
@@ -4049,7 +4049,7 @@ void cata_cursesport::curses_drawwindow( const catacurses::window &w )
                         } else {
                             lines.push_back( cur );
                             cur = word;
-                            if( lines.size() >= 2 ) {
+                            if( lines.size() >= 3 ) {
                                 break;
                             }
                         }
@@ -4058,7 +4058,7 @@ void cata_cursesport::curses_drawwindow( const catacurses::window &w )
                         }
                         pos = next_sp + 1;
                     }
-                    if( !cur.empty() && lines.size() < 2 ) {
+                    if( !cur.empty() && lines.size() < 3 ) {
                         lines.push_back( cur );
                     }
                     if( lines.empty() ) {

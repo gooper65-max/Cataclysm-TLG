@@ -1065,11 +1065,6 @@ int Creature::deal_melee_attack( Creature *source, int hitroll )
     // If attacker missed call targets on_dodge event
     if( dodge > 0.0 && hit_spread <= 0 && source != nullptr && !source->is_hallucination() ) {
         on_dodge( source, source->get_melee() );
-        if( is_avatar() || ( g && get_player_character().sees( get_map(), *this ) ) ) {
-            proc_anim::trigger_combat_bubble( this, pos_abs(),
-                                              is_avatar() ? _( "You dodge!" ) : _( "Dodged!" ),
-                                              proc_anim::bubble_tone::dodge_miss, 1900 );
-        }
     } else if( !is_monster() && dodge > 0.0 && source != nullptr && !source->is_hallucination() &&
                one_in( 4 ) ) {
         on_fail_dodge( source, source->get_melee() - 2 );
@@ -1119,14 +1114,6 @@ void Creature::deal_melee_hit( Creature *source, int hit_spread, bool critical_h
     dam.onhit_effects( source, this ); // on-hit effects for inflicted damage types
     dealt_dam = deal_damage( source, bp_hit, d, attack_copy );
     dealt_dam.bp_hit = bp_hit;
-    if( is_avatar() && source->is_monster() && dealt_dam.total_damage() > 0 ) {
-        proc_anim::trigger_combat_bubble( this, pos_abs(),
-                                          string_format( _( "%s hits your %s for %d!" ),
-                                                  source->disp_name( false, true ),
-                                                  body_part_name_accusative( bp_hit ),
-                                                  dealt_dam.total_damage() ),
-                                          proc_anim::bubble_tone::player_hurt, 2800 );
-    }
 }
 
 double Creature::accuracy_projectile_attack( const int &speed, const double &missed_by ) const
@@ -1407,26 +1394,38 @@ void Creature::messaging_projectile_attack( const Creature *source,
     if( u_see_this ) {
         if( hit_selection.damage_mult == 0 ) {
             if( source != nullptr ) {
-                add_msg( m_bad, source->is_avatar() ? _( "You miss!" ) : _( "The shot misses!" ) );
+                const std::string mtxt = source->is_avatar() ? _( "You miss!" ) : _( "The shot misses!" );
+                add_msg( m_bad, mtxt );
+                proc_anim::trigger_combat_bubble( source, source->pos_abs(), mtxt,
+                                                  proc_anim::bubble_tone::dodge_miss, 2100 );
             }
         } else if( total_damage == 0 && hit_selection.max_damage > 0 ) {
             if( hit_selection.wp_hit.empty() ) {
                 //~ 1$ - monster name, 2$ - character's bodypart or monster's skin/armor
-                add_msg( m_bad, _( "The shot reflects off %1$s %2$s!" ), disp_name( true ),
-                         is_monster() ?
-                         skin_name() :
-                         body_part_name_accusative( hit_selection.bp_hit ) );
+                const std::string rtxt = string_format( _( "The shot reflects off %1$s %2$s!" ), disp_name( true ),
+                                                        is_monster() ?
+                                                        skin_name() :
+                                                        body_part_name_accusative( hit_selection.bp_hit ) );
+                add_msg( m_bad, rtxt );
+                proc_anim::trigger_combat_bubble( this, pos_abs(), rtxt,
+                                                  proc_anim::bubble_tone::block_parry, 2500 );
             } else {
                 //~ %1$s: creature name, %2$s: weakpoint hit
-                add_msg( m_bad, _( "The shot hits %1$s in %2$s but deals no damage." ),
-                         disp_name(), hit_selection.wp_hit );
+                const std::string rtxt = string_format( _( "The shot hits %1$s in %2$s but deals no damage." ),
+                                                        disp_name(), hit_selection.wp_hit );
+                add_msg( m_bad, rtxt );
+                proc_anim::trigger_combat_bubble( this, pos_abs(), rtxt,
+                                                  proc_anim::bubble_tone::block_parry, 2500 );
             }
         } else if( is_avatar() ) {
             // Monster hits the player with a ranged attack.
             //~ Hit message. 1$s is bodypart name in accusative. 2$d is damage value.
-            add_msg_if_player( m_bad, _( "You were hit in the %1$s for %2$d damage." ),
-                               body_part_name_accusative( hit_selection.bp_hit ),
-                               total_damage );
+            const std::string htxt = string_format( _( "You were hit in the %1$s for %2$d damage." ),
+                                                    body_part_name_accusative( hit_selection.bp_hit ),
+                                                    total_damage );
+            add_msg_if_player( m_bad, htxt );
+            proc_anim::trigger_combat_bubble( this, pos_abs(), htxt,
+                                              proc_anim::bubble_tone::player_hurt, 2900 );
         } else if( source != nullptr ) {
             if( source->is_avatar() ) {
                 // Player hits monster with a ranged attack.
@@ -1446,25 +1445,40 @@ void Creature::messaging_projectile_attack( const Creature *source,
                 }
                 // Move it here to show crit msg only when you actually hurt the target.
                 add_msg( m_good, hit_selection.message );
+                std::string htxt;
                 if( hit_selection.wp_hit.empty() ) {
                     //~ %1$s: creature name, %2$d: damage value.
-                    add_msg( m_good, _( "You hit %1$s for %2$d damage." ),
-                             disp_name(), total_damage );
+                    htxt = string_format( _( "You hit %1$s for %2$d damage." ),
+                                          disp_name(), total_damage );
                 } else {
                     //~ %1$s: creature name, %2$s: weakpoint hit, %3$d: damage value.
-                    add_msg( m_good, _( "You hit %1$s in %2$s for %3$d damage." ),
-                             disp_name(), hit_selection.wp_hit, total_damage );
+                    htxt = string_format( _( "You hit %1$s in %2$s for %3$d damage." ),
+                                          disp_name(), hit_selection.wp_hit, total_damage );
                 }
+                add_msg( m_good, htxt );
+                const std::string btxt = hit_selection.message.empty()
+                                         ? htxt
+                                         : ( hit_selection.message + " " + htxt );
+                const bool is_crit_shot = hit_selection.gmtSCTcolor == m_critical ||
+                                          hit_selection.gmtSCTcolor == m_headshot;
+                proc_anim::trigger_combat_bubble( this, pos_abs(), btxt,
+                                                  is_crit_shot ? proc_anim::bubble_tone::crit_hit
+                                                  : proc_anim::bubble_tone::good_hit,
+                                                  is_crit_shot ? 3000 : 2500 );
             } else if( source != this ) {
+                std::string htxt;
                 if( hit_selection.wp_hit.empty() ) {
                     //~ 1$ - shooter, 2$ - target.
-                    add_msg( _( "%1$s shoots %2$s." ),
-                             source->disp_name(), disp_name() );
+                    htxt = string_format( _( "%1$s shoots %2$s." ),
+                                          source->disp_name(), disp_name() );
                 } else {
                     //~ 1$ - shooter, 2$ - target, 3$ - weakpoint.
-                    add_msg( _( "%1$s shoots %2$s in %3$s." ),
-                             source->disp_name(), disp_name(), hit_selection.wp_hit );
+                    htxt = string_format( _( "%1$s shoots %2$s in %3$s." ),
+                                          source->disp_name(), disp_name(), hit_selection.wp_hit );
                 }
+                add_msg( htxt );
+                proc_anim::trigger_combat_bubble( this, pos_abs(), htxt,
+                                                  proc_anim::bubble_tone::neutral, 2400 );
             }
         }
     }
@@ -1477,17 +1491,32 @@ void Creature::print_proj_avoid_msg( Creature *source, viewer &player_view ) con
     // "Avoid" rather than "dodge", because it includes removing self from the line of fire.
     //  rather than just Matrix-style bullet dodging.
     if( source != nullptr && player_view.sees( here, *source ) ) {
+        const std::string ptxt = string_format( _( "You avoid %s projectile!" ), source->disp_name( true ) );
         add_msg_player_or_npc(
             m_warning,
             _( "You avoid %s projectile!" ),
             get_option<bool>( "LOG_MONSTER_ATTACK_MONSTER" ) ? _( "<npcname> avoids %s projectile." ) : "",
             source->disp_name( true ) );
+        if( is_avatar() ) {
+            proc_anim::trigger_combat_bubble( this, pos_abs(), ptxt,
+                                              proc_anim::bubble_tone::dodge_miss, 2200 );
+        } else if( player_view.sees( here, *this ) ) {
+            proc_anim::trigger_combat_bubble( this, pos_abs(),
+                                              string_format( replace_with_npc_name( _( "<npcname> avoids %s projectile." ) ),
+                                                      source->disp_name( true ) ),
+                                              proc_anim::bubble_tone::dodge_miss, 2200 );
+        }
     } else {
         add_msg_player_or_npc(
             m_warning,
             _( "You avoid an incoming projectile!" ),
             get_option<bool>( "LOG_MONSTER_ATTACK_MONSTER" ) ? _( "<npcname> avoids an incoming projectile." ) :
             "" );
+        if( is_avatar() ) {
+            proc_anim::trigger_combat_bubble( this, pos_abs(),
+                                              _( "You avoid an incoming projectile!" ),
+                                              proc_anim::bubble_tone::dodge_miss, 2200 );
+        }
     }
 }
 
