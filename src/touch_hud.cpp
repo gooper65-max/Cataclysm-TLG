@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "avatar.h"
+#include "catacharset.h"
 #include "character.h"
 #include "combat_overhaul.h"
 #include "creature.h"
@@ -18,6 +19,7 @@
 #include "item_location.h"
 #include "map.h"
 #include "mapdata.h"
+#include "messages.h"
 #include "options.h"
 #include "translations.h"
 #include "vehicle.h"
@@ -80,6 +82,7 @@ struct hud_button {
     bool is_dpad = false;
     bool is_primary = false;
     bool is_pinned = false;
+    bool is_custom_panel = false;
 };
 
 struct drawer_item {
@@ -1266,6 +1269,102 @@ void rebuild_layout( const hud_env &env )
         case hud_context::universal_menu:
             break;
     }
+
+    // =========================================================================
+    // 6. Right-Side Compact Live Message Log Panel (between top utils & action cluster)
+    // =========================================================================
+    if( g && get_option<bool>( "ANDROID_HUD_COMPACT_LOG" ) ) {
+        const int log_top = util_y + util_sz + gap;
+        const int log_bot = rect_sec_top.y - gap;
+        const int log_h = log_bot - log_top;
+        if( log_h >= 120 ) {
+            const int panel_right = env.window_w - margin_x;
+            const int btn_col_left = std::min( env.window_w - margin_x - util_sz * 3 - gap * 2,
+                                               rect_sec_diag.x );
+            const int panel_w = std::clamp( std::max( panel_right - btn_col_left,
+                                            static_cast<int>( env.window_w * 0.165f ) ),
+                                            180, 420 );
+            const int panel_x = panel_right - panel_w;
+            hud_button log_panel;
+            log_panel.rect = SDL_Rect{ panel_x, log_top, panel_w, log_h };
+            log_panel.ev = input_event( 'P', input_event_t::keyboard_char );
+            log_panel.kind = button_kind::key_event;
+            log_panel.accent = SDL_Color{ 130, 165, 210, 255 };
+            log_panel.is_custom_panel = true;
+            g_buttons.push_back( std::move( log_panel ) );
+        }
+    }
+}
+
+int msg_type_to_color_idx( const game_message_type type, const bool is_recent )
+{
+    switch( type ) {
+        case m_bad:
+            return 12; // bright red
+        case m_warning:
+        case m_headshot:
+        case m_critical:
+            return 14; // bright yellow
+        case m_good:
+            return 10; // bright green
+        case m_info:
+            return 11; // bright cyan
+        case m_mixed:
+            return 13; // bright magenta
+        case m_debug:
+            return 9;  // bright blue
+        case m_grazing:
+        case m_neutral:
+        default:
+            return is_recent ? 15 : 7; // white if recent, light gray if older
+    }
+}
+
+std::vector<std::string> wrap_log_line( const std::string &text, const int max_cols )
+{
+    std::vector<std::string> out;
+    if( text.empty() || max_cols <= 2 ) {
+        return out;
+    }
+    std::istringstream iss( text );
+    std::string word;
+    std::string current;
+    int cur_w = 0;
+
+    while( iss >> word ) {
+        const int word_w = std::max( 1, utf8_width( word ) );
+        if( current.empty() ) {
+            if( word_w <= max_cols ) {
+                current = word;
+                cur_w = word_w;
+            } else {
+                // Hard-truncate very long unbroken tokens
+                current = utf8_truncate( word, max_cols );
+                out.push_back( current );
+                current.clear();
+                cur_w = 0;
+            }
+        } else if( cur_w + 1 + word_w <= max_cols ) {
+            current += ' ';
+            current += word;
+            cur_w += 1 + word_w;
+        } else {
+            out.push_back( current );
+            if( word_w <= max_cols ) {
+                current = word;
+                cur_w = word_w;
+            } else {
+                current = utf8_truncate( word, max_cols );
+                out.push_back( current );
+                current.clear();
+                cur_w = 0;
+            }
+        }
+    }
+    if( !current.empty() ) {
+        out.push_back( current );
+    }
+    return out;
 }
 
 int hit_test_button( const float x, const float y )
@@ -1574,7 +1673,8 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
     return std::nullopt;
 }
 
-void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text )
+void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text,
+           const draw_text_left_fn &draw_text_left )
 {
     if( !env.hud_visible || env.ime_visible || env.wants_text_input ||
         !is_active_for_category( env.input_category ) ) {
@@ -1598,6 +1698,87 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
     for( size_t i = 0; i < g_buttons.size(); ++i ) {
         const hud_button &b = g_buttons[i];
         const bool pressed = g_state.active && g_state.active_btn_idx == static_cast<int>( i );
+
+        // Custom-rendered Compact Live Log Panel
+        if( b.is_custom_panel ) {
+            const SDL_Rect &pr = b.rect;
+            const uint8_t bg_a = static_cast<uint8_t>( ( pressed ? 210.0f : 155.0f ) * opacity );
+            const uint8_t border_a = static_cast<uint8_t>( ( pressed ? 245.0f : 175.0f ) * opacity );
+
+            SetRenderDrawColor( renderer, 12, 16, 22, bg_a );
+            RenderFillRect( renderer, &pr );
+
+            SetRenderDrawColor( renderer, pressed ? 165 : 95, pressed ? 210 : 120,
+                                pressed ? 255 : 155, border_a );
+            RenderDrawRect( renderer, &pr );
+
+            const int header_h = std::clamp( pr.h / 18, 22, 32 );
+            SDL_Rect hdr{ pr.x + 1, pr.y + 1, std::max( 1, pr.w - 2 ), header_h };
+            SetRenderDrawColor( renderer, 24, 32, 46, bg_a );
+            RenderFillRect( renderer, &hdr );
+
+            SetRenderDrawColor( renderer, 95, 120, 155, static_cast<uint8_t>( 145.0f * opacity ) );
+            RenderDrawLine( renderer, pr.x + 1, pr.y + header_h, pr.x + pr.w - 2, pr.y + header_h );
+
+            const int pad = 8;
+            if( draw_text_left ) {
+                const int hdr_font_h = std::max( 12, header_h - 8 );
+                draw_text_left( _( "LOG" ), pr.x + pad, pr.y + ( header_h - hdr_font_h ) / 2,
+                                hdr_font_h, 11, opacity );
+                const std::string hint = _( "TAP: FULL" );
+                const float hdr_char_w = static_cast<float>( hdr_font_h ) *
+                                         static_cast<float>( std::max( 1, env.font_w ) ) /
+                                         static_cast<float>( std::max( 1, env.font_h ) );
+                const int hint_w = static_cast<int>( std::ceil( utf8_width( hint ) * hdr_char_w ) );
+                if( pr.w - pad * 2 > hint_w + 48 ) {
+                    draw_text_left( hint, pr.x + pr.w - pad - hint_w,
+                                    pr.y + ( header_h - hdr_font_h ) / 2,
+                                    hdr_font_h, 7, opacity * 0.85f );
+                }
+
+                const int body_top = pr.y + header_h + 6;
+                const int body_h = pr.y + pr.h - body_top - 6;
+                const int line_h = std::clamp( static_cast<int>( env.window_h * 0.022f ), 15, 24 );
+                const int line_step = line_h + 3;
+                const int max_lines = std::max( 1, body_h / line_step );
+
+                const float char_w = std::max( 5.0f, static_cast<float>( line_h ) *
+                                               static_cast<float>( std::max( 1, env.font_w ) ) /
+                                               static_cast<float>( std::max( 1, env.font_h ) ) );
+                const int max_cols = std::max( 10, static_cast<int>( static_cast<float>( pr.w - pad * 2 ) / char_w ) );
+
+                struct wrapped_line {
+                    std::string text;
+                    int color_idx;
+                };
+                std::vector<wrapped_line> lines;
+                const std::vector<Messages::colored_message> msgs = Messages::recent_colored_messages( 28 );
+                for( const Messages::colored_message &cm : msgs ) {
+                    const int col_idx = msg_type_to_color_idx( cm.type, cm.is_recent );
+                    std::vector<std::string> wrapped = wrap_log_line( cm.text, max_cols );
+                    for( std::string &wl : wrapped ) {
+                        lines.push_back( { std::move( wl ), col_idx } );
+                    }
+                }
+
+                if( lines.empty() ) {
+                    draw_text_left( _( "No messages yet." ), pr.x + pad, body_top, line_h, 7,
+                                    opacity * 0.75f );
+                } else {
+                    const int start_idx = std::max( 0, static_cast<int>( lines.size() ) - max_lines );
+                    int cur_y = body_top;
+                    for( int li = start_idx; li < static_cast<int>( lines.size() ); ++li ) {
+                        if( cur_y + line_h > pr.y + pr.h - 4 ) {
+                            break;
+                        }
+                        draw_text_left( lines[li].text, pr.x + pad, cur_y, line_h,
+                                        lines[li].color_idx, opacity );
+                        cur_y += line_step;
+                    }
+                }
+            }
+            continue;
+        }
 
         const uint8_t bg_a = static_cast<uint8_t>( ( pressed ? 225.0f : 155.0f ) * opacity );
         const uint8_t border_a = static_cast<uint8_t>( ( pressed ? 255.0f : 215.0f ) * opacity );
@@ -1795,7 +1976,8 @@ std::optional<input_event> handle_map_tap( const hud_env &, const std::optional<
 }
 
 #if defined(TILES)
-void draw( const SDL_Renderer_Ptr &, const hud_env &, const draw_text_fn & ) {}
+void draw( const SDL_Renderer_Ptr &, const hud_env &, const draw_text_fn &,
+           const draw_text_left_fn & ) {}
 #endif
 
 } // namespace touch_hud

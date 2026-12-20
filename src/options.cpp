@@ -2950,6 +2950,11 @@ void options_manager::add_options_android()
              to_translation( "Comma-separated list of action keys pinned to the Favorites tab of the Dynamic HUD command drawer (edited via long-press)." ),
              "g,e,i,r,f,B,E,m", 120
            );
+
+        add( "ANDROID_HUD_COMPACT_LOG", page_id, to_translation( "Compact live log panel" ),
+             to_translation( "Display a compact live message log panel on the right side between the top utility buttons and bottom action cluster.  Tap it to open the full message log." ),
+             true
+           );
     } );
 
     add_empty_line();

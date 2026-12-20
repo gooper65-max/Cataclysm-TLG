@@ -60,6 +60,16 @@ namespace
 aim_tier g_player_aim_tier = aim_tier::aimed;
 const Creature *g_locked_target = nullptr;
 
+bool safe_has_flag( const item &it, const flag_id &f )
+{
+    return f.is_valid() && it.has_flag( f );
+}
+
+bool safe_made_of( const item &it, const material_id &m )
+{
+    return m.is_valid() && it.made_of( m );
+}
+
 bool is_hostile_pair( const Creature &a, const Creature &b )
 {
     if( &a == &b || b.is_dead_state() ) {
@@ -408,11 +418,11 @@ weapon_class_sig classify_weapon( const item &weap )
         return weapon_class_sig::generic;
     }
 
-    if( weap.has_flag( flag_ALIEN_PHASE ) || weap.made_of( material_alien_alloy ) ) {
+    if( safe_has_flag( weap, flag_ALIEN_PHASE ) || safe_made_of( weap, material_alien_alloy ) ) {
         return weapon_class_sig::alien_phase;
     }
-    if( weap.has_flag( flag_EMP_WEAPON ) || weap.has_flag( flag_PLASMA_BURN ) ||
-        weap.has_flag( flag_SHIELD_PIERCE ) || weap.has_flag( flag_USE_UPS ) ||
+    if( safe_has_flag( weap, flag_EMP_WEAPON ) || safe_has_flag( weap, flag_PLASMA_BURN ) ||
+        safe_has_flag( weap, flag_SHIELD_PIERCE ) || weap.has_flag( flag_USE_UPS ) ||
         weap.damage_melee( damage_electric ) > 0 || weap.damage_melee( damage_heat ) > 0 ) {
         return weapon_class_sig::scifi_energy;
     }
@@ -518,7 +528,7 @@ bool apply_melee_attack_modifiers( Character &attacker, const item &weap, Creatu
     }
 
     // 5. Weapon Class Signatures
-    const bool mythic = !weap.is_null() && weap.has_flag( flag_MYTHIC_TIER );
+    const bool mythic = !weap.is_null() && safe_has_flag( weap, flag_MYTHIC_TIER );
     switch( sig ) {
         case weapon_class_sig::spear_polearm:
             if( reach_attacking || st == combat_stance::guard ) {
@@ -870,10 +880,10 @@ void apply_multiversal_traits_on_hit( Creature *source, const item *weap, Creatu
         return;
     }
 
-    const bool mythic = weap->has_flag( flag_MYTHIC_TIER );
+    const bool mythic = safe_has_flag( *weap, flag_MYTHIC_TIER );
 
     // EMP / Sci-Fi energy disruption against robots/cybernetics
-    if( weap->has_flag( flag_EMP_WEAPON ) || weap->damage_melee( damage_electric ) > 0 ) {
+    if( safe_has_flag( *weap, flag_EMP_WEAPON ) || weap->damage_melee( damage_electric ) > 0 ) {
         if( target.has_flag( mon_flag_ELECTRONIC ) ) {
             target.add_effect( effect_source( source ), effect_sensor_stun,
                                mythic ? 4_turns : 2_turns );
@@ -890,7 +900,8 @@ void apply_multiversal_traits_on_hit( Creature *source, const item *weap, Creatu
     }
 
     // Plasma / Thermal burn
-    if( weap->has_flag( flag_PLASMA_BURN ) || ( !is_ranged && weap->damage_melee( damage_heat ) >= 10 ) ) {
+    if( safe_has_flag( *weap, flag_PLASMA_BURN ) ||
+        ( !is_ranged && weap->damage_melee( damage_heat ) >= 10 ) ) {
         if( mythic || one_in( 2 ) ) {
             target.add_effect( effect_source( source ), effect_onfire, 2_turns );
             if( is_visible_to_player( target ) ) {
@@ -903,7 +914,7 @@ void apply_multiversal_traits_on_hit( Creature *source, const item *weap, Creatu
     }
 
     // Alien Phase disruption
-    if( weap->has_flag( flag_ALIEN_PHASE ) || weap->made_of( material_alien_alloy ) ) {
+    if( safe_has_flag( *weap, flag_ALIEN_PHASE ) || safe_made_of( *weap, material_alien_alloy ) ) {
         deal_posture_damage( target, source, mythic ? 30 : 18, is_ranged );
         if( is_visible_to_player( target ) ) {
             proc_anim::trigger_tinted_hit_reaction( &target, proc_anim::flash_style::alien_phase,
@@ -912,7 +923,7 @@ void apply_multiversal_traits_on_hit( Creature *source, const item *weap, Creatu
     }
 
     // Armor Ablation (softens heavily armored targets via posture shock)
-    if( weap->has_flag( flag_ARMOR_ABLATION ) || weap->made_of( material_superalloy ) ) {
+    if( safe_has_flag( *weap, flag_ARMOR_ABLATION ) || safe_made_of( *weap, material_superalloy ) ) {
         deal_posture_damage( target, source, mythic ? 24 : 14, is_ranged );
     }
 }

@@ -27,7 +27,14 @@ class window;
 namespace Messages
 {
 
+struct colored_message {
+    std::string text;
+    game_message_type type = m_neutral;
+    bool is_recent = false;
+};
+
 std::vector<std::pair<std::string, std::string>> recent_messages( size_t count );
+std::vector<colored_message> recent_colored_messages( size_t count );
 bool has_debug_filter( debugmode::debug_filter type );
 void add_msg( std::string msg );
 void add_msg( const game_message_params &params, std::string msg );

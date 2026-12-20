@@ -5369,6 +5369,8 @@ static touch_hud::hud_env build_touch_hud_env()
     touch_hud::hud_env env;
     env.window_w = WindowWidth;
     env.window_h = WindowHeight;
+    env.font_w = ( font && font->width > 0 ) ? font->width : 8;
+    env.font_h = ( font && font->height > 0 ) ? font->height : 16;
     env.density_scale = android_get_display_density() / 3.0f;
     env.input_category = touch_input_context.get_category();
     env.hud_visible = quick_shortcuts_enabled;
@@ -5458,6 +5460,19 @@ void draw_dynamic_touch_hud()
                                                ( font->width * text_cols * scale ) * 0.5f ) / scale );
         const int draw_y = static_cast<int>( ( static_cast<float>( cy ) -
                                                ( font->height * scale ) * 0.5f ) / scale );
+        font->OutputChar( renderer, text, point( draw_x, draw_y ), color_idx, opacity );
+        RenderSetScale( renderer, 1.0f, 1.0f );
+    },
+    []( const std::string & text, const int x, const int y, const int line_h,
+        const int color_idx, const float opacity ) {
+        if( !font || text.empty() || font->width <= 0 || font->height <= 0 || line_h <= 0 ) {
+            return;
+        }
+        const float scale = std::clamp( static_cast<float>( line_h ) / static_cast<float>( font->height ),
+                                        0.5f, 3.0f );
+        RenderSetScale( renderer, scale, scale );
+        const int draw_x = static_cast<int>( static_cast<float>( x ) / scale );
+        const int draw_y = static_cast<int>( static_cast<float>( y ) / scale );
         font->OutputChar( renderer, text, point( draw_x, draw_y ), color_idx, opacity );
         RenderSetScale( renderer, 1.0f, 1.0f );
     } );

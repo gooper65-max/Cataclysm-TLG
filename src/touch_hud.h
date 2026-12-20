@@ -28,6 +28,8 @@ struct screen_action {
 struct hud_env {
     int window_w = 0;
     int window_h = 0;
+    int font_w = 8;
+    int font_h = 16;
     float density_scale = 1.0f;
     std::string input_category;
     bool hud_visible = true;
@@ -47,6 +49,8 @@ struct touch_result {
 #if defined(TILES)
 using draw_text_fn = std::function<void( const std::string &text, int cx, int cy, int max_w, int max_h,
                      int color_idx, float opacity )>;
+using draw_text_left_fn = std::function<void( const std::string &text, int x, int y, int line_h,
+                          int color_idx, float opacity )>;
 #endif
 
 // Returns true when ANDROID_HUD_MODE == "dynamic" and the Dynamic Touch HUD should handle
@@ -70,9 +74,10 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
         const std::optional<tripoint_bub_ms> &map_tile, uint32_t ticks );
 
 #if defined(TILES)
-// Render the Dynamic Touch HUD (Gameplay D-Pad + Context Cluster + Context Pills + Drawer,
+// Render the Dynamic Touch HUD (Gameplay D-Pad + Context Cluster + Context Pills + Compact Log + Drawer,
 // or Universal Paginated Bottom Bar + Toggleable Mini-D-Pad on non-gameplay screens).
-void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text );
+void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text,
+           const draw_text_left_fn &draw_text_left = {} );
 #endif
 
 } // namespace touch_hud

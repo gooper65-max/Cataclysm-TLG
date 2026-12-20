@@ -2805,5 +2805,35 @@
     "id": "GRAPNEL",
     "type": "json_flag",
     "//": "Used on the grappling hook item to make it check for ledges above when deployed."
+  },
+  {
+    "id": "ALIEN_PHASE",
+    "type": "json_flag",
+    "info": "This weapon phases partially out of normal space, <good>bypassing armor and disrupting target posture</good>."
+  },
+  {
+    "id": "ARMOR_ABLATION",
+    "type": "json_flag",
+    "info": "Impacts from this weapon <good>ablate heavy armor and deal extra posture shock</good>."
+  },
+  {
+    "id": "EMP_WEAPON",
+    "type": "json_flag",
+    "info": "Discharges an electromagnetic pulse on hit, <good>stunning electronic targets</good>."
+  },
+  {
+    "id": "MYTHIC_TIER",
+    "type": "json_flag",
+    "info": "A <good>mythic-tier</good> weapon with amplified combat signature effects."
+  },
+  {
+    "id": "PLASMA_BURN",
+    "type": "json_flag",
+    "info": "Superheated plasma discharge that can <good>ignite targets on impact</good>."
+  },
+  {
+    "id": "SHIELD_PIERCE",
+    "type": "json_flag",
+    "info": "Focused energy projection that <good>penetrates shields and guards</good>."
   }
 ]

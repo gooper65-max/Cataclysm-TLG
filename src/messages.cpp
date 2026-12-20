@@ -500,6 +500,23 @@ class messages_impl
             return result;
         }
 
+        std::vector<Messages::colored_message> recent_colored_messages( size_t count ) const {
+            std::vector<Messages::colored_message> result;
+            result.reserve( std::min( count, messages.size() ) );
+            for( auto it = messages.rbegin(); it != messages.rend() && result.size() < count; ++it ) {
+                if( it->is_in_cooldown() ) {
+                    continue;
+                }
+                Messages::colored_message cm;
+                cm.text = remove_color_tags( it->get_with_count() );
+                cm.type = it->type;
+                cm.is_recent = it->is_recent( curmes );
+                result.push_back( std::move( cm ) );
+            }
+            std::reverse( result.begin(), result.end() );
+            return result;
+        }
+
         /** Refresh the cooldown timers, removing elapsed ones and making new ones if needed.
          * @param message The current message that needs to be checked.
          * @param flags Flags pertaining to the message.
@@ -558,6 +575,11 @@ bool message_exceeds_ttl( const game_message &message )
 std::vector<std::pair<std::string, std::string>> Messages::recent_messages( const size_t count )
 {
     return player_messages.recent_messages( count );
+}
+
+std::vector<Messages::colored_message> Messages::recent_colored_messages( const size_t count )
+{
+    return player_messages.recent_colored_messages( count );
 }
 
 bool Messages::has_debug_filter( debugmode::debug_filter type )
