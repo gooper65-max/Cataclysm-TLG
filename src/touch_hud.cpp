@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "avatar.h"
+#include "bodypart.h"
+#include "calendar.h"
 #include "catacharset.h"
 #include "character.h"
 #include "combat_overhaul.h"
@@ -21,9 +23,13 @@
 #include "mapdata.h"
 #include "messages.h"
 #include "options.h"
+#include "output.h"
+#include "string_formatter.h"
 #include "translations.h"
 #include "vehicle.h"
 #include "vpart_position.h"
+#include "weather.h"
+#include "weather_type.h"
 
 namespace touch_hud
 {
@@ -40,7 +46,7 @@ enum class icon_id : int {
     walk, runner, crouch,
     stairs_up, stairs_down, door, cleaver, wheel, grab,
     bolt, dna, throw_arc,
-    grid_more, keyboard, eye_open, eye_closed,
+    grid_more, keyboard, eye_open, eye_closed, sidebar_panel,
     check_ok, cancel_x, chevron_left, chevron_right, star_fav, search_glass, dpad_mini
 };
 
@@ -64,6 +70,7 @@ enum class button_kind : int {
     drawer_action,
     toggle_collapse,
     toggle_keyboard,
+    toggle_sidebar_peek,
     toggle_menu_dpad,
     menu_page_prev,
     menu_page_next
@@ -98,6 +105,7 @@ struct drawer_item {
 struct hud_touch_state {
     bool active = false;
     bool is_dpad = false;
+    int down_btn_idx = -1;
     int active_btn_idx = -1;
     uint32_t down_time = 0;
     uint32_t last_repeat_time = 0;
@@ -107,6 +115,7 @@ struct hud_touch_state {
 
     // HUD modes & toggles
     bool hud_collapsed = false;
+    bool sidebar_peek = false;
     bool drawer_open = false;
     int drawer_tab = 0; // 0=Favs, 1=Combat, 2=Interact, 3=Inv, 4=Craft, 5=Look, 6=Info, 7=Misc
     int drawer_page = 0;
@@ -512,6 +521,17 @@ void draw_icon( const SDL_Renderer_Ptr &renderer, const icon_id ic,
             draw_thick_line( renderer, fx - fr * 0.70f, fy, fx + fr * 0.70f, fy );
             draw_thick_line( renderer, fx - fr * 0.60f, fy + fr * 0.55f, fx + fr * 0.60f, fy - fr * 0.55f );
             break;
+        case icon_id::sidebar_panel: {
+            SDL_Rect frame{ cx - r * 3 / 4, cy - r * 3 / 5, r * 3 / 2, r * 6 / 5 };
+            RenderDrawRect( renderer, &frame );
+            const int div_x = frame.x + frame.w * 2 / 3;
+            draw_thick_line( renderer, static_cast<float>( div_x ), static_cast<float>( frame.y ),
+                             static_cast<float>( div_x ), static_cast<float>( frame.y + frame.h ) );
+            SDL_Rect fill{ div_x + 2, frame.y + 2, std::max( 2, frame.x + frame.w - div_x - 3 ),
+                           std::max( 2, frame.h - 4 ) };
+            RenderFillRect( renderer, &fill );
+            break;
+        }
         case icon_id::check_ok:
             draw_thick_line( renderer, fx - fr * 0.60f, fy + fr * 0.05f, fx - fr * 0.15f, fy + fr * 0.55f );
             draw_thick_line( renderer, fx - fr * 0.15f, fy + fr * 0.55f, fx + fr * 0.68f, fy - fr * 0.55f );
@@ -1037,6 +1057,18 @@ void rebuild_layout( const hud_env &env )
         kb.kind = button_kind::toggle_keyboard;
         kb.accent = SDL_Color{ 165, 220, 255, 255 };
         g_buttons.push_back( std::move( kb ) );
+
+        if( get_option<bool>( "ANDROID_HUD_HIDE_SIDEBAR" ) ) {
+            hud_button side;
+            side.rect = SDL_Rect{ env.window_w - margin_x - util_sz * 4 - gap * 3, util_y, util_sz, util_sz };
+            side.icon = icon_id::sidebar_panel;
+            side.sublabel = _( "SIDE" );
+            side.kind = button_kind::toggle_sidebar_peek;
+            side.accent = g_state.sidebar_peek
+                          ? SDL_Color{ 255, 215, 75, 255 }
+                          : SDL_Color{ 170, 215, 235, 255 };
+            g_buttons.push_back( std::move( side ) );
+        }
     }
 
     // =========================================================================
@@ -1272,13 +1304,15 @@ void rebuild_layout( const hud_env &env )
     }
 
     // =========================================================================
-    // 6. Right-Side Compact Live Message Log Panel (between top utils & action cluster)
+    // 6. Right-Side Compact Live Message Log Panel (below floating minimap & above action cluster)
     // =========================================================================
-    if( g && get_option<bool>( "ANDROID_HUD_COMPACT_LOG" ) ) {
-        const int log_top = util_y + util_sz + gap;
+    if( g && get_option<bool>( "ANDROID_HUD_COMPACT_LOG" ) && !g_state.sidebar_peek ) {
+        const bool show_minimap = get_option<bool>( "ANDROID_HUD_HIDE_SIDEBAR" );
+        const int minimap_h = show_minimap ? std::clamp( env.window_h / 6, 108, 156 ) : 0;
+        const int log_top = util_y + util_sz + gap + ( show_minimap ? ( minimap_h + gap ) : 0 );
         const int log_bot = rect_sec_top.y - gap;
         const int log_h = log_bot - log_top;
-        if( log_h >= 120 ) {
+        if( log_h >= 96 ) {
             const int panel_right = env.window_w - margin_x;
             const int btn_col_left = std::min( env.window_w - margin_x - util_sz * 3 - gap * 2,
                                                rect_sec_diag.x );
@@ -1288,8 +1322,6 @@ void rebuild_layout( const hud_env &env )
             const int panel_x = panel_right - panel_w;
             hud_button log_panel;
             log_panel.rect = SDL_Rect{ panel_x, log_top, panel_w, log_h };
-            log_panel.ev = input_event( 'P', input_event_t::keyboard_char );
-            log_panel.kind = button_kind::key_event;
             log_panel.accent = SDL_Color{ 130, 165, 210, 255 };
             log_panel.is_custom_panel = true;
             g_buttons.push_back( std::move( log_panel ) );
@@ -1371,6 +1403,9 @@ std::vector<std::string> wrap_log_line( const std::string &text, const int max_c
 int hit_test_button( const float x, const float y )
 {
     for( size_t i = 0; i < g_buttons.size(); ++i ) {
+        if( g_buttons[i].is_custom_panel ) {
+            continue;
+        }
         if( point_in_rect( x, y, g_buttons[i].rect ) ) {
             return static_cast<int>( i );
         }
@@ -1431,13 +1466,21 @@ bool is_drawer_open()
     return g_state.drawer_open;
 }
 
+bool is_classic_sidebar_hidden()
+{
+    return get_option<std::string>( "ANDROID_HUD_MODE" ) == "dynamic" &&
+           get_option<bool>( "ANDROID_HUD_HIDE_SIDEBAR" ) &&
+           !g_state.sidebar_peek;
+}
+
 touch_result handle_finger_down( const hud_env &env, const float x, const float y,
                                  const uint32_t ticks )
 {
     touch_result res;
-    if( !env.hud_visible || env.ime_visible || env.wants_text_input ||
+    if( !env.hud_visible || env.ime_visible ||
         !is_active_for_category( env.input_category ) ) {
         g_state.active = false;
+        g_state.down_btn_idx = -1;
         g_state.active_btn_idx = -1;
         return res;
     }
@@ -1449,17 +1492,20 @@ touch_result handle_finger_down( const hud_env &env, const float x, const float 
             // Tapping outside buttons while drawer is open closes the drawer and consumes the tap
             g_state.drawer_open = false;
             g_state.active = false;
+            g_state.down_btn_idx = -1;
             g_state.active_btn_idx = -1;
             res.consumed = true;
             return res;
         }
         g_state.active = false;
+        g_state.down_btn_idx = -1;
         g_state.active_btn_idx = -1;
         return res;
     }
 
     res.consumed = true;
     g_state.active = true;
+    g_state.down_btn_idx = idx;
     g_state.active_btn_idx = idx;
     g_state.is_dpad = g_buttons[idx].is_dpad;
     g_state.down_time = ticks;
@@ -1488,7 +1534,7 @@ bool handle_finger_motion( const hud_env &env, const float x, const float y, con
             g_state.active_btn_idx = idx;
         }
     } else {
-        g_state.active_btn_idx = idx;
+        g_state.active_btn_idx = ( idx == g_state.down_btn_idx ) ? idx : -1;
     }
     return true;
 }
@@ -1507,10 +1553,12 @@ touch_result handle_finger_up( const hud_env &env, const float x, const float y,
     const bool already_fired_down = g_state.fired_on_down;
     const bool was_dpad = g_state.is_dpad;
     const bool was_long_press = g_state.long_press_handled;
+    const int down_idx = g_state.down_btn_idx;
     const int prev_idx = g_state.active_btn_idx;
 
     g_state.active = false;
     g_state.is_dpad = false;
+    g_state.down_btn_idx = -1;
     g_state.active_btn_idx = -1;
     g_state.repeated_once = false;
     g_state.fired_on_down = false;
@@ -1520,7 +1568,9 @@ touch_result handle_finger_up( const hud_env &env, const float x, const float y,
         return res;
     }
 
-    const int target_idx = ( idx >= 0 ) ? idx : ( was_dpad ? prev_idx : -1 );
+    const int target_idx = was_dpad
+                           ? ( ( idx >= 0 && g_buttons[idx].is_dpad ) ? idx : prev_idx )
+                           : ( ( idx >= 0 && idx == down_idx ) ? idx : -1 );
     if( target_idx < 0 || target_idx >= static_cast<int>( g_buttons.size() ) ) {
         return res;
     }
@@ -1563,6 +1613,11 @@ touch_result handle_finger_up( const hud_env &env, const float x, const float y,
         case button_kind::toggle_keyboard:
             g_state.drawer_open = false;
             res.request_toggle_keyboard = true;
+            break;
+        case button_kind::toggle_sidebar_peek:
+            g_state.sidebar_peek = !g_state.sidebar_peek;
+            g_state.drawer_open = false;
+            res.request_resize_ui = true;
             break;
         case button_kind::toggle_menu_dpad:
             g_state.menu_dpad_open = !g_state.menu_dpad_open;
@@ -1690,7 +1745,7 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
 void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text,
            const draw_text_left_fn &draw_text_left )
 {
-    if( !env.hud_visible || env.ime_visible || env.wants_text_input ||
+    if( !env.hud_visible || env.ime_visible ||
         !is_active_for_category( env.input_category ) ) {
         return;
     }
@@ -1713,17 +1768,16 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
         const hud_button &b = g_buttons[i];
         const bool pressed = g_state.active && g_state.active_btn_idx == static_cast<int>( i );
 
-        // Custom-rendered Compact Live Log Panel
+        // Custom-rendered Compact Live Log Panel (display-only, non-interactive)
         if( b.is_custom_panel ) {
             const SDL_Rect &pr = b.rect;
-            const uint8_t bg_a = static_cast<uint8_t>( ( pressed ? 210.0f : 155.0f ) * opacity );
-            const uint8_t border_a = static_cast<uint8_t>( ( pressed ? 245.0f : 175.0f ) * opacity );
+            const uint8_t bg_a = static_cast<uint8_t>( 155.0f * opacity );
+            const uint8_t border_a = static_cast<uint8_t>( 175.0f * opacity );
 
             SetRenderDrawColor( renderer, 12, 16, 22, bg_a );
             RenderFillRect( renderer, &pr );
 
-            SetRenderDrawColor( renderer, pressed ? 165 : 95, pressed ? 210 : 120,
-                                pressed ? 255 : 155, border_a );
+            SetRenderDrawColor( renderer, 95, 120, 155, border_a );
             RenderDrawRect( renderer, &pr );
 
             const int header_h = std::clamp( pr.h / 18, 22, 32 );
@@ -1742,16 +1796,6 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
                 const int hdr_font_h = std::max( 12, header_h - 8 );
                 draw_text_left( _( "LOG" ), pr.x + pad, pr.y + ( header_h - hdr_font_h ) / 2,
                                 hdr_font_h, 11, opacity );
-                const std::string hint = _( "TAP: FULL" );
-                const float hdr_char_w = static_cast<float>( hdr_font_h ) *
-                                         static_cast<float>( std::max( 1, env.font_w ) ) /
-                                         static_cast<float>( std::max( 1, env.font_h ) );
-                const int hint_w = static_cast<int>( std::ceil( utf8_width( hint ) * hdr_char_w ) );
-                if( pr.w - pad * 2 > hint_w + 48 ) {
-                    draw_text_left( hint, pr.x + pr.w - pad - hint_w,
-                                    pr.y + ( header_h - hdr_font_h ) / 2,
-                                    hdr_font_h, 7, opacity * 0.85f );
-                }
 
                 const int body_top = pr.y + header_h + 6;
                 const int body_h = pr.y + pr.h - body_top - 6;
@@ -1938,6 +1982,314 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
         SetRenderDrawColor( renderer, staggered ? 255 : 240, staggered ? 85 : 195, 65,
                             static_cast<uint8_t>( 235.0f * opacity ) );
         RenderFillRect( renderer, &bar_fg );
+
+        // =====================================================================
+        // Slim Floating HUD Widgets (when classic sidebar is hidden to maximize play area)
+        // All widgets below are display-only (touches pass through to map).
+        // =====================================================================
+        if( is_classic_sidebar_hidden() ) {
+            const avatar &av = get_avatar();
+            const map &here = get_map();
+            const float user_scale = std::clamp( get_option<float>( "ANDROID_DPAD_SCALE" ), 0.60f, 1.60f );
+            const float base_unit = std::clamp( std::min( env.window_w, env.window_h ) * 0.085f * user_scale,
+                                                44.0f, 128.0f );
+            const int cell = static_cast<int>( std::round( base_unit ) );
+            const int gap = std::max( 4, cell / 10 );
+            const int margin_x = std::max( 14, static_cast<int>( env.window_w * 0.022f ) );
+            const int margin_y = std::max( 14, static_cast<int>( env.window_h * 0.030f ) );
+            const int move_w = std::clamp( static_cast<int>( cell * 0.96f ), 52, 86 );
+            const int util_sz = std::clamp( static_cast<int>( cell * 0.76f ), 44, 72 );
+            const int util_y = std::max( 10, static_cast<int>( env.window_h * 0.015f ) );
+            const int top_right_left = env.window_w - margin_x - util_sz * 4 - gap * 3;
+            const uint8_t panel_bg_a = static_cast<uint8_t>( 160.0f * opacity );
+            const uint8_t panel_bd_a = static_cast<uint8_t>( 185.0f * opacity );
+
+            // 1. Compact Vitals Strip (6 limb HP bars + Stamina bar + Speed/Pain)
+            const int vitals_x = pill_x + pill_w + gap + move_w + gap;
+            const int vitals_w = std::clamp( env.window_w / 5, 168, 256 );
+            if( vitals_x + vitals_w + gap < top_right_left ) {
+                SDL_Rect vr{ vitals_x, pill_y, vitals_w, pill_h };
+                SetRenderDrawColor( renderer, 12, 16, 22, panel_bg_a );
+                RenderFillRect( renderer, &vr );
+                SetRenderDrawColor( renderer, 95, 125, 160, panel_bd_a );
+                RenderDrawRect( renderer, &vr );
+
+                // 6 mini limb HP bars: H, T, LA, RA, LL, RL
+                static const bodypart_id limbs[6] = {
+                    bodypart_id( "head" ), bodypart_id( "torso" ),
+                    bodypart_id( "arm_l" ), bodypart_id( "arm_r" ),
+                    bodypart_id( "leg_l" ), bodypart_id( "leg_r" )
+                };
+                const int limbs_w = static_cast<int>( vr.w * 0.66f );
+                const int pad = 5;
+                const int lgap = 3;
+                const int bar_w = std::max( 6, ( limbs_w - pad * 2 - lgap * 5 ) / 6 );
+                const int stam_h = std::max( 4, vr.h / 7 );
+                const int lbar_h = std::max( 8, vr.h - pad * 2 - stam_h - 4 );
+
+                for( int li = 0; li < 6; ++li ) {
+                    const int cur = std::max( 0, av.get_part_hp_cur( limbs[li] ) );
+                    const int mx = std::max( 1, av.get_part_hp_max( limbs[li] ) );
+                    const float ratio = std::clamp( static_cast<float>( cur ) / static_cast<float>( mx ), 0.0f, 1.0f );
+                    const int bx = vr.x + pad + li * ( bar_w + lgap );
+                    const int by = vr.y + pad;
+
+                    SDL_Rect lbg{ bx, by, bar_w, lbar_h };
+                    SetRenderDrawColor( renderer, 35, 40, 48, static_cast<uint8_t>( 200.0f * opacity ) );
+                    RenderFillRect( renderer, &lbg );
+
+                    const int fill_h = std::clamp( static_cast<int>( std::round( lbar_h * ratio ) ),
+                                                   cur > 0 ? 1 : 0, lbar_h );
+                    if( fill_h > 0 ) {
+                        SDL_Rect lfg{ bx, by + ( lbar_h - fill_h ), bar_w, fill_h };
+                        if( ratio > 0.65f ) {
+                            SetRenderDrawColor( renderer, 85, 220, 120, static_cast<uint8_t>( 235.0f * opacity ) );
+                        } else if( ratio > 0.35f ) {
+                            SetRenderDrawColor( renderer, 245, 200, 65, static_cast<uint8_t>( 235.0f * opacity ) );
+                        } else {
+                            SetRenderDrawColor( renderer, 255, 75, 70, static_cast<uint8_t>( 245.0f * opacity ) );
+                        }
+                        RenderFillRect( renderer, &lfg );
+                    }
+                }
+
+                // Slim Stamina bar along bottom of limb section
+                const float stam_ratio = std::clamp(
+                                             static_cast<float>( av.get_stamina() ) /
+                                             static_cast<float>( std::max( 1, av.get_stamina_max() ) ),
+                                             0.0f, 1.0f );
+                SDL_Rect sbg{ vr.x + pad, vr.y + vr.h - pad - stam_h,
+                              std::max( 10, limbs_w - pad * 2 ), stam_h };
+                SetRenderDrawColor( renderer, 32, 38, 48, static_cast<uint8_t>( 200.0f * opacity ) );
+                RenderFillRect( renderer, &sbg );
+                SDL_Rect sfg{ sbg.x, sbg.y,
+                              std::clamp( static_cast<int>( std::round( sbg.w * stam_ratio ) ), 1, sbg.w ),
+                              sbg.h };
+                SetRenderDrawColor( renderer, stam_ratio < 0.25f ? 255 : 80,
+                                    stam_ratio < 0.25f ? 110 : 210, 255,
+                                    static_cast<uint8_t>( 235.0f * opacity ) );
+                RenderFillRect( renderer, &sfg );
+
+                // Speed & Pain readout on right side of vitals strip
+                const int info_x = vr.x + limbs_w;
+                const int info_w = std::max( 20, vr.w - limbs_w - 4 );
+                const int spd = av.get_speed();
+                const int pain = av.get_perceived_pain();
+                draw_text( string_format( "S:%d", spd ), info_x + info_w / 2,
+                           vr.y + static_cast<int>( vr.h * ( pain > 0 ? 0.32f : 0.50f ) ),
+                           info_w, static_cast<int>( vr.h * 0.40f ),
+                           spd < 85 ? 14 : 15, opacity );
+                if( pain > 0 ) {
+                    draw_text( string_format( "P:%d", pain ), info_x + info_w / 2,
+                               vr.y + static_cast<int>( vr.h * 0.72f ),
+                               info_w, static_cast<int>( vr.h * 0.38f ),
+                               pain >= 40 ? 12 : 14, opacity );
+                }
+            }
+
+            // 2. Top-Center Time & Weather Pill + Smart Status/Needs Alerts
+            const int center_left = vitals_x + vitals_w + gap;
+            const int center_avail = top_right_left - gap - center_left;
+            if( center_avail >= 115 ) {
+                const int tw_w = std::clamp( center_avail, 115, 220 );
+                const int tw_h = std::clamp( pill_h * 68 / 100, 26, 40 );
+                const int tw_x = center_left + ( center_avail - tw_w ) / 2;
+                SDL_Rect twr{ tw_x, pill_y, tw_w, tw_h };
+                SetRenderDrawColor( renderer, 12, 16, 22, panel_bg_a );
+                RenderFillRect( renderer, &twr );
+                SetRenderDrawColor( renderer, 95, 120, 155, panel_bd_a );
+                RenderDrawRect( renderer, &twr );
+
+                const std::string time_str = to_string_time_of_day( calendar::turn );
+                const std::string weather_str = get_weather().weather_id->name.translated();
+                const std::string tw_label = utf8_truncate( time_str + " " + weather_str, 20 );
+                draw_text( tw_label, twr.x + twr.w / 2, twr.y + twr.h / 2,
+                           twr.w - 12, static_cast<int>( twr.h * 0.62f ), 15, opacity );
+
+                // Smart Status/Needs Alerts (only appear when active!)
+                struct alert_badge {
+                    std::string text;
+                    SDL_Color col;
+                    int text_col;
+                };
+                std::vector<alert_badge> alerts;
+                if( av.has_effect( efftype_id( "bleed" ) ) ) {
+                    alerts.push_back( { _( "BLEED" ), { 255, 70, 65, 255 }, 12 } );
+                }
+                if( av.has_effect( efftype_id( "infected" ) ) || av.has_effect( efftype_id( "bite" ) ) ) {
+                    alerts.push_back( { _( "INFECT" ), { 235, 95, 235, 255 }, 13 } );
+                }
+                if( av.get_hunger() >= 100 ) {
+                    alerts.push_back( { _( "HUNGRY" ), { 245, 195, 70, 255 }, 14 } );
+                }
+                if( av.get_thirst() >= 80 ) {
+                    alerts.push_back( { _( "THIRST" ), { 95, 215, 255, 255 }, 11 } );
+                }
+                if( av.get_fatigue() >= 191 ) {
+                    alerts.push_back( { _( "TIRED" ), { 235, 170, 85, 255 }, 14 } );
+                }
+                if( av.weight_carried() > av.weight_capacity() ) {
+                    alerts.push_back( { _( "HEAVY" ), { 255, 130, 70, 255 }, 12 } );
+                }
+
+                if( !alerts.empty() ) {
+                    const int max_alerts = std::min( static_cast<int>( alerts.size() ), 4 );
+                    const int ab_h = std::clamp( tw_h * 72 / 100, 20, 28 );
+                    const int ab_w = std::clamp( ( center_avail - gap * ( max_alerts - 1 ) ) / max_alerts, 52, 86 );
+                    const int total_aw = max_alerts * ab_w + ( max_alerts - 1 ) * 4;
+                    int ax = center_left + ( center_avail - total_aw ) / 2;
+                    const int ay = twr.y + twr.h + 4;
+                    for( int ai = 0; ai < max_alerts; ++ai ) {
+                        SDL_Rect ar{ ax, ay, ab_w, ab_h };
+                        SetRenderDrawColor( renderer, 20, 16, 18, static_cast<uint8_t>( 185.0f * opacity ) );
+                        RenderFillRect( renderer, &ar );
+                        SetRenderDrawColor( renderer, alerts[ai].col.r, alerts[ai].col.g, alerts[ai].col.b,
+                                            static_cast<uint8_t>( 220.0f * opacity ) );
+                        RenderDrawRect( renderer, &ar );
+                        draw_text( alerts[ai].text, ar.x + ar.w / 2, ar.y + ar.h / 2,
+                                   ar.w - 8, static_cast<int>( ar.h * 0.68f ), alerts[ai].text_col, opacity );
+                        ax += ab_w + 4;
+                    }
+                }
+            }
+
+            // 3. Wielded Weapon & Ammo Badge (bottom-left, cleanly tucked right above D-Pad)
+            {
+                const int dpad_w = cell * 3 + gap * 2;
+                const int dpad_top = env.window_h - margin_y - dpad_w;
+                const int weap_h = std::clamp( static_cast<int>( cell * 0.48f ), 26, 38 );
+                const int weap_y = dpad_top - gap - weap_h;
+                if( weap_y > pill_y + pill_h + gap ) {
+                    SDL_Rect wr{ margin_x, weap_y, dpad_w, weap_h };
+                    SetRenderDrawColor( renderer, 12, 16, 22, panel_bg_a );
+                    RenderFillRect( renderer, &wr );
+
+                    const item_location wielded = av.get_wielded_item();
+                    std::string wlabel = _( "UNARMED" );
+                    SDL_Color wborder{ 120, 140, 165, 255 };
+                    int wcol = 7;
+
+                    if( wielded ) {
+                        const std::string base_name = remove_color_tags( wielded->tname( 1, false ) );
+                        if( wielded->is_gun() ) {
+                            const int cur_ammo = wielded->ammo_remaining();
+                            const int cap_ammo = cur_ammo + wielded->remaining_ammo_capacity();
+                            const std::string ammo_str = cap_ammo > 0
+                                                         ? string_format( " %d/%d", cur_ammo, cap_ammo )
+                                                         : string_format( " %d", cur_ammo );
+                            wlabel = utf8_truncate( base_name, 14 ) + ammo_str;
+                            wborder = cur_ammo > 0 ? SDL_Color{ 115, 215, 255, 255 } : SDL_Color{ 255, 90, 80, 255 };
+                            wcol = cur_ammo > 0 ? 11 : 12;
+                        } else {
+                            wlabel = utf8_truncate( base_name, 20 );
+                            wborder = SDL_Color{ 170, 215, 185, 255 };
+                            wcol = 15;
+                        }
+                    }
+
+                    SetRenderDrawColor( renderer, wborder.r, wborder.g, wborder.b, panel_bd_a );
+                    RenderDrawRect( renderer, &wr );
+                    draw_text( wlabel, wr.x + wr.w / 2, wr.y + wr.h / 2,
+                               wr.w - 12, static_cast<int>( wr.h * 0.62f ), wcol, opacity );
+                }
+            }
+
+            // 4. Compact Floating Live Minimap (top-right, below utility pills & above Compact Log)
+            {
+                const int minimap_h = std::clamp( env.window_h / 6, 108, 156 );
+                const int pri_size = static_cast<int>( std::round( cell * 1.38f ) );
+                const int sec_size = static_cast<int>( std::round( cell * 0.96f ) );
+                const int pri_x = env.window_w - margin_x - pri_size;
+                const int rect_sec_diag_x = pri_x - gap - sec_size;
+                const int panel_right = env.window_w - margin_x;
+                const int btn_col_left = std::min( env.window_w - margin_x - util_sz * 3 - gap * 2,
+                                                   rect_sec_diag_x );
+                const int panel_w = std::clamp( std::max( panel_right - btn_col_left,
+                                                static_cast<int>( env.window_w * 0.165f ) ),
+                                                180, 420 );
+                const int panel_x = panel_right - panel_w;
+                const int map_y = util_y + util_sz + gap;
+
+                SDL_Rect mr{ panel_x, map_y, panel_w, minimap_h };
+                SetRenderDrawColor( renderer, 10, 14, 20, static_cast<uint8_t>( 175.0f * opacity ) );
+                RenderFillRect( renderer, &mr );
+                SetRenderDrawColor( renderer, 95, 130, 165, panel_bd_a );
+                RenderDrawRect( renderer, &mr );
+
+                const int radius = 16;
+                const int grid = radius * 2 + 1;
+                const int inner_w = std::max( 1, mr.w - 8 );
+                const int inner_h = std::max( 1, mr.h - 8 );
+                const int px_sz = std::max( 2, std::min( inner_w / grid, inner_h / grid ) );
+                const int draw_span = px_sz * grid;
+                const int ox = mr.x + ( mr.w - draw_span ) / 2;
+                const int oy = mr.y + ( mr.h - draw_span ) / 2;
+
+                const tripoint_bub_ms center_p = av.pos_bub( here );
+                const creature_tracker &creatures = get_creature_tracker();
+                const uint8_t tile_a = static_cast<uint8_t>( 225.0f * opacity );
+                const uint8_t mem_a = static_cast<uint8_t>( 110.0f * opacity );
+
+                for( int dy = -radius; dy <= radius; ++dy ) {
+                    for( int dx = -radius; dx <= radius; ++dx ) {
+                        const tripoint_bub_ms tp( center_p.x() + dx, center_p.y() + dy, center_p.z() );
+                        if( !here.inbounds( tp ) ) {
+                            continue;
+                        }
+                        const int sx = ox + ( dx + radius ) * px_sz;
+                        const int sy = oy + ( dy + radius ) * px_sz;
+                        SDL_Rect cell_r{ sx, sy, px_sz, px_sz };
+
+                        const bool visible = av.sees( here, tp );
+                        if( !visible ) {
+                            if( av.has_memory_at( here.get_abs( tp ) ) ) {
+                                if( here.impassable( tp ) ) {
+                                    SetRenderDrawColor( renderer, 85, 95, 110, mem_a );
+                                } else {
+                                    SetRenderDrawColor( renderer, 30, 38, 44, mem_a );
+                                }
+                                RenderFillRect( renderer, &cell_r );
+                            }
+                            continue;
+                        }
+
+                        if( here.veh_at( tp ) ) {
+                            SetRenderDrawColor( renderer, 85, 195, 235, tile_a );
+                        } else if( here.has_flag( ter_furn_flag::TFLAG_DOOR, tp ) ) {
+                            SetRenderDrawColor( renderer, 185, 140, 85, tile_a );
+                        } else if( here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, tp ) ) {
+                            SetRenderDrawColor( renderer, 55, 120, 210, tile_a );
+                        } else if( here.impassable( tp ) ) {
+                            SetRenderDrawColor( renderer, 145, 155, 170, tile_a );
+                        } else {
+                            SetRenderDrawColor( renderer, 40, 52, 44, static_cast<uint8_t>( 165.0f * opacity ) );
+                        }
+                        RenderFillRect( renderer, &cell_r );
+
+                        if( dx == 0 && dy == 0 ) {
+                            continue;
+                        }
+                        if( const Creature *cr = creatures.creature_at( tp, true ) ) {
+                            if( !cr->is_dead_state() && av.sees( here, *cr ) ) {
+                                const bool hostile = av.attitude_to( *cr ) == Creature::Attitude::HOSTILE;
+                                SetRenderDrawColor( renderer, hostile ? 255 : 95,
+                                                    hostile ? 65 : 235,
+                                                    hostile ? 60 : 135, 255 );
+                                SDL_Rect cr_r{ sx - 1, sy - 1, px_sz + 2, px_sz + 2 };
+                                RenderFillRect( renderer, &cr_r );
+                            }
+                        }
+                    }
+                }
+
+                // Player bright gold center marker
+                const int pcx = ox + radius * px_sz;
+                const int pcy = oy + radius * px_sz;
+                SetRenderDrawColor( renderer, 255, 235, 100, 255 );
+                SDL_Rect pr_dot{ pcx - 1, pcy - 1, px_sz + 2, px_sz + 2 };
+                RenderFillRect( renderer, &pr_dot );
+            }
+        }
     }
 
     SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_NONE );
@@ -1982,6 +2334,11 @@ bool is_hud_touch_active()
 }
 
 bool is_drawer_open()
+{
+    return false;
+}
+
+bool is_classic_sidebar_hidden()
 {
     return false;
 }

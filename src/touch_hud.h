@@ -43,6 +43,7 @@ struct hud_env {
 struct touch_result {
     bool consumed = false;
     bool request_toggle_keyboard = false;
+    bool request_resize_ui = false;
     std::optional<input_event> event;
 };
 
@@ -68,6 +69,9 @@ std::optional<input_event> poll_hold( const hud_env &env, uint32_t ticks, bool &
 // Returns true if finger 0 is currently pressing a Dynamic HUD control or the Command Drawer is open.
 bool is_hud_touch_active();
 bool is_drawer_open();
+
+// Returns true when Dynamic Touch HUD is hiding the classic sidebar to maximize play area.
+bool is_classic_sidebar_hidden();
 
 // Smart Tap-to-Target: called when a quick single tap lands on the map outside HUD controls.
 std::optional<input_event> handle_map_tap( const hud_env &env,

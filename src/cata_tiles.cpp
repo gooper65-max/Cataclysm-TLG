@@ -616,6 +616,10 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
     std::vector<half_open_rectangle<point>> z_any_tile_range( num_ranges );
     for( int z = 0; z < num_ranges; ++z ) {
         z_any_tile_range[z] = get_window_any_tile_range( { width, height }, -z );
+        if( !is_isometric() && proc_anim::is_enabled() ) {
+            z_any_tile_range[z].p_min -= point( 1, 1 );
+            z_any_tile_range[z].p_max += point( 1, 1 );
+        }
     }
     const half_open_rectangle<point> &top_any_tile_range = z_any_tile_range[0];
     const half_open_rectangle<point> &bottom_any_tile_range = z_any_tile_range[num_ranges - 1];
@@ -1088,6 +1092,8 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
         const bool zlev_has_color = zlev_cache.has_colored_lights && ( shader_tint || !iso ) &&
                                     !tint_overlay_disabled() && !smooth_lighting_active;
         m_zlev_tint_bound = shader_tint && zlev_has_color;
+        std::vector<tile_render_info *> deferred_critters_cur_row;
+        std::vector<tile_render_info *> deferred_critters_next_row;
         for( int row = cur_any_tile_range.p_min.y; row < cur_any_tile_range.p_max.y; row ++ ) {
             if( renderer_should_abort_frame() ) {
                 // Abort emitting tiles mid-draw. Post-loop bookkeeping still runs
@@ -1148,6 +1154,21 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
             for( auto f : drawing_layers ) {
                 const bool overlay_layer = f == &cata_tiles::draw_zone_mark ||
                                            f == &cata_tiles::draw_zombie_revival_indicators;
+                if( f == &cata_tiles::draw_critter_at && !deferred_critters_cur_row.empty() ) {
+                    for( tile_render_info *dp : deferred_critters_cur_row ) {
+                        if( const tile_render_info::sprite * const
+                            dvar = std::get_if<tile_render_info::sprite>( &dp->var ) ) {
+                            m_cur_tint = ( dp->com.needs_tint && shader_tint ) ? &dp->com.tint_color : nullptr;
+                            m_cur_bounds = nullptr;
+                            m_cur_tint_sprites = nullptr;
+                            if( !draw_critter_at( dp->com.pos, dvar->ll, dp->com.height_3d, dvar->invisible, false ) &&
+                                do_draw_shadow && here.dont_draw_lower_floor( dp->com.pos ) ) {
+                                draw_critter_above( dp->com.pos, dvar->ll, dp->com.height_3d, dvar->invisible );
+                            }
+                        }
+                    }
+                    deferred_critters_cur_row.clear();
+                }
                 for( tile_render_info &p : here.draw_points_cache[cur_zlevel][row] ) {
                     const bool tint_tile = !overlay_layer && p.com.needs_tint;
                     const bool mask_tint = tint_tile && !shader_tint && !iso;
@@ -1175,6 +1196,18 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                                 p.com.height_3d = temp_height_3d;
                             }
                         } else if( f == &cata_tiles::draw_critter_at ) {
+                            // If a creature is procedurally offset south into row+1 (e.g. walking north),
+                            // defer drawing it to row+1 so row+1's terrain/furniture doesn't slice it off.
+                            if( !iso && proc_anim::is_enabled() ) {
+                                const Creature *pc = get_creature_tracker().creature_at( p.com.pos, true );
+                                if( pc != nullptr ) {
+                                    proc_anim::observe_creature_pos( pc, pc->pos_abs() );
+                                    if( proc_anim::get_creature_transform( pc ).offset_y > 0.01f ) {
+                                        deferred_critters_next_row.push_back( &p );
+                                        continue;
+                                    }
+                                }
+                            }
                             // Draw
                             if( !( this->*f )( p.com.pos, ll, p.com.height_3d, invisible, false ) && do_draw_shadow &&
                                 here.dont_draw_lower_floor( p.com.pos ) ) {
@@ -1443,6 +1476,24 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                     SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_NONE );
                 }
             }
+            deferred_critters_cur_row = std::move( deferred_critters_next_row );
+            deferred_critters_next_row.clear();
+        }
+        if( !draw_aborted && !deferred_critters_cur_row.empty() ) {
+            for( tile_render_info *dp : deferred_critters_cur_row ) {
+                if( const tile_render_info::sprite * const
+                    dvar = std::get_if<tile_render_info::sprite>( &dp->var ) ) {
+                    m_cur_tint = ( dp->com.needs_tint && shader_tint ) ? &dp->com.tint_color : nullptr;
+                    m_cur_bounds = nullptr;
+                    m_cur_tint_sprites = nullptr;
+                    if( !draw_critter_at( dp->com.pos, dvar->ll, dp->com.height_3d, dvar->invisible, false ) &&
+                        do_draw_shadow && here.dont_draw_lower_floor( dp->com.pos ) ) {
+                        draw_critter_above( dp->com.pos, dvar->ll, dp->com.height_3d, dvar->invisible );
+                    }
+                }
+            }
+            m_cur_tint = nullptr;
+            deferred_critters_cur_row.clear();
         }
         cur_zlevel += 1;
     }

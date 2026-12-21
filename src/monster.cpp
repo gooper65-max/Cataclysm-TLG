@@ -3657,8 +3657,9 @@ void monster::process_one_effect( effect &it, bool is_new )
         it.mod_duration( -rng( 1_turns, it.get_int_dur_factor() / 2 ) );
         bleed( here );
         if( id == effect_bleed ) {
-            // monsters are simplified so they just take damage from bleeding
-            apply_damage( it.get_source().resolve_creature(), bodypart_id( "torso" ), 1 );
+            // Scale bleedout trauma with bleed intensity so severe wounds actually drain HP
+            const int bleed_dmg = std::max( 1, ( it.get_intensity() + 2 ) / 3 );
+            apply_damage( it.get_source().resolve_creature(), bodypart_id( "torso" ), bleed_dmg );
         }
     } else if( id == effect_fake_common_cold ) {
         if( one_in( 400 ) ) {
@@ -3718,6 +3719,22 @@ void monster::process_effects()
     }
 
     map &here = get_map();
+    // Wound slowdown & critical bleedout: heavily injured monsters limp and bleed out
+    // instead of sprinting at 100% speed at 5% HP.
+    const int max_hp = std::max( 1, get_hp_max() );
+    if( hp > 0 && hp < max_hp ) {
+        const float hp_ratio = static_cast<float>( hp ) / static_cast<float>( max_hp );
+        if( hp_ratio < 0.65f ) {
+            const float wound_frac = ( 0.65f - hp_ratio ) / 0.65f;
+            const int wound_penalty = -static_cast<int>( std::round( get_speed_base() * 0.48f * wound_frac ) );
+            mod_speed_bonus( wound_penalty );
+        }
+        if( hp_ratio < 0.30f && type->bloodType() != fd_null && type->bleed_rate > 0 &&
+            !has_effect( effect_bleed ) && one_in( 4 ) ) {
+            make_bleed( effect_source::empty(), 2_minutes, 2 );
+        }
+    }
+
     // Like with player/NPCs - keep the speed above 0
     const int min_speed_bonus = -0.75 * get_speed_base();
     if( get_speed_bonus() < min_speed_bonus ) {

@@ -2957,7 +2957,12 @@ void options_manager::add_options_android()
            );
 
         add( "ANDROID_HUD_COMPACT_LOG", page_id, to_translation( "Compact live log panel" ),
-             to_translation( "Display a compact live message log panel on the right side between the top utility buttons and bottom action cluster.  Tap it to open the full message log." ),
+             to_translation( "Display a compact live message log panel on the right side between the top utility buttons and bottom action cluster." ),
+             true
+           );
+
+        add( "ANDROID_HUD_HIDE_SIDEBAR", page_id, to_translation( "Auto-hide classic sidebar" ),
+             to_translation( "Automatically hide the classic text sidebar in Dynamic Touch HUD mode so the map fills 100% of the screen width, replacing it with slim floating HUD widgets and a 1-tap SIDE peek toggle." ),
              true
            );
     } );

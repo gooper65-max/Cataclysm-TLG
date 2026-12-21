@@ -34,8 +34,8 @@
   {
     "type": "MONSTER_FACTION",
     "name": "zombie",
-    "friendly": [ "slime", "attack_player_only" ],
-    "neutral": [ "cult", "small_animal", "fish", "aquatic_predator", "passive_machine", "nether_player_hate" ]
+    "friendly": [ "attack_player_only" ],
+    "neutral": [ "small_animal", "fish", "aquatic_predator", "passive_machine" ]
   },
   {
     "type": "MONSTER_FACTION",
@@ -46,6 +46,11 @@
   },
   {
     "type": "MONSTER_FACTION",
+    "name": "feral_human",
+    "neutral": [ "passive_machine" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
     "name": "kraken",
     "hate": [ "aquatic_predator", "zombie_aquatic" ],
     "by_mood": [ "fish" ]
@@ -53,26 +58,25 @@
   {
     "type": "MONSTER_FACTION",
     "name": "science",
-    "base_faction": "zombie",
+    "base_faction": "feral_human",
     "neutral": [ "defense_bot", "mech_bot", "passive_machine" ]
   },
   {
     "type": "MONSTER_FACTION",
     "name": "feral_police",
-    "base_faction": "zombie",
+    "base_faction": "feral_human",
     "friendly": [ "cop_bot", "passive_machine" ]
   },
   {
     "type": "MONSTER_FACTION",
     "name": "cult",
-    "base_faction": "zombie",
-    "neutral": [ "slime", "zombie", "nether", "vortex", "passive_machine" ]
+    "neutral": [ "passive_machine" ]
   },
   {
     "type": "MONSTER_FACTION",
     "name": "animal",
     "friendly": [ "attack_player_only" ],
-    "neutral": [ "small_animal", "fish", "bot", "aquatic_predator", "robofac", "passive_machine", "nether_player_hate" ],
+    "neutral": [ "small_animal", "fish", "bot", "aquatic_predator", "robofac", "passive_machine" ],
     "by_mood": [ "animal" ]
   },
   {
@@ -200,8 +204,8 @@
     "type": "MONSTER_FACTION",
     "name": "nether",
     "friendly": [ "attack_player_only" ],
-    "neutral": [ "cult", "small_animal", "fish", "slime", "passive_machine" ],
-    "by_mood": [ "vortex", "mi-go" ]
+    "neutral": [ "small_animal", "fish", "passive_machine" ],
+    "by_mood": [ "vortex" ]
   },
   {
     "type": "MONSTER_FACTION",
@@ -226,23 +230,20 @@
     "name": "nether_player_hate",
     "//": "These creatures aren't necessarily sentient in and of themselves or are drawn to sentient life in and around dimensional breaches.",
     "base_faction": "nether",
-    "friendly": [ "zombie" ],
-    "neutral": [ "animal" ],
     "hate": [ "player" ]
   },
   {
     "type": "MONSTER_FACTION",
     "name": "vortex",
     "base_faction": "nether",
-    "by_mood": [ "nether", "slime", "mi-go" ],
+    "by_mood": [ "nether" ],
     "neutral": [ "mutant_with_vortex", "passive_machine" ]
   },
   {
     "type": "MONSTER_FACTION",
     "name": "slime",
-    "base_faction": "nether",
-    "neutral": [ "nether", "mi-go", "passive_machine" ],
-    "friendly": [ "zombie", "attack_player_only" ]
+    "neutral": [ "passive_machine" ],
+    "friendly": [ "attack_player_only" ]
   },
   {
     "type": "MONSTER_FACTION",
@@ -322,7 +323,7 @@
   {
     "type": "MONSTER_FACTION",
     "name": "bot",
-    "neutral": [ "bot", "animal", "insect", "plant", "fish", "robofac", "fungus", "aquatic_predator", "passive_machine" ],
+    "neutral": [ "bot", "animal", "fish", "robofac", "aquatic_predator", "passive_machine" ],
     "friendly": [ "passive_machine", "attack_player_only" ]
   },
   {
@@ -367,6 +368,7 @@
       "player",
       "zombie",
       "zombie_aquatic",
+      "feral_human",
       "science",
       "cult",
       "nether",
@@ -400,7 +402,7 @@
     "type": "MONSTER_FACTION",
     "name": "insect",
     "friendly": [ "attack_player_only" ],
-    "neutral": [ "fish", "bot", "aquatic_predator" ],
+    "neutral": [ "fish", "aquatic_predator" ],
     "by_mood": [ "insect" ]
   },
   {
@@ -569,7 +571,7 @@
   {
     "type": "MONSTER_FACTION",
     "name": "fungus",
-    "neutral": [ "bot", "fish", "passive_machine", "yrax" ],
+    "neutral": [ "fish", "passive_machine", "yrax" ],
     "hate": [ "triffid" ]
   },
   {
@@ -599,9 +601,7 @@
   {
     "type": "MONSTER_FACTION",
     "name": "mi-go",
-    "base_faction": "nether",
-    "neutral": [ "fish", "yrax", "small_animal", "slime", "passive_machine" ],
-    "by_mood": [ "nether" ],
+    "neutral": [ "fish", "yrax", "small_animal", "passive_machine" ],
     "hate": [ "zombie", "triffid", "fungus" ]
   },
   {
@@ -616,7 +616,7 @@
   {
     "type": "MONSTER_FACTION",
     "name": "plant",
-    "neutral": [ "bot", "fish", "passive_machine" ],
+    "neutral": [ "fish", "passive_machine" ],
     "friendly": [ "bee", "attack_player_only" ]
   },
   {

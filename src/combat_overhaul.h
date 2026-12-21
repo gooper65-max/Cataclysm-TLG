@@ -94,6 +94,7 @@ std::string aim_tier_label( aim_tier t );
 float aim_tier_dispersion_mult( aim_tier t );
 float aim_tier_move_cost_mult( aim_tier t );
 float aim_tier_weakpoint_bonus( aim_tier t );
+float aim_tier_damage_mult( aim_tier t );
 
 // Returns directional partial cover score (0 = open, 1 = light, 2 = medium, 3 = heavy).
 int calc_tile_cover_score( const map &here, const tripoint_bub_ms &shooter_pos,

@@ -1195,6 +1195,18 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
             elem.res_pen = enchantment_cache->modify_value( enchant_vals::mod::RANGED_ARMOR_PENETRATION,
                            elem.res_pen );
         }
+        if( is_avatar() ) {
+            const combat_overhaul::aim_tier tier = combat_overhaul::get_player_aim_tier();
+            proj.impact.mult_damage( combat_overhaul::aim_tier_damage_mult( tier ) );
+            if( const Creature *aim_victim = get_creature_tracker().creature_at( aim, true ) ) {
+                if( combat_overhaul::is_posture_broken( *aim_victim ) ) {
+                    proj.impact.mult_damage( 1.35 );
+                    for( damage_unit &elem : proj.impact.damage_units ) {
+                        elem.res_pen += 8.0f;
+                    }
+                }
+            }
+        }
 
         dispersion_sources dispersion = total_gun_dispersion( gun, recoil_total(), proj.shot_spread );
         // Keeps shooting non-deterministic, but perception helps a lot.

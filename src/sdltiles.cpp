@@ -6678,6 +6678,13 @@ static void CheckMessages()
                                 } else {
                                     StartTextInput( ::window.get() );
                                 }
+                            } else if( hud_res.request_resize_ui ) {
+                                ui_manager::screen_resized();
+                                if( g ) {
+                                    g->invalidate_main_ui_adaptor();
+                                }
+                                needupdate = true;
+                                ui_manager::redraw_invalidated();
                             } else if( hud_res.event ) {
                                 last_input = *hud_res.event;
                             }

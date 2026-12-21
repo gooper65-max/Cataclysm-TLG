@@ -31,6 +31,7 @@
 #include "path_info.h"
 #include "point.h"
 #include "string_formatter.h"
+#include "touch_hud.h"
 #include "type_id.h"
 #include "ui_manager.h"
 #include "widget.h"
@@ -359,6 +360,9 @@ std::string panel_manager::get_current_layout_id() const
 
 int panel_manager::get_width_right() const
 {
+    if( touch_hud::is_classic_sidebar_hidden() ) {
+        return 0;
+    }
     if( get_option<std::string>( "SIDEBAR_POSITION" ) == "left" ) {
         return width_left;
     }
@@ -367,6 +371,9 @@ int panel_manager::get_width_right() const
 
 int panel_manager::get_width_left() const
 {
+    if( touch_hud::is_classic_sidebar_hidden() ) {
+        return 0;
+    }
     if( get_option<std::string>( "SIDEBAR_POSITION" ) == "left" ) {
         return width_right;
     }

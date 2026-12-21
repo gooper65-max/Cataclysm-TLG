@@ -489,13 +489,13 @@ bool apply_melee_attack_modifiers( Character &attacker, const item &weap, Creatu
     const combat_stance st = static_cast<combat_stance>( attacker.combat_stance_val );
     const weapon_class_sig sig = classify_weapon( weap );
 
-    // 1. Posture-broken target: guaranteed weakpoint critical strike!
+    // 1. Posture-broken target: guaranteed lethal weakpoint finisher!
     if( is_posture_broken( target ) ) {
         is_crit = true;
         consumed_stagger = true;
-        d.mult_damage( 1.25 );
+        d.mult_damage( 1.65 );
         for( damage_unit &du : d.damage_units ) {
-            du.res_pen += 6.0f;
+            du.res_pen += 10.0f;
         }
     }
 
@@ -503,12 +503,23 @@ bool apply_melee_attack_modifiers( Character &attacker, const item &weap, Creatu
     if( attacker.parry_riposte_ready ) {
         attacker.parry_riposte_ready = false;
         is_crit = true;
-        d.mult_damage( 1.20 );
+        d.mult_damage( 1.45 );
+        for( damage_unit &du : d.damage_units ) {
+            du.res_pen += 5.0f;
+        }
         if( is_visible_to_player( attacker ) ) {
             proc_anim::trigger_combat_popup( attacker.pos_abs(), _( "RIPOSTE!" ), 95, 235, 255 );
             proc_anim::trigger_combat_bubble( &attacker, attacker.pos_abs(),
                                               _( "Counter RIPOSTE!" ),
                                               proc_anim::bubble_tone::block_parry, 2200 );
+        }
+    }
+
+    // 2b. Standard critical strikes carry extra lethality & armor penetration
+    if( is_crit && !consumed_stagger ) {
+        d.mult_damage( 1.35 );
+        for( damage_unit &du : d.damage_units ) {
+            du.res_pen += 4.0f;
         }
     }
 
@@ -781,12 +792,25 @@ float aim_tier_weakpoint_bonus( const aim_tier t )
 {
     switch( t ) {
         case aim_tier::quick:
-            return -1.5f;
+            return -1.0f;
         case aim_tier::precise:
-            return 3.5f;
+            return 6.0f;
         case aim_tier::aimed:
         default:
-            return 0.0f;
+            return 1.5f;
+    }
+}
+
+float aim_tier_damage_mult( const aim_tier t )
+{
+    switch( t ) {
+        case aim_tier::quick:
+            return 1.0f;
+        case aim_tier::precise:
+            return 1.45f;
+        case aim_tier::aimed:
+        default:
+            return 1.20f;
     }
 }
 
