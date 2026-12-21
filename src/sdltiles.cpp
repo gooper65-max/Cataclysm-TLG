@@ -5944,6 +5944,39 @@ static void focus_aware_stop_text_input()
 #endif
 }
 
+#if defined(__ANDROID__)
+static bool android_in_pump_events = false;
+
+static void sync_touch_input_context()
+{
+    if( android_in_pump_events ) {
+        return;
+    }
+    input_context *new_input_context = input_context::input_context_stack.back();
+    if( !new_input_context ) {
+        return;
+    }
+    // While actively in-game, ignore the dormant MAIN_MENU context sitting underneath
+    // the call stack when DEFAULTMODE is briefly popped between turns.
+    if( g && g->uquit == QUIT_NO && new_input_context->get_category() == "MAIN_MENU" ) {
+        return;
+    }
+    if( *new_input_context != touch_input_context ) {
+        // If we were in an allow_text_entry input context, and text input is still active, and we're auto-managing keyboard, hide it.
+        if( touch_input_context.allow_text_entry &&
+            !android_wants_text_input( *new_input_context ) &&
+            IsTextInputActive( ::window.get() ) &&
+            get_option<bool>( "ANDROID_AUTO_KEYBOARD" ) ) {
+            focus_aware_stop_text_input();
+        }
+
+        touch_input_context = *new_input_context;
+        needupdate = true;
+        ui_manager::redraw_invalidated();
+    }
+}
+#endif
+
 //Check for any window messages (keypress, paint, mousemove, etc)
 static void CheckMessages()
 {
@@ -5984,22 +6017,8 @@ static void CheckMessages()
         env->DeleteLocalRef( clazz );
     }
 
-    // Copy the current input context
-    input_context *new_input_context = input_context::input_context_stack.back();
-    if( new_input_context && *new_input_context != touch_input_context ) {
-
-        // If we were in an allow_text_entry input context, and text input is still active, and we're auto-managing keyboard, hide it.
-        if( touch_input_context.allow_text_entry &&
-            !android_wants_text_input( *new_input_context ) &&
-            IsTextInputActive( ::window.get() ) &&
-            get_option<bool>( "ANDROID_AUTO_KEYBOARD" ) ) {
-            focus_aware_stop_text_input();
-        }
-
-        touch_input_context = *new_input_context;
-        needupdate = true;
-        ui_manager::redraw_invalidated();
-    }
+    // Copy the current input context (skipping dormant MAIN_MENU / pump_events)
+    sync_touch_input_context();
 
     bool is_default_mode = touch_input_context.get_category() == "DEFAULTMODE";
     quick_shortcuts_t &qsl = quick_shortcuts_map[get_quick_shortcut_name(
@@ -7231,6 +7250,10 @@ void input_manager::pump_events()
         return;
     }
 
+#if defined(__ANDROID__)
+    restore_on_out_of_scope<bool> guard_pump( android_in_pump_events );
+    android_in_pump_events = true;
+#endif
     // Handle all events, but ignore any keypress
     CheckMessages();
 
@@ -7322,6 +7345,9 @@ input_event input_manager::get_input_event( const keyboard_mode preferred_keyboa
     // however, the refresh call has not effect when nothing has been drawn, so
     // we can skip screen update if `needupdate` is false to improve performance during mouse
     // move events.
+#if defined(__ANDROID__)
+    sync_touch_input_context();
+#endif
     wnoutrefresh( catacurses::stdscr );
     if( needupdate ) {
         refresh_display();
