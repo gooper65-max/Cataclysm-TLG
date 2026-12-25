@@ -5646,6 +5646,14 @@ void draw_dynamic_touch_hud()
         const int draw_y = static_cast<int>( static_cast<float>( y ) / scale );
         font->OutputChar( renderer, text, point( draw_x, draw_y ), color_idx, opacity );
         RenderSetScale( renderer, 1.0f, 1.0f );
+    },
+    []( const int x, const int y, const int w, const int h ) {
+        if( g && use_tiles && tilecontext && w > 0 && h > 0 ) {
+            tilecontext->draw_minimap(
+                point( x, y ),
+                tripoint_bub_ms( get_player_character().pos_bub().xy(), g->ter_view_p.z() ),
+                w, h );
+        }
     } );
 }
 #endif

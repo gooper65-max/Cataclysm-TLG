@@ -52,6 +52,7 @@ using draw_text_fn = std::function<void( const std::string &text, int cx, int cy
                      int color_idx, float opacity )>;
 using draw_text_left_fn = std::function<void( const std::string &text, int x, int y, int line_h,
                           int color_idx, float opacity )>;
+using draw_minimap_fn = std::function<void( int x, int y, int w, int h )>;
 #endif
 
 // Returns true when ANDROID_HUD_MODE == "dynamic" and the Dynamic Touch HUD should handle
@@ -81,7 +82,8 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
 // Render the Dynamic Touch HUD (Gameplay D-Pad + Context Cluster + Context Pills + Compact Log + Drawer,
 // or Universal Paginated Bottom Bar + Toggleable Mini-D-Pad on non-gameplay screens).
 void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text,
-           const draw_text_left_fn &draw_text_left = {} );
+           const draw_text_left_fn &draw_text_left = {},
+           const draw_minimap_fn &draw_minimap = {} );
 #endif
 
 } // namespace touch_hud

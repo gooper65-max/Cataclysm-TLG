@@ -22,8 +22,10 @@
 #include "map.h"
 #include "mapdata.h"
 #include "messages.h"
+#include "omdata.h"
 #include "options.h"
 #include "output.h"
+#include "overmapbuffer.h"
 #include "string_formatter.h"
 #include "translations.h"
 #include "vehicle.h"
@@ -1072,7 +1074,7 @@ void rebuild_layout( const hud_env &env )
     }
 
     // =========================================================================
-    // 4. Live Dynamic World & Combat Context Pills (up to 4 auto-appearing pills)
+    // 4. Permanent Quick Controls (INV, EXAM, SMASH) + Dynamic Context Pills
     // =========================================================================
     if( g && ctx != hud_context::aiming ) {
         const avatar &you = get_avatar();
@@ -1087,7 +1089,7 @@ void rebuild_layout( const hud_env &env )
         };
         std::vector<ctx_pill> pills;
         auto push_pill = [&pills]( icon_id ic, const std::string &sub, int key, SDL_Color col ) {
-            if( pills.size() >= 4 ) {
+            if( pills.size() >= 6 ) {
                 return;
             }
             for( const ctx_pill &p : pills ) {
@@ -1097,6 +1099,11 @@ void rebuild_layout( const hud_env &env )
             }
             pills.push_back( { ic, sub, input_event( key, input_event_t::keyboard_char ), col } );
         };
+
+        // Always-available core controls requested onscreen at all times
+        push_pill( icon_id::backpack, _( "INV" ), 'i', { 205, 215, 235, 255 } );
+        push_pill( icon_id::hand, _( "EXAM" ), 'e', { 130, 230, 165, 255 } );
+        push_pill( icon_id::burst, _( "SMASH" ), 's', { 255, 135, 95, 255 } );
 
         // World/Tile triggers
         if( here.has_flag( ter_furn_flag::TFLAG_GOES_UP, pos ) ) {
@@ -1160,12 +1167,26 @@ void rebuild_layout( const hud_env &env )
         }
 
         if( !pills.empty() ) {
-            const int pill_sz = std::clamp( static_cast<int>( cell * 0.78f ), 44, 72 );
-            const int total_w = static_cast<int>( pills.size() ) * pill_sz +
-                                ( static_cast<int>( pills.size() ) - 1 ) * gap;
-            int px = ( env.window_w - total_w ) / 2;
+            const int dpad_right = dpad_left + ( cell * 3 + gap * 2 );
+            const int pri_size_est = static_cast<int>( std::round( cell * 1.38f ) );
+            const int sec_size_est = static_cast<int>( std::round( cell * 0.96f ) );
+            const int cluster_left = env.window_w - margin_x - pri_size_est - gap - sec_size_est;
+            const int avail_center_w = std::max( 120, cluster_left - dpad_right - gap * 2 );
+
+            int pill_sz = std::clamp( static_cast<int>( cell * 0.78f ), 44, 72 );
+            const int count = static_cast<int>( pills.size() );
+            const int max_pill_sz = ( avail_center_w - ( count - 1 ) * gap ) / std::max( 1, count );
+            if( max_pill_sz < pill_sz ) {
+                pill_sz = std::max( 36, max_pill_sz );
+            }
+
+            const int total_w = count * pill_sz + ( count - 1 ) * gap;
+            int px = dpad_right + gap + std::max( 0, ( avail_center_w - total_w ) / 2 );
             const int py = env.window_h - margin_y - pill_sz;
             for( const ctx_pill &cp : pills ) {
+                if( px + pill_sz > cluster_left - gap ) {
+                    break;
+                }
                 hud_button b;
                 b.rect = SDL_Rect{ px, py, pill_sz, pill_sz };
                 b.icon = cp.icon;
@@ -1307,18 +1328,20 @@ void rebuild_layout( const hud_env &env )
     // 6. Right-Side Compact Live Message Log Panel (below floating minimap & above action cluster)
     // =========================================================================
     if( g && get_option<bool>( "ANDROID_HUD_COMPACT_LOG" ) && !g_state.sidebar_peek ) {
+        const int panel_right = env.window_w - margin_x;
+        const int btn_col_left = std::min( env.window_w - margin_x - util_sz * 3 - gap * 2,
+                                           rect_sec_diag.x );
+        const int panel_w = std::clamp( std::max( panel_right - btn_col_left,
+                                        static_cast<int>( env.window_w * 0.165f ) ),
+                                        180, 420 );
         const bool show_minimap = get_option<bool>( "ANDROID_HUD_HIDE_SIDEBAR" );
-        const int minimap_h = show_minimap ? std::clamp( env.window_h / 6, 108, 156 ) : 0;
+        const int minimap_h = show_minimap
+                              ? std::clamp( std::min( panel_w, static_cast<int>( env.window_h * 0.26f ) ), 140, 260 )
+                              : 0;
         const int log_top = util_y + util_sz + gap + ( show_minimap ? ( minimap_h + gap ) : 0 );
         const int log_bot = rect_sec_top.y - gap;
         const int log_h = log_bot - log_top;
         if( log_h >= 96 ) {
-            const int panel_right = env.window_w - margin_x;
-            const int btn_col_left = std::min( env.window_w - margin_x - util_sz * 3 - gap * 2,
-                                               rect_sec_diag.x );
-            const int panel_w = std::clamp( std::max( panel_right - btn_col_left,
-                                            static_cast<int>( env.window_w * 0.165f ) ),
-                                            180, 420 );
             const int panel_x = panel_right - panel_w;
             hud_button log_panel;
             log_panel.rect = SDL_Rect{ panel_x, log_top, panel_w, log_h };
@@ -1743,7 +1766,7 @@ std::optional<input_event> handle_map_tap( const hud_env &env,
 }
 
 void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text_fn &draw_text,
-           const draw_text_left_fn &draw_text_left )
+           const draw_text_left_fn &draw_text_left, const draw_minimap_fn &draw_minimap )
 {
     if( !env.hud_visible || env.ime_visible ||
         !is_active_for_category( env.input_category ) ) {
@@ -1989,7 +2012,6 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
         // =====================================================================
         if( is_classic_sidebar_hidden() ) {
             const avatar &av = get_avatar();
-            const map &here = get_map();
             const float user_scale = std::clamp( get_option<float>( "ANDROID_DPAD_SCALE" ), 0.60f, 1.60f );
             const float base_unit = std::clamp( std::min( env.window_w, env.window_h ) * 0.085f * user_scale,
                                                 44.0f, 128.0f );
@@ -2194,9 +2216,8 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
                 }
             }
 
-            // 4. Compact Floating Live Minimap (top-right, below utility pills & above Compact Log)
+            // 4. Native Pixel Minimap (top-right, below utility pills & above Compact Log)
             {
-                const int minimap_h = std::clamp( env.window_h / 6, 108, 156 );
                 const int pri_size = static_cast<int>( std::round( cell * 1.38f ) );
                 const int sec_size = static_cast<int>( std::round( cell * 0.96f ) );
                 const int pri_x = env.window_w - margin_x - pri_size;
@@ -2207,87 +2228,64 @@ void draw( const SDL_Renderer_Ptr &renderer, const hud_env &env, const draw_text
                 const int panel_w = std::clamp( std::max( panel_right - btn_col_left,
                                                 static_cast<int>( env.window_w * 0.165f ) ),
                                                 180, 420 );
+                const int minimap_h = std::clamp( std::min( panel_w, static_cast<int>( env.window_h * 0.26f ) ),
+                                                  140, 260 );
                 const int panel_x = panel_right - panel_w;
                 const int map_y = util_y + util_sz + gap;
 
                 SDL_Rect mr{ panel_x, map_y, panel_w, minimap_h };
-                SetRenderDrawColor( renderer, 10, 14, 20, static_cast<uint8_t>( 175.0f * opacity ) );
+                SetRenderDrawColor( renderer, 10, 14, 20, static_cast<uint8_t>( 185.0f * opacity ) );
                 RenderFillRect( renderer, &mr );
-                SetRenderDrawColor( renderer, 95, 130, 165, panel_bd_a );
-                RenderDrawRect( renderer, &mr );
 
-                const int radius = 16;
-                const int grid = radius * 2 + 1;
-                const int inner_w = std::max( 1, mr.w - 8 );
-                const int inner_h = std::max( 1, mr.h - 8 );
-                const int px_sz = std::max( 2, std::min( inner_w / grid, inner_h / grid ) );
-                const int draw_span = px_sz * grid;
-                const int ox = mr.x + ( mr.w - draw_span ) / 2;
-                const int oy = mr.y + ( mr.h - draw_span ) / 2;
+                // Slim header bar with current overmap location name + Z-level when off ground floor
+                const int hdr_h = std::clamp( minimap_h / 9, 20, 26 );
+                SDL_Rect hdr{ mr.x + 1, mr.y + 1, std::max( 1, mr.w - 2 ), hdr_h };
+                SetRenderDrawColor( renderer, 22, 30, 44, static_cast<uint8_t>( 200.0f * opacity ) );
+                RenderFillRect( renderer, &hdr );
 
-                const tripoint_bub_ms center_p = av.pos_bub( here );
-                const creature_tracker &creatures = get_creature_tracker();
-                const uint8_t tile_a = static_cast<uint8_t>( 225.0f * opacity );
-                const uint8_t mem_a = static_cast<uint8_t>( 110.0f * opacity );
-
-                for( int dy = -radius; dy <= radius; ++dy ) {
-                    for( int dx = -radius; dx <= radius; ++dx ) {
-                        const tripoint_bub_ms tp( center_p.x() + dx, center_p.y() + dy, center_p.z() );
-                        if( !here.inbounds( tp ) ) {
-                            continue;
-                        }
-                        const int sx = ox + ( dx + radius ) * px_sz;
-                        const int sy = oy + ( dy + radius ) * px_sz;
-                        SDL_Rect cell_r{ sx, sy, px_sz, px_sz };
-
-                        const bool visible = av.sees( here, tp );
-                        if( !visible ) {
-                            if( av.has_memory_at( here.get_abs( tp ) ) ) {
-                                if( here.impassable( tp ) ) {
-                                    SetRenderDrawColor( renderer, 85, 95, 110, mem_a );
-                                } else {
-                                    SetRenderDrawColor( renderer, 30, 38, 44, mem_a );
-                                }
-                                RenderFillRect( renderer, &cell_r );
-                            }
-                            continue;
-                        }
-
-                        if( here.veh_at( tp ) ) {
-                            SetRenderDrawColor( renderer, 85, 195, 235, tile_a );
-                        } else if( here.has_flag( ter_furn_flag::TFLAG_DOOR, tp ) ) {
-                            SetRenderDrawColor( renderer, 185, 140, 85, tile_a );
-                        } else if( here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, tp ) ) {
-                            SetRenderDrawColor( renderer, 55, 120, 210, tile_a );
-                        } else if( here.impassable( tp ) ) {
-                            SetRenderDrawColor( renderer, 145, 155, 170, tile_a );
-                        } else {
-                            SetRenderDrawColor( renderer, 40, 52, 44, static_cast<uint8_t>( 165.0f * opacity ) );
-                        }
-                        RenderFillRect( renderer, &cell_r );
-
-                        if( dx == 0 && dy == 0 ) {
-                            continue;
-                        }
-                        if( const Creature *cr = creatures.creature_at( tp, true ) ) {
-                            if( !cr->is_dead_state() && av.sees( here, *cr ) ) {
-                                const bool hostile = av.attitude_to( *cr ) == Creature::Attitude::HOSTILE;
-                                SetRenderDrawColor( renderer, hostile ? 255 : 95,
-                                                    hostile ? 65 : 235,
-                                                    hostile ? 60 : 135, 255 );
-                                SDL_Rect cr_r{ sx - 1, sy - 1, px_sz + 2, px_sz + 2 };
-                                RenderFillRect( renderer, &cr_r );
-                            }
-                        }
+                if( draw_text_left ) {
+                    const int pad = 6;
+                    const int hdr_font_h = std::max( 11, hdr_h - 6 );
+                    const tripoint_abs_omt omt_pos = av.pos_abs_omt();
+                    std::string loc_name = remove_color_tags(
+                                               overmap_buffer.ter( omt_pos )->get_name( om_vision_level::full ) );
+                    if( loc_name.empty() ) {
+                        loc_name = _( "MAP" );
+                    }
+                    const int z = omt_pos.z();
+                    const std::string z_str = ( z != 0 ) ? string_format( "Z%+d", z ) : std::string();
+                    const int max_loc_chars = std::max( 8, ( mr.w - pad * 2 ) / std::max( 5, hdr_font_h * 6 / 10 ) -
+                                                        ( z_str.empty() ? 0 : static_cast<int>( z_str.size() ) + 1 ) );
+                    draw_text_left( utf8_truncate( loc_name, max_loc_chars ),
+                                    mr.x + pad, mr.y + ( hdr_h - hdr_font_h ) / 2,
+                                    hdr_font_h, 11, opacity );
+                    if( !z_str.empty() ) {
+                        const float ch_w = static_cast<float>( hdr_font_h ) *
+                                           static_cast<float>( std::max( 1, env.font_w ) ) /
+                                           static_cast<float>( std::max( 1, env.font_h ) );
+                        const int zw = static_cast<int>( std::ceil( utf8_width( z_str ) * ch_w ) );
+                        draw_text_left( z_str, mr.x + mr.w - pad - zw,
+                                        mr.y + ( hdr_h - hdr_font_h ) / 2,
+                                        hdr_font_h, 14, opacity );
                     }
                 }
 
-                // Player bright gold center marker
-                const int pcx = ox + radius * px_sz;
-                const int pcy = oy + radius * px_sz;
-                SetRenderDrawColor( renderer, 255, 235, 100, 255 );
-                SDL_Rect pr_dot{ pcx - 1, pcy - 1, px_sz + 2, px_sz + 2 };
-                RenderFillRect( renderer, &pr_dot );
+                // Render Cataclysm's native 132x132 reality-bubble pixel minimap directly inside the card
+                const int inner_x = mr.x + 2;
+                const int inner_y = mr.y + hdr_h + 2;
+                const int inner_w = std::max( 1, mr.w - 4 );
+                const int inner_h = std::max( 1, mr.h - hdr_h - 4 );
+                if( draw_minimap ) {
+                    draw_minimap( inner_x, inner_y, inner_w, inner_h );
+                }
+
+                // Crisp outer border & header divider on top
+                SetRenderDrawColor( renderer, 95, 130, 165, panel_bd_a );
+                RenderDrawRect( renderer, &mr );
+                SDL_RenderLine( renderer.get(), static_cast<float>( mr.x + 1 ),
+                                static_cast<float>( mr.y + hdr_h + 1 ),
+                                static_cast<float>( mr.x + mr.w - 2 ),
+                                static_cast<float>( mr.y + hdr_h + 1 ) );
             }
         }
     }
@@ -2351,7 +2349,7 @@ std::optional<input_event> handle_map_tap( const hud_env &, const std::optional<
 
 #if defined(TILES)
 void draw( const SDL_Renderer_Ptr &, const hud_env &, const draw_text_fn &,
-           const draw_text_left_fn & ) {}
+           const draw_text_left_fn &, const draw_minimap_fn & ) {}
 #endif
 
 } // namespace touch_hud
